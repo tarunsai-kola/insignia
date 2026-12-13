@@ -1,0 +1,63 @@
+import type { Metadata } from "next";
+import Script from "next/script";
+import CostCalculatorModal from "@/components/CostCalculatorModal";
+
+export const metadata: Metadata = {
+  title: "Insignia Living | Luxury Interiors & Bespoke Systems Bangalore",
+  description:
+    "Crafting spaces that feel timeless. Discover bespoke luxury interiors, Italian modular kitchens, and custom wardrobe systems by Insignia Living in Bangalore.",
+  icons: {
+    icon: "/images/f4.png",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600&display=swap"
+          rel="stylesheet"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
+        />
+        <link rel="stylesheet" href="/styles.css?v=2.0" />
+        <link rel="stylesheet" href="/blog.css?v=1.0" />
+      </head>
+      <body>
+        {children}
+        <CostCalculatorModal />
+        <Script
+          src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"
+          strategy="beforeInteractive"
+        />
+      </body>
+    </html>
+  );
+}
