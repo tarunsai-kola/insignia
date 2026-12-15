@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { memo, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 interface PageRendererProps {
@@ -9,21 +9,66 @@ interface PageRendererProps {
   scripts?: string[];
 }
 
+interface StaticPageContentProps {
+  containerRef: React.RefObject<HTMLDivElement | null>;
+  cssMarkup: { __html: string } | null;
+  htmlMarkup: { __html: string };
+}
+
+const StaticPageContent = memo(function StaticPageContent({
+  containerRef,
+  cssMarkup,
+  htmlMarkup,
+}: StaticPageContentProps) {
+  return (
+    <>
+      {cssMarkup ? (
+        <style
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={cssMarkup}
+        />
+      ) : null}
+      <div
+        ref={containerRef}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={htmlMarkup}
+      />
+    </>
+  );
+});
+
 export default function PageRenderer({
   html,
   css,
   scripts = [],
 }: PageRendererProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const curtainRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const [pageReady, setPageReady] = useState(false);
+
+  const cssMarkup = useMemo(() => (css ? { __html: css } : null), [css]);
+  const htmlMarkup = useMemo(() => ({ __html: html }), [html]);
 
   useEffect(() => {
-    setPageReady(false);
     const container = containerRef.current;
     if (!container) return;
 
+    const curtain = curtainRef.current;
+    if (curtain) {
+      curtain.classList.remove("is-ready");
+      curtain.setAttribute("aria-hidden", "false");
+    }
+
     let cancelled = false;
+
+    const markReady = () => {
+      if (cancelled) return;
+      const el = curtainRef.current;
+      if (el) {
+        el.classList.add("is-ready");
+        el.setAttribute("aria-hidden", "true");
+      }
+    };
 
     // Fast readiness check (50ms-150ms max) for critical hero/logo images
     const waitForCriticalImages = () => {
@@ -41,9 +86,7 @@ export default function PageRenderer({
       });
 
       if (!criticalImgs.length || criticalImgs.every((img) => img.complete)) {
-        const t = setTimeout(() => {
-          if (!cancelled) setPageReady(true);
-        }, 50);
+        const t = setTimeout(markReady, 50);
         return () => clearTimeout(t);
       }
 
@@ -57,13 +100,11 @@ export default function PageRenderer({
           }
         });
 
-      const safetyTimer = setTimeout(() => {
-        if (!cancelled) setPageReady(true);
-      }, 200);
+      const safetyTimer = setTimeout(markReady, 200);
 
       Promise.all(criticalImgs.map(waitOne)).then(() => {
         clearTimeout(safetyTimer);
-        if (!cancelled) setPageReady(true);
+        markReady();
       });
 
       return () => clearTimeout(safetyTimer);
@@ -88,14 +129,65 @@ export default function PageRenderer({
       window.scrollTo(0, 0);
     }
 
+    const closeMobileNav = () => {
+      document.body.style.overflow = "";
+      const navLinksEl = document.getElementById("navLinks");
+      const navToggleEl = document.getElementById("navToggle");
+      navLinksEl?.classList.remove("open");
+      navToggleEl?.setAttribute("aria-expanded", "false");
+      const icon = navToggleEl?.querySelector("i");
+      if (icon) {
+        icon.classList.add("fa-bars");
+        icon.classList.remove("fa-times");
+      }
+      document
+        .querySelectorAll(".calc-sub-dropdown, .aristo-sub-dropdown")
+        .forEach((el) => el.classList.remove("show"));
+      document
+        .querySelectorAll(".calc-trigger, .aristo-trigger")
+        .forEach((el) => el.classList.remove("expanded"));
+    };
+
     const handleClick = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement | null)?.closest("a");
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      const navToggleBtn = target.closest("#navToggle");
+      if (navToggleBtn) {
+        e.preventDefault();
+        const navLinksEl = document.getElementById("navLinks");
+        const isOpen = navLinksEl?.classList.toggle("open") ?? false;
+        navToggleBtn.setAttribute("aria-expanded", String(isOpen));
+        const icon = navToggleBtn.querySelector("i");
+        if (icon) {
+          icon.classList.toggle("fa-bars", !isOpen);
+          icon.classList.toggle("fa-times", isOpen);
+        }
+        if (!isOpen) {
+          document
+            .querySelectorAll(".calc-sub-dropdown, .aristo-sub-dropdown")
+            .forEach((el) => el.classList.remove("show"));
+          document
+            .querySelectorAll(".calc-trigger, .aristo-trigger")
+            .forEach((el) => el.classList.remove("expanded"));
+        }
+        return;
+      }
+
+      if (target.closest("#navBackdrop")) {
+        e.preventDefault();
+        closeMobileNav();
+        return;
+      }
+
+      const anchor = target.closest("a");
       if (!anchor) return;
       if (
         anchor.target === "_blank" ||
         anchor.hasAttribute("download") ||
         anchor.classList.contains("glightbox")
       ) {
+        if (anchor.closest("#navLinks")) closeMobileNav();
         return;
       }
       const href = anchor.getAttribute("href");
@@ -107,9 +199,11 @@ export default function PageRenderer({
         href.startsWith("tel:") ||
         href.startsWith("javascript:")
       ) {
+        if (anchor.closest("#navLinks")) closeMobileNav();
         return;
       }
       if (href.startsWith("#")) {
+        if (anchor.closest("#navLinks")) closeMobileNav();
         const el = document.querySelector(href);
         if (el) {
           e.preventDefault();
@@ -117,10 +211,24 @@ export default function PageRenderer({
         }
         return;
       }
-      if (anchor.classList.contains("calc-trigger") && window.innerWidth <= 1024) {
+      if (
+        (anchor.classList.contains("calc-trigger") ||
+          anchor.classList.contains("aristo-trigger")) &&
+        window.innerWidth <= 1024
+      ) {
         const sub = anchor.nextElementSibling;
         if (sub && !sub.classList.contains("show")) {
           e.preventDefault();
+          document
+            .querySelectorAll(".calc-sub-dropdown, .aristo-sub-dropdown")
+            .forEach((el) => {
+              if (el !== sub) el.classList.remove("show");
+            });
+          document
+            .querySelectorAll(".calc-trigger, .aristo-trigger")
+            .forEach((el) => {
+              if (el !== anchor) el.classList.remove("expanded");
+            });
           sub.classList.add("show");
           anchor.classList.add("expanded");
           return;
@@ -128,16 +236,7 @@ export default function PageRenderer({
       }
       if (href.startsWith("/cost-calculator")) {
         e.preventDefault();
-        document.body.style.overflow = "";
-        const navLinksEl = document.getElementById("navLinks");
-        const navToggleEl = document.getElementById("navToggle");
-        navLinksEl?.classList.remove("open");
-        const icon = navToggleEl?.querySelector("i");
-        if (icon) {
-          icon.classList.add("fa-bars");
-          icon.classList.remove("fa-times");
-        }
-        document.querySelectorAll(".calc-sub-dropdown").forEach((el) => el.classList.remove("show"));
+        closeMobileNav();
         const q = href.split("?")[1] || "";
         const typeParam = new URLSearchParams(q).get("type") || "home";
         window.dispatchEvent(
@@ -147,12 +246,41 @@ export default function PageRenderer({
       }
       if (href.startsWith("/")) {
         e.preventDefault();
-        document.body.style.overflow = "";
+        closeMobileNav();
         router.push(href);
       }
     };
 
+    const handleDocClickOutside = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (!target.closest(".aristo-menu-item")) {
+        document
+          .querySelectorAll(".aristo-sub-dropdown")
+          .forEach((el) => el.classList.remove("show"));
+        document
+          .querySelectorAll(".aristo-trigger")
+          .forEach((el) => el.classList.remove("expanded"));
+      }
+      if (!target.closest(".calc-menu-item")) {
+        document
+          .querySelectorAll(".calc-sub-dropdown")
+          .forEach((el) => el.classList.remove("show"));
+        document
+          .querySelectorAll(".calc-trigger")
+          .forEach((el) => el.classList.remove("expanded"));
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeMobileNav();
+      }
+    };
+
     container.addEventListener("click", handleClick);
+    document.addEventListener("click", handleDocClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
 
     const trackedWindowListeners: Array<
       [string, EventListenerOrEventListenerObject, boolean | AddEventListenerOptions | undefined]
@@ -249,6 +377,8 @@ export default function PageRenderer({
       cancelWait?.();
       if (retryTimer) clearTimeout(retryTimer);
       container.removeEventListener("click", handleClick);
+      document.removeEventListener("click", handleDocClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
       window.addEventListener = origWinAdd;
       document.addEventListener = origDocAdd;
       for (const [type, listener, options] of trackedWindowListeners) {
@@ -264,24 +394,19 @@ export default function PageRenderer({
   return (
     <>
       <div
-        className={`page-ready-curtain${pageReady ? " is-ready" : ""}`}
-        aria-hidden={pageReady}
+        ref={curtainRef}
+        className="page-ready-curtain"
+        aria-hidden={false}
       >
         <img src="/images/blacklogo.png" alt="Insignia Living" className="curtain-logo" />
         <div className="curtain-bar">
           <span />
         </div>
       </div>
-      {css ? (
-        <style
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: css }}
-        />
-      ) : null}
-      <div
-        ref={containerRef}
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{ __html: html }}
+      <StaticPageContent
+        containerRef={containerRef}
+        cssMarkup={cssMarkup}
+        htmlMarkup={htmlMarkup}
       />
     </>
   );
