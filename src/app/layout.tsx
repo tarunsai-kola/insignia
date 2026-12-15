@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import BookConsultationModal from "@/components/BookConsultationModal";
 import CostCalculatorModal from "@/components/CostCalculatorModal";
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ export default function RootLayout({
       </head>
       <body>
         {children}
+        <BookConsultationModal />
         <CostCalculatorModal />
         <Script
           src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"

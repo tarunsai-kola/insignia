@@ -192,14 +192,20 @@ export default function PageRenderer({
       }
       const href = anchor.getAttribute("href");
       if (!href) return;
-      if (
-        href.startsWith("http://") ||
-        href.startsWith("https://") ||
-        href.startsWith("mailto:") ||
-        href.startsWith("tel:") ||
-        href.startsWith("javascript:")
-      ) {
+      if (href.startsWith("http://") || href.startsWith("https://") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) {
         if (anchor.closest("#navLinks")) closeMobileNav();
+        return;
+      }
+      const isBookConsultation =
+        anchor.classList.contains("nav-cta") ||
+        anchor.classList.contains("hero-editorial-cta") ||
+        anchor.classList.contains("split-btn-primary") ||
+        ((href === "/contact" || href === "#contactForm") &&
+          /book\s*consultation/i.test(anchor.textContent || ""));
+      if (isBookConsultation) {
+        e.preventDefault();
+        closeMobileNav();
+        window.dispatchEvent(new CustomEvent("open-book-consultation"));
         return;
       }
       if (href.startsWith("#")) {
