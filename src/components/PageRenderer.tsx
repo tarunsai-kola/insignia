@@ -343,35 +343,60 @@ export default function PageRenderer({
         document.addEventListener = origDocAdd;
       }
 
+      let lastScrolled = window.scrollY > 80;
+      const navElInit = document.getElementById("mainNav");
+      if (navElInit) {
+        navElInit.classList.toggle("scrolled", lastScrolled);
+      }
+
+      let rafId = 0;
+      let ticking = false;
+
       const syncVisibility = () => {
-        const navEl = document.getElementById("mainNav");
-        if (navEl) {
-          if (window.scrollY > 80) navEl.classList.add("scrolled");
-          else navEl.classList.remove("scrolled");
+        ticking = false;
+        const isScrolled = window.scrollY > 80;
+        if (isScrolled !== lastScrolled) {
+          lastScrolled = isScrolled;
+          const navEl = document.getElementById("mainNav");
+          if (navEl) navEl.classList.toggle("scrolled", isScrolled);
         }
+
         const vh = window.innerHeight || 900;
-        document
-          .querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale")
-          .forEach((el) => {
-            const r = el.getBoundingClientRect();
-            if (r.top < vh + 350) el.classList.add("visible");
-          });
-        document.querySelectorAll(".why-frame").forEach((el) => {
+        const pendingReveals = document.querySelectorAll(
+          ".reveal:not(.visible), .reveal-left:not(.visible), .reveal-right:not(.visible), .reveal-scale:not(.visible)"
+        );
+        pendingReveals.forEach((el) => {
           const r = el.getBoundingClientRect();
-          if (r.top < vh + 350) el.classList.add("is-visible");
+          if (r.top < vh + 320) el.classList.add("visible");
+        });
+
+        const pendingFrames = document.querySelectorAll(".why-frame:not(.is-visible)");
+        pendingFrames.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < vh + 320) el.classList.add("is-visible");
         });
       };
 
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        rafId = window.requestAnimationFrame(syncVisibility);
+      };
+
       syncVisibility();
-      origWinAdd("scroll", syncVisibility, { passive: true });
-      trackedWindowListeners.push(["scroll", syncVisibility, { passive: true }]);
+      origWinAdd("scroll", onScroll, { passive: true });
+      trackedWindowListeners.push(["scroll", onScroll, { passive: true }]);
+      return () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      };
     };
 
+    let cancelScrollRaf: (() => void) | undefined;
     let retryTimer: ReturnType<typeof setTimeout> | null = null;
     const tryRun = (attempt = 0) => {
       const w = window as unknown as Record<string, unknown>;
       if ((w.Swiper && w.GLightbox) || attempt >= 15) {
-        runScripts();
+        cancelScrollRaf = runScripts();
       } else {
         retryTimer = setTimeout(() => tryRun(attempt + 1), 40);
       }
@@ -381,6 +406,7 @@ export default function PageRenderer({
     return () => {
       cancelled = true;
       cancelWait?.();
+      cancelScrollRaf?.();
       if (retryTimer) clearTimeout(retryTimer);
       container.removeEventListener("click", handleClick);
       document.removeEventListener("click", handleDocClickOutside);
