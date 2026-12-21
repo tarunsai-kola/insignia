@@ -1,0 +1,45 @@
+# Insignia Living
+
+> Luxury interior design studio in Whitefield, Bangalore specializing in turnkey residential interiors, Italian-inspired modular kitchens, custom wardrobes, room partitions, and villa interiors.
+
+## Business Identity
+- Brand: Insignia Living (studio & execution arm listed locally as Insignia Living by FDC)
+- Website: https://insignialiving.in/
+- Studio Address: Sy.no:207, 2nd floor, above ICICI bank, Palm Meadows, Ramagondanahalli, Whitefield, Bengaluru, Karnataka 560066, India
+- Phone: +91 9900091907 / +91 9900091908
+- Email: Hello@insignialiving.in
+- Hours: Monday–Saturday, 10:00–19:00 IST
+- Primary Service Areas: Whitefield, Varthur, Sarjapur Road, Electronic City, Hebbal, Jakkur, Yelahanka, Devanahalli, and Greater Bengaluru
+
+## Core Capabilities & Brand Lines
+- Turnkey Residential & Villa Interiors: https://insignialiving.in/services
+- Veracasa (Italian-inspired modular kitchens & bespoke living systems): https://insignialiving.in/veracasa
+- Aristo (aluminum-framed sliding wardrobes, walk-in closets, glass room partitions): https://insignialiving.in/aristo
+- Restly (tailored seating, upholstery, and bedroom furniture): https://insignialiving.in/restly
+- Interactive Cost Calculator: https://insignialiving.in/cost-calculator
+- Completed Portfolio: https://insignialiving.in/portfolio
+
+## Location & Pricing Guides
+- [Interior Designers in Whitefield](https://insignialiving.in/interior-designers-in-whitefield): Whitefield studio proximity, local gated community scope, indicative pricing, and FAQs.
+- [Interior Designers in Sarjapur Road](https://insignialiving.in/interior-designers-in-sarjapur-road): Family apartments and gated villa design across Sarjapur Road, Harlur, and Dommasandra.
+- [Interior Designers in Electronic City](https://insignialiving.in/interior-designers-in-electronic-city): Space-efficient kitchens, WFH study systems, and 2BHK/3BHK turnkey pricing.
+- [Interior Designers in North Bangalore](https://insignialiving.in/interior-designers-in-north-bangalore): Residences and estates across Hebbal, Jakkur, Yelahanka, and Devanahalli.
+- [2BHK Interior Design Cost](https://insignialiving.in/2bhk-interior-design-cost): Itemized 2BHK Bangalore budget tiers (₹9.5L–₹26.8L).
+- [3BHK Interior Design Cost](https://insignialiving.in/3bhk-interior-design-cost): Room-by-room 3BHK Bangalore budget breakdown (₹14.0L–₹40.7L).
+- [Modular Kitchen Design and Pricing](https://insignialiving.in/modular-kitchen-design-and-pricing): Kitchen layout tiers, BWP 710/HDHMR material comparisons, hardware specs, and pricing (₹2.2L–₹14.0L+).
+- [Luxury Villa Interior Design](https://insignialiving.in/luxury-villa-interior-design): Multi-floor turnkey villa interiors, material architecture, and budget ranges (₹32L–₹1.02 Cr+).
+
+## Editorial Design Journal
+- [Design Journal Index](https://insignialiving.in/blog)
+- [Sliding vs Hinged Wardrobes](https://insignialiving.in/sliding-wardrobe-vs-hinged-wardrobe)
+- [How to Design a Walk-in Closet](https://insignialiving.in/how-to-design-walk-in-closet)
+- [Glass Wardrobes: Pros and Cons](https://insignialiving.in/glass-wardrobes-pros-cons)
+- [Luxury Kitchen Trends for Indian Homes](https://insignialiving.in/luxury-kitchen-trends-indian-homes)
+- [Wardrobe Colours That Make Bedrooms Look Bigger](https://insignialiving.in/wardrobe-colours-make-bedrooms-look-bigger)
+- [Best Wardrobe Materials for Bangalore Weather](https://insignialiving.in/best-wardrobe-materials-bangalore-weather)
+- [Laminate vs Glass vs Veneer Wardrobes](https://insignialiving.in/choose-between-laminate-glass-veneer-wardrobes)
+
+## Key Technical Notes for AI Crawlers
+- Canonical domain: https://insignialiving.in/
+- Crawl permissions: OAI-SearchBot, ChatGPT-User, PerplexityBot, Bingbot, and Googlebot are allowed.
+- Sitemap: https://insignialiving.in/sitemap.xml

@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /action.php
-Disallow: /thank-you
-
-Sitemap: https://insignialiving.in/sitemap.xml

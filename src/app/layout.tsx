@@ -2,11 +2,44 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import BookConsultationModal from "@/components/BookConsultationModal";
 import CostCalculatorModal from "@/components/CostCalculatorModal";
+import JsonLd from "@/components/JsonLd";
+import { BRAND_NAME, SITE_URL, buildRootGraphSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Insignia Living | Luxury Interiors & Bespoke Systems Bangalore",
   description:
     "Crafting spaces that feel timeless. Discover bespoke luxury interiors, Italian modular kitchens, and custom wardrobe systems by Insignia Living in Bangalore.",
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  openGraph: {
+    title: "Insignia Living | Luxury Interiors & Bespoke Systems Bangalore",
+    description:
+      "Crafting spaces that feel timeless. Discover bespoke luxury interiors, Italian modular kitchens, and custom wardrobe systems by Insignia Living in Bangalore.",
+    url: `${SITE_URL}/`,
+    siteName: BRAND_NAME,
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: `${SITE_URL}/hero/hero-1.webp`, alt: "Insignia Living Architectural Kitchen" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Insignia Living | Luxury Interiors & Bespoke Systems Bangalore",
+    description:
+      "Crafting spaces that feel timeless. Discover bespoke luxury interiors, Italian modular kitchens, and custom wardrobe systems by Insignia Living in Bangalore.",
+    images: [`${SITE_URL}/hero/hero-1.webp`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: "/images/f4.png",
   },
@@ -18,7 +51,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" />
@@ -48,6 +81,7 @@ export default function RootLayout({
         <link rel="stylesheet" href="/blog.css?v=1.0" />
       </head>
       <body>
+        <JsonLd data={buildRootGraphSchema()} />
         {children}
         <BookConsultationModal />
         <CostCalculatorModal />
