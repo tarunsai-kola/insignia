@@ -7,6 +7,21 @@ export default function nextConfig(phase) {
     images: {
       unoptimized: true,
     },
+    async redirects() {
+      return [
+        {
+          source: "/:path*",
+          has: [
+            {
+              type: "host",
+              value: "www\\.insignialiving\\.in",
+            },
+          ],
+          destination: "https://insignialiving.in/:path*",
+          permanent: true,
+        },
+      ];
+    },
     async headers() {
       return [
         {
@@ -31,6 +46,21 @@ export default function nextConfig(phase) {
             {
               key: "Permissions-Policy",
               value: "camera=(), microphone=(), geolocation=()",
+            },
+          ],
+        },
+        {
+          source: "/:path*",
+          has: [
+            {
+              type: "host",
+              value: ".*\\.vercel\\.app",
+            },
+          ],
+          headers: [
+            {
+              key: "X-Robots-Tag",
+              value: "noindex, nofollow",
             },
           ],
         },

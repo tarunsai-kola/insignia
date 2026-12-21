@@ -107,26 +107,26 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "interior-designers-in-whitefield",
     category: "location",
     navTitle: "Interior Designers in Whitefield",
-    metaTitle: "Interior Designers in Whitefield Bangalore | Insignia Living",
+    metaTitle: "Luxury Interior Designers in Whitefield Bangalore | Insignia Living",
     metaDescription:
-      "Bespoke luxury interior designers in Whitefield, Bangalore. Visit our Palm Meadows Experience Centre, inspect real Whitefield projects, transparent pricing from ₹9.5L, and genuine homeowner reviews.",
+      "Bespoke luxury interior designers in Whitefield, Bangalore. Visit our Palm Meadows Experience Centre for luxury villa interiors, premium apartment interiors, Italian modular kitchens, and custom wardrobes.",
     heroEyebrow: "Whitefield Experience Studio · East Bangalore",
     heroTitle: "Interior Designers in Whitefield",
     heroSubtitle:
-      "Architectural turnkey interiors, Italian-inspired kitchens, and custom wardrobe systems engineered steps from Palm Meadows, Varthur, and ITPL.",
+      "Architectural turnkey interiors, Italian-inspired modular kitchens, and custom wardrobe systems engineered steps from Palm Meadows, Varthur, and ITPL.",
     heroImage: "/hero/hero-1.webp",
     calculatorType: "home",
     quickStats: [
       { value: "5 mins", label: "From Varthur & ITPL" },
-      { value: "45 Days", label: "Factory Turnkey Handover" },
+      { value: "45 Days*", label: "Modular Turnkey Target" },
       { value: "₹1,850+", label: "Avg. Rate / Sq.Ft." },
-      { value: "4.9★", label: "Verified Google Rating" },
+      { value: "15+ Yrs", label: "Industry Exposure" },
     ],
     introLabel: "Whitefield Architectural Practice",
     introTitle: "Tailored for Whitefield Residences, Sky Decks & Courtyard Villas",
     introParagraphs: [
-      "Anchored directly at Palm Meadows along Ramagondanahalli Main Road, our Whitefield design studio serves homeowners across Prestige Lakeside Habitat, Prestige Shantiniketan, Sobha Windsor, Brigade Cosmopolis, and Adarsh Palm Meadows. Because our senior designers and project engineers work five minutes from your site, site measurements, civil electrical checks, and material sign-offs happen without commuting friction.",
-      "Every piece of cabinetry is precision-machined inside our in-house Bangalore factory using calibrated German edge-banding, boiling-water-proof (BWP 710) ply in wet zones, Aristo slimline aluminum profiles, and Blum soft-close hardware—resulting in millimeter alignment even against uneven builder walls.",
+      "Anchored directly at Palm Meadows along Ramagondanahalli Main Road, our Whitefield design studio serves homeowners looking for luxury interior designers in Whitefield across Prestige Lakeside Habitat, Prestige Shantiniketan, Sobha Windsor, Brigade Cosmopolis, and Adarsh Palm Meadows. Because our senior designers and project engineers work minutes from your site, measurements, civil electrical checks, and material sign-offs happen without commuting friction.",
+      "From premium apartment interiors and luxury villa interiors in Whitefield to Italian modular kitchens and custom wardrobe systems, cabinetry is precision-machined inside our in-house Bangalore factory using calibrated edge-banding, boiling-water-proof (BWP 710) ply in wet zones, Aristo slimline aluminum profiles, and Blum soft-close hardware—resulting in millimeter alignment even against uneven builder walls.",
     ],
     highlights: [
       {
@@ -137,9 +137,9 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
       },
       {
         icon: "fa-industry",
-        title: "Zero-Delay Factory Execution",
+        title: "Controlled Factory Execution",
         description:
-          "90% of cutting, pressing, and lacquering finishes in our controlled Bengaluru facility—minimizing society noise and guaranteeing clean 45-day apartment handovers.",
+          "Precision cutting, pressing, and lacquering finish inside our controlled Bengaluru facility—minimizing society noise and supporting predictable 45-day* apartment installations.",
       },
       {
         icon: "fa-layer-group",
@@ -149,9 +149,9 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
       },
       {
         icon: "fa-shield-alt",
-        title: "10-Year Structural Warranty",
+        title: "Documented Warranty Support",
         description:
-          "Backed by moisture-resistant core boards suited to East Bangalore lake-belt humidity, documented BOQ specs, and lifetime hardware service support.",
+          "Built with moisture-resistant core boards suited to East Bangalore lake-belt humidity, documented BOQ specs, and manufacturer-backed hardware warranty support.",
       },
     ],
     projectsLabel: "Executed Nearby",
@@ -807,7 +807,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
       { value: "2,200–6K+", label: "Typical North Blr Sizes" },
       { value: "Italian PU", label: "Signature Millwork Standard" },
       { value: "50–65d", label: "Full Residence Timeline" },
-      { value: "4.9★", label: "Verified Client Rating" },
+      { value: "15+ Yrs", label: "Industry Exposure" },
     ],
     introLabel: "North Bengaluru Architecture",
     introTitle: "Proportioned Luxury for Hebbal Sky Apartments & Yelahanka Estates",
@@ -1061,9 +1061,9 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
       },
       {
         icon: "fa-sliders-h",
-        title: "Hardware That Lasts Decades",
+        title: "Engineered European Hardware",
         description:
-          "Never compromise on kitchen tandem boxes or heavy sliding tracks—Blum & Hettich runners guarantee effortless daily motion for 15+ years.",
+          "Never compromise on kitchen tandem boxes or heavy sliding tracks—Blum & Hettich runners are engineered for smooth, reliable daily motion over long-term use.",
       },
     ],
     projectsLabel: "Real 2BHK Budgets",

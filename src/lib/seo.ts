@@ -62,7 +62,7 @@ export const SITE_ROUTES = [
 ];
 
 export function canonicalUrl(path: string): string {
-  if (!path || path === "/") return `${SITE_URL}/`;
+  if (!path || path === "/") return SITE_URL;
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 

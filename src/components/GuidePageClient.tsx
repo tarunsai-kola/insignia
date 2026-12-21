@@ -15,7 +15,6 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
   const [calcSubOpen, setCalcSubOpen] = useState(false);
   const [aristoSubOpen, setAristoSubOpen] = useState(false);
   const [activeTier, setActiveTier] = useState<"essential" | "signature" | "italian">("signature");
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [lightboxImg, setLightboxImg] = useState<{ src: string; caption: string } | null>(null);
 
   useEffect(() => {
@@ -535,23 +534,44 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
             <h2 className="guide-heading">Practical Answers Before You Start</h2>
 
             <div className="guide-faq-list">
-              {guide.faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div className={`guide-faq-item${isOpen ? " open" : ""}`} key={faq.question}>
-                    <button
-                      type="button"
-                      className="guide-faq-trigger"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    >
-                      <span>{faq.question}</span>
-                      <i className="fas fa-chevron-down" aria-hidden="true" />
-                    </button>
-                    {isOpen ? <div className="guide-faq-answer">{faq.answer}</div> : null}
-                  </div>
-                );
-              })}
+              {guide.faqs.map((faq, idx) => (
+                <details className="guide-faq-item" open={idx === 0} key={faq.question}>
+                  <summary className="guide-faq-trigger">
+                    <span>{faq.question}</span>
+                    <i className="fas fa-chevron-down" aria-hidden="true" />
+                  </summary>
+                  <div className="guide-faq-answer">{faq.answer}</div>
+                </details>
+              ))}
+            </div>
+
+            <div className="guide-studio-bar">
+              <div className="guide-studio-item">
+                <strong>Visit Our Whitefield Studio</strong>
+                <p>
+                  Sy.no:207, 2nd floor, above ICICI bank, Palm Meadows, Ramagondanahalli,
+                  Whitefield, Bengaluru, Karnataka 560066
+                </p>
+              </div>
+              <div className="guide-studio-item">
+                <strong>Direct Consultations</strong>
+                <p>
+                  <a href="tel:+919900091907">+91 9900091907</a> /{" "}
+                  <a href="tel:+919900091908">+91 9900091908</a>
+                  <br />
+                  <a href="mailto:Hello@insignialiving.in">Hello@insignialiving.in</a>
+                </p>
+              </div>
+              <div className="guide-studio-item">
+                <strong>Collections &amp; Hours</strong>
+                <p>
+                  Mon–Sat: 10:00 AM – 7:00 PM IST
+                  <br />
+                  <Link href="/veracasa">Veracasa Kitchens</Link> ·{" "}
+                  <Link href="/aristo">Aristo Wardrobes</Link> ·{" "}
+                  <Link href="/restly">Restly</Link>
+                </p>
+              </div>
             </div>
 
             <div style={{ marginTop: 64 }}>
