@@ -54,7 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       {process.env.VERCEL_ENV === "production" && (
-        <GoogleTagManager gtmId="GTM-K8TVXLHH" />
+        <GoogleTagManager gtmId="GTM-PT787XFN" />
       )}
       <head>
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
