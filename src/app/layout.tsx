@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { GoogleTagManager } from "@next/third-parties/google";
 import BookConsultationModal from "@/components/BookConsultationModal";
 import CostCalculatorModal from "@/components/CostCalculatorModal";
 import JsonLd from "@/components/JsonLd";
@@ -52,6 +53,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-IN">
+      {process.env.VERCEL_ENV === "production" && (
+        <GoogleTagManager gtmId="GTM-K8TVXLHH" />
+      )}
       <head>
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" />
