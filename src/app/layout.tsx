@@ -81,7 +81,7 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
         />
-        <link rel="stylesheet" href="/styles.css?v=3.0" />
+        <link rel="stylesheet" href="/styles.css?v=4.0" />
         <link rel="stylesheet" href="/blog.css?v=2.0" />
       </head>
       <body>
