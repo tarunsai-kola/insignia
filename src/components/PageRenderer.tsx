@@ -43,7 +43,6 @@ export default function PageRenderer({
   scripts = [],
 }: PageRendererProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const curtainRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   const cssMarkup = useMemo(() => (css ? { __html: css } : null), [css]);
@@ -52,65 +51,6 @@ export default function PageRenderer({
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-
-    const curtain = curtainRef.current;
-    if (curtain) {
-      curtain.classList.remove("is-ready");
-      curtain.setAttribute("aria-hidden", "false");
-    }
-
-    let cancelled = false;
-
-    const markReady = () => {
-      if (cancelled) return;
-      const el = curtainRef.current;
-      if (el) {
-        el.classList.add("is-ready");
-        el.setAttribute("aria-hidden", "true");
-      }
-    };
-
-    // Fast readiness check (50ms-150ms max) for critical hero/logo images
-    const waitForCriticalImages = () => {
-      const criticalImgs = Array.from(
-        container.querySelectorAll<HTMLImageElement>('img[data-critical="true"]')
-      ).filter((img) => {
-        const style = window.getComputedStyle(img);
-        if (style.display === "none" || style.visibility === "hidden") return false;
-        let p: HTMLElement | null = img.parentElement;
-        while (p && p !== container) {
-          if (window.getComputedStyle(p).display === "none") return false;
-          p = p.parentElement;
-        }
-        return true;
-      });
-
-      if (!criticalImgs.length || criticalImgs.every((img) => img.complete)) {
-        const t = setTimeout(markReady, 50);
-        return () => clearTimeout(t);
-      }
-
-      const waitOne = (img: HTMLImageElement) =>
-        new Promise<void>((resolve) => {
-          if (img.complete) {
-            resolve();
-          } else {
-            img.addEventListener("load", () => resolve(), { once: true });
-            img.addEventListener("error", () => resolve(), { once: true });
-          }
-        });
-
-      const safetyTimer = setTimeout(markReady, 200);
-
-      Promise.all(criticalImgs.map(waitOne)).then(() => {
-        clearTimeout(safetyTimer);
-        markReady();
-      });
-
-      return () => clearTimeout(safetyTimer);
-    };
-
-    const cancelWait = waitForCriticalImages();
 
     // Ensure all lazy images remain visible immediately as the browser loads them
     container
@@ -404,8 +344,6 @@ export default function PageRenderer({
     tryRun();
 
     return () => {
-      cancelled = true;
-      cancelWait?.();
       cancelScrollRaf?.();
       if (retryTimer) clearTimeout(retryTimer);
       container.removeEventListener("click", handleClick);
@@ -424,22 +362,10 @@ export default function PageRenderer({
   }, [html, scripts, router]);
 
   return (
-    <>
-      <div
-        ref={curtainRef}
-        className="page-ready-curtain"
-        aria-hidden={false}
-      >
-        <img src="/images/blacklogo.png" alt="Insignia Living" className="curtain-logo" />
-        <div className="curtain-bar">
-          <span />
-        </div>
-      </div>
-      <StaticPageContent
-        containerRef={containerRef}
-        cssMarkup={cssMarkup}
-        htmlMarkup={htmlMarkup}
-      />
-    </>
+    <StaticPageContent
+      containerRef={containerRef}
+      cssMarkup={cssMarkup}
+      htmlMarkup={htmlMarkup}
+    />
   );
 }
