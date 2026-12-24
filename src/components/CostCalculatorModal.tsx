@@ -75,6 +75,7 @@ export function CostCalculatorForm({
   const [name, setName] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
   const [error, setError] = useState<string>("");
+  const [submitting, setSubmitting] = useState<boolean>(false);
 
   useEffect(() => {
     setCalcType(initialType);
@@ -94,8 +95,13 @@ export function CostCalculatorForm({
     setStep(2);
   };
 
-  const handleStep2Submit = (e: React.FormEvent) => {
+  const handleStep2Submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+    if (!name.trim() || name.trim().length < 2) {
+      setError("Please enter your full name.");
+      return;
+    }
     let digits = phone.replace(/\D/g, "");
     if (digits.length >= 12 && digits.startsWith("91")) {
       digits = digits.slice(2);
@@ -105,7 +111,40 @@ export function CostCalculatorForm({
       return;
     }
     setError("");
-    setStep(3);
+    setSubmitting(true);
+    try {
+      const calcTypeLabel =
+        calcType === "home"
+          ? "Home Interior"
+          : calcType === "kitchen"
+          ? "Modular Kitchen"
+          : "Wardrobe";
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "cost_calculator",
+          calculatorType: calcTypeLabel,
+          bhk,
+          tier: tierLabel,
+          location: location.trim(),
+          name: name.trim(),
+          phone: `+91 ${digits}`,
+          estimate,
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!res.ok || !data?.ok) {
+        setError(data?.error || "Unable to submit right now. Please try again.");
+        return;
+      }
+      setStep(3);
+    } catch {
+      setError("Network error while submitting. Please try again or call +91 9900091907.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetAll = () => {
@@ -250,7 +289,7 @@ export function CostCalculatorForm({
 
           <div className="cc-field">
             <label className="cc-label" htmlFor="ccNameInput">
-              Your Name (Optional)
+              Your Name
             </label>
             <input
               id="ccNameInput"
@@ -259,6 +298,8 @@ export function CostCalculatorForm({
               placeholder="Enter your full name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              required
+              autoFocus
             />
           </div>
 
@@ -273,7 +314,7 @@ export function CostCalculatorForm({
               placeholder="Enter 10-digit mobile number"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              autoFocus
+              required
             />
           </div>
 
@@ -283,6 +324,7 @@ export function CostCalculatorForm({
             <button
               type="button"
               className="cc-secondary-btn"
+              disabled={submitting}
               onClick={() => {
                 setError("");
                 setStep(1);
@@ -290,8 +332,8 @@ export function CostCalculatorForm({
             >
               &larr; Back
             </button>
-            <button type="submit" className="cc-submit-btn">
-              Get Estimate &amp; Submit
+            <button type="submit" className="cc-submit-btn" disabled={submitting}>
+              {submitting ? "Submitting..." : "Get Estimate & Submit"}
             </button>
           </div>
         </form>

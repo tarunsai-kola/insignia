@@ -24,11 +24,13 @@ export default function BookConsultationModal() {
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const closeModal = () => {
     setIsOpen(false);
     setSubmitted(false);
+    setSubmitting(false);
     setError("");
     setName("");
     setPhone("");
@@ -61,8 +63,9 @@ export default function BookConsultationModal() {
     };
   }, [isOpen]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     if (!name.trim() || name.trim().length < 2) {
       setError("Please enter your full name.");
       return;
@@ -76,7 +79,30 @@ export default function BookConsultationModal() {
       return;
     }
     setError("");
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "book_consultation",
+          name: name.trim(),
+          phone: phone.trim(),
+          location: location.trim(),
+          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!res.ok || !data?.ok) {
+        setError(data?.error || "Unable to submit right now. Please try again.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError("Network error while submitting. Please try again or call +91 9900091907.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (!isOpen) return null;
@@ -191,9 +217,9 @@ export default function BookConsultationModal() {
 
                 {error ? <p className="bc-error">{error}</p> : null}
 
-                <button type="submit" className="bc-enter-btn">
-                  <span>Enter</span>
-                  <i className="fas fa-arrow-right" />
+                <button type="submit" className="bc-enter-btn" disabled={submitting}>
+                  <span>{submitting ? "Submitting..." : "Enter"}</span>
+                  {!submitting ? <i className="fas fa-arrow-right" /> : null}
                 </button>
               </form>
             </>
