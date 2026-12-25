@@ -1,0 +1,210 @@
+/* Remove Empty P */
+jQuery("p:empty").remove();
+
+/* Element is in Viewport */
+jQuery.fn.isInViewport = function () {
+  var elementTop = jQuery(this).offset().top;
+  var elementBottom = elementTop + jQuery(this).outerHeight();
+
+  var viewportTop = jQuery(window).scrollTop();
+  var viewportBottom = viewportTop + jQuery(window).height();
+
+  return elementBottom > viewportTop && elementTop < viewportBottom;
+};
+
+/* SlideUp Effect */
+jQuery(window).on("load resize scroll", function () {
+  var invisible = jQuery(".invisible-custom, .elementor-invisible");
+  if (invisible.length) {
+    jQuery(invisible).each(function () {
+      if (jQuery(this).isInViewport()) {
+        jQuery(this).addClass("animated fadeInUp");
+        jQuery(this).removeClass("invisible-custom");
+        jQuery(this).removeClass("elementor-invisible");
+      }
+    });
+  }
+});
+
+// document.addEventListener("DOMContentLoaded", function () {
+//   var lazyVideos = [].slice.call(document.querySelectorAll("video.lazy"));
+
+//   if ("IntersectionObserver" in window) {
+//     var lazyVideoObserver = new IntersectionObserver(function (entries, observer) {
+//       entries.forEach(function (video) {
+//         if (video.isIntersecting) {
+//           for (var source in video.target.children) {
+//             var videoSource = video.target.children[source];
+//             if (typeof videoSource.tagName === "string" && videoSource.tagName === "SOURCE") {
+//               videoSource.src = videoSource.dataset.src;
+//             }
+//           }
+
+//           video.target.load();
+//           video.target.classList.remove("lazy");
+//           lazyVideoObserver.unobserve(video.target);
+//         }
+//       });
+//     });
+
+//     lazyVideos.forEach(function (lazyVideo) {
+//       lazyVideoObserver.observe(lazyVideo);
+//     });
+//   }
+// });
+
+jQuery(document).ready(function ($) {
+  var delay = 100;
+  setTimeout(function () {
+    jQuery(".closeAccordion .elementor-tab-title").removeClass(
+      "elementor-active"
+    );
+    jQuery(".closeAccordion .elementor-tab-content").css("display", "none");
+  }, delay);
+});
+
+// ACCORDION LANDING PAGE USA
+jQuery(document).ready(function () {
+  jQuery(".uc_ac_box").on("click", function () {
+    // Verifica se l'accordion è stato appena aperto
+    const accordionParent = jQuery(this).closest(".elementor-col-50");
+    const accordionContainer = jQuery(this).closest(".uc_ac_box");
+    if (accordionParent && !accordionContainer.hasClass("uc-item-active")) {
+      // Ottieni il nome del prodotto dall'elemento h2
+      const productName = accordionParent.find("#product-title").text().trim();
+
+      // Invia i dati a Google Tag Manager tramite datalayer.push
+      dataLayer.push({
+        event: "accordionOpen", // Personalizza l'evento come preferisci
+        productName: productName,
+      });
+    }
+  });
+});
+
+window.onload = function () {
+  // Elenco dei nomi dei file CSS da modificare
+  var cssFileNames = [
+    "mailup-public.css",
+    "wordpress-store-locator-public.css",
+    "style.min.css",
+    "all.min.css",
+    "bootstrap.min.css",
+    "general.css",
+    "footer.css",
+    "search.css",
+    "frontend-lite.min.css",
+    "colors.css",
+    "theme.min.css",
+    "fontawesome.min.css",
+    "frontend.min.css",
+    "elementor-icons.min.css",
+  ];
+
+  cssFileNames.forEach(function (fileName) {
+    var cssLinks = document.querySelectorAll(
+      `link[rel="stylesheet"][media="print"]`
+    );
+
+    cssLinks.forEach(function (link) {
+      if (link.href.includes(fileName)) {
+        link.media = "all";
+      }
+    });
+  });
+  jQuery("select.form__input").select2();
+  jQuery("select#campo39").select2({
+    minimumResultsForSearch: Infinity,
+  });
+};
+
+// Imposta il media su 'print' inizialmente solo per i fogli di stile specificati
+document.addEventListener("DOMContentLoaded", function () {
+  var cssFileNames = [
+    "mailup-public.css",
+    "wordpress-store-locator-public.css",
+    "style.min.css",
+    "all.min.css",
+    "bootstrap.min.css",
+    "general.css",
+    "footer.css",
+    "search.css",
+    "frontend-lite.min.css",
+    "colors.css",
+    "theme.min.css",
+    "fontawesome.min.css",
+    "frontend.min.css",
+    "elementor-icons.min.css",
+  ];
+
+  cssFileNames.forEach(function (fileName) {
+    var cssLinks = document.querySelectorAll(`link[rel="stylesheet"]`);
+
+    cssLinks.forEach(function (link) {
+      if (link.href.includes(fileName)) {
+        link.media = "print";
+      }
+    });
+  });
+});
+
+// Set Slide to Active if there is only one Slide
+jQuery(".swiper-wrapper").each(function () {
+  var slider = jQuery(this);
+  if (slider.children().length == 1) {
+    slider.find(".swiper-slide").addClass("swiper-slide-active");
+  }
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  setTimeout(function () {
+    // Controlla che Swiper sia caricato
+    //if (typeof Swiper !== "undefined") {
+    if (typeof Swiper !== "undefined") {
+      // Inizializza Swiper (se necessario personalizza le opzioni)
+      var swiper = new Swiper(".swiper-container", {
+        slidesPerView: 1,
+        spaceBetween: 10,
+        loop: true,
+      });
+
+      // Rimuovi la classe nascosta al completamento
+      document.body.classList.add("swiper-loaded");
+    } else {
+    }
+  }, 500);
+});
+
+// === CONTACT FORM CONDITIONAL FIELDS ===
+(function ($) {
+  "use strict";
+
+  $(document).ready(function () {
+    var requestTypeSelect = $('select[name="request-type"]');
+    var postVenditaFields = $(".post-vendita-field");
+
+    if (requestTypeSelect.length === 0) return;
+
+    function togglePostVenditaFields() {
+      var selectedValue = requestTypeSelect.val();
+      var postVenditaValues = [
+        "Post Vendita",
+        "After-sales",
+        "Service après-vente",
+        "Kundendienst",
+      ];
+      var isPostVendita = postVenditaValues.includes(selectedValue);
+      if (isPostVendita) {
+        postVenditaFields.show().css("display", "flex");
+      } else {
+        postVenditaFields.hide();
+        postVenditaFields
+          .find('input[type="text"], input[type="date"], input[type="file"]')
+          .val("");
+      }
+    }
+
+    togglePostVenditaFields();
+    requestTypeSelect.on("change", togglePostVenditaFields);
+  });
+})(jQuery);

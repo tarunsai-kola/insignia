@@ -10,12 +10,17 @@ const POPULAR_LOCATIONS = [
   "Jayanagar",
 ];
 
-function isValidIndianPhone(raw: string): boolean {
+function normalizeIndianPhone(raw: string): string | null {
   let digits = raw.replace(/\D/g, "");
-  if (digits.length >= 12 && digits.startsWith("91")) {
+  if (digits.length === 12 && digits.startsWith("91")) {
     digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith("0")) {
+    digits = digits.slice(1);
   }
-  return digits.length === 10 && /^[6-9][0-9]{9}$/.test(digits);
+  if (digits.length !== 10 || !/^[6-9][0-9]{9}$/.test(digits)) {
+    return null;
+  }
+  return `+91 ${digits}`;
 }
 
 export default function BookConsultationModal() {
@@ -70,7 +75,8 @@ export default function BookConsultationModal() {
       setError("Please enter your full name.");
       return;
     }
-    if (!isValidIndianPhone(phone)) {
+    const normalizedPhone = normalizeIndianPhone(phone);
+    if (!normalizedPhone) {
       setError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
@@ -87,7 +93,7 @@ export default function BookConsultationModal() {
         body: JSON.stringify({
           source: "book_consultation",
           name: name.trim(),
-          phone: phone.trim(),
+          phone: normalizedPhone,
           location: location.trim(),
           pageUrl: typeof window !== "undefined" ? window.location.href : "",
         }),

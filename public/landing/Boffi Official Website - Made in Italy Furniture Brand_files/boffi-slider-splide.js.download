@@ -1,0 +1,114 @@
+var sliders = document.querySelectorAll(".splide.standard");
+if (sliders.length) {
+  document.querySelectorAll(".splide.standard").forEach((carousel) =>
+    new Splide(carousel, {
+      type: "loop",
+      breakpoints: {
+        992: {
+          autoWidth: false,
+          arrows: false,
+        },
+      },
+      autoWidth: false,
+      preloadPages: 4,
+      trimSpace: false,
+      arrowPath: "M15 30L27 20L15 10",
+      gap: "20px",
+      padding: "15%",
+    }).mount()
+  );
+}
+
+var slider2 = document.querySelectorAll(".splide.autoscroll");
+if (slider2.length) {
+  new Splide(".splide.autoscroll").mount(window.splide.Extensions);
+  var splide = new Splide(".splide.autoscroll", {
+    autoScroll: {
+      speed: 2,
+    },
+    arrows: false,
+    breakpoints: {
+      992: {
+        fixedWidth: 224,
+        gap: "103px",
+      },
+    },
+    fixedWidth: 411,
+    arrowPath: "M15 30L27 20L15 10",
+    gap: "166px",
+  });
+  splide.mount();
+}
+
+// TIMELINE
+
+var slider3 = document.querySelectorAll(".splide.timeline");
+if (slider3.length) {
+  var splide = new Splide(".splide.timeline", {
+    perMove: 1,
+    gap: "20px",
+  });
+
+  var timelineButtons = document.getElementsByClassName("timelineButton");
+  var current;
+  var newIndex;
+  var counter = 0;
+  for (var i = 0; i < timelineButtons.length; i++) {
+    inittimelineButton(timelineButtons[i], counter);
+    var counter = counter + 4;
+  }
+  timelineButtons[0].classList.add("is-checked");
+
+  splide.mount();
+
+  splide.on("move", function () {
+    var currentIndex = splide.index;
+
+    // Rimuovere la classe "is-checked" da tutti i pulsanti
+    for (var i = 0; i < timelineButtons.length; i++) {
+      timelineButtons[i].classList.remove("is-checked");
+    }
+
+    newIndex = Math.ceil(currentIndex / 4);
+    if (currentIndex % 4 != 0) {
+      timelineButtons[newIndex - 1].classList.add("is-checked");
+    } else {
+      timelineButtons[newIndex].classList.add("is-checked");
+    }
+  });
+}
+
+function inittimelineButton(timelineButton, index) {
+  timelineButton.addEventListener("click", function () {
+    timelineButtons[0].classList.remove("is-checked");
+
+    splide.go(index);
+
+    for (var i = 0; i < timelineButtons.length; i++) {
+      timelineButtons[i].classList.remove("is-checked");
+    }
+
+    if (timelineButton) {
+      timelineButton.classList.add("is-checked");
+      current = timelineButton;
+    }
+  });
+}
+
+var projectSliders = document.querySelectorAll(".splide.project");
+if (projectSliders.length) {
+  document.querySelectorAll(".splide.project").forEach((carousel) =>
+    new Splide(carousel, {
+      type: "loop",
+      breakpoints: {
+        992: {
+          perPage: 1,
+        },
+      },
+      perPage: 2,
+      perMove: 1,
+      gap: "20px",
+      preloadPages: 2,
+    }).mount()
+  );
+}

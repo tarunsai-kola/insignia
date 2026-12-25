@@ -1,0 +1,360 @@
+// elimino href prime due voci del menu
+
+jQuery(document).ready(function () {
+  jQuery(".menu__item--navigation-link:first a").removeAttr("href");
+  jQuery(".menu__item--navigation-link:nth-child(2) a ").removeAttr("href");
+});
+
+// SEARCH
+
+jQuery(".search-icon__container").click(function () {
+  jQuery(".header-overlay").show();
+
+  jQuery(".search__container").slideDown("slow", function () {
+    if (jQuery(".search__container").is(":visible")) {
+      jQuery("body").css({
+        overflow: "hidden",
+        height: "100%",
+      });
+    } else {
+      jQuery(".header-overlay").hide();
+      jQuery("body").css({
+        overflow: "auto",
+        height: "100%",
+      });
+    }
+  });
+  jQuery(".search-icon__container img").attr(
+    "src",
+    "/wp-content/uploads/2023/03/close-search-boffi.svg"
+  );
+  setTimeout(function () {
+    jQuery(".search-icon__container").addClass("close-search");
+  }, 500);
+});
+
+jQuery(".search-icon__container--mobile").click(function () {
+  jQuery(".header-overlay").show();
+  jQuery(".search__container--mobile").slideDown("slow", function () {
+    if (jQuery(".search__container--mobile").is(":visible")) {
+      jQuery("body").css({
+        overflow: "hidden",
+        height: "100%",
+      });
+    } else {
+      jQuery(".header-overlay").hide();
+      jQuery("body").css({
+        overflow: "auto",
+        height: "100%",
+      });
+    }
+  });
+  jQuery(".search-icon__container--mobile img").attr(
+    "src",
+    "/wp-content/uploads/2023/03/close-search-boffi.svg"
+  );
+  setTimeout(function () {
+    jQuery(".search-icon__container--mobile").addClass("close-search");
+  }, 500);
+});
+
+// OVERLAY
+jQuery("body").on("click", ".header-overlay, .close-search", function () {
+  jQuery(".search__container--mobile").slideUp();
+  jQuery(".search__container").slideUp();
+  jQuery(".header-overlay").hide();
+  jQuery("body").css({
+    overflow: "auto",
+    height: "100%",
+  });
+  jQuery(
+    ".search-icon__container--mobile img, .search-icon__container img"
+  ).attr(
+    "src",
+    "/wp-content/uploads/2023/03/search-boffi.svg"
+  );
+  setTimeout(function () {
+    jQuery(
+      ".search-icon__container--mobile, .search-icon__container"
+    ).removeClass("close-search");
+  }, 500);
+});
+
+// Autofocus sul campo di ricerca quando viene mostrato
+jQuery(".search-icon__container, .search-icon__container--mobile").click(
+  function () {
+    setTimeout(function () {
+      jQuery(".elementor-search-form__input").focus();
+    }, 500);
+  }
+);
+
+// DESKTOP
+
+// OUR BRAND
+
+// Funzione ricorsiva per gestire l'apertura e chiusura dei submenu
+function toggleSubmenu(jQueryelement) {
+  var ourBrands = jQueryelement.hasClass("has_brands");
+  var hasChildren = jQueryelement.hasClass("has-children");
+  var submenuVisible = jQueryelement.data("submenu") === true;
+
+  if (hasChildren || ourBrands) {
+    if (submenuVisible) {
+      // Nascondi il submenu e le colonne 2 e 3
+      jQuery(".submenu-wrapper").removeClass("invisible");
+    }
+
+    jQuery('[data-element="column-3"]')
+      .addClass("d-none")
+      .removeClass("d-block");
+
+    if (hasChildren || ourBrands) {
+      if (dataLevel == 3) {
+        // mostra la colonna column-3
+        jQuery('[data-element="column-3"]')
+          .addClass("d-block")
+          .removeClass("d-none");
+      }
+    }
+
+    if (ourBrands) {
+      // Aggiungi la classe 'our-brands-active' al contenitore submenu__link
+      jQuery(".submenu__link").addClass("our-brands-active");
+    } else {
+      // Rimuovi la classe 'our-brands-active' se non siamo nella sezione "Our Brands"
+      jQuery(".submenu__link").removeClass("our-brands-active");
+    }
+
+    var dataLevel = jQueryelement.data("level");
+    if (!ourBrands) {
+      jQuery(".brand_logos").removeClass("d-block").addClass("d-none");
+      jQuery('[data-element="column-' + dataLevel + '"]')
+        .removeClass("d-none")
+        .addClass("d-block");
+
+      // Ottieni il livello dell'elemento cliccato
+      var dataLevel = jQueryelement.data("level");
+
+      // Nascondi tutti gli elementi con data-level maggiore di quello dell'elemento cliccato
+      var elementsToHide = jQuery("[data-level]").filter(function () {
+        if (dataLevel > 1) {
+          jQuery(".brand-loghi").removeClass("d-block").addClass("d-none");
+        } else {
+          jQuery(".brand-loghi").removeClass("d-none").addClass("d-block");
+        }
+        return jQuery(this).data("level") > dataLevel;
+      });
+
+      elementsToHide.addClass("d-none").removeClass("d-block");
+      // Mostra sempre il data-element = column-4
+      jQuery('[data-element="column-4"]').addClass("d-block");
+    } else {
+      jQuery('[data-element="column-' + dataLevel + '"]')
+        .removeClass("d-block")
+        .addClass("d-none");
+      jQuery(".brand_logos").removeClass("d-none").addClass("d-block");
+    }
+
+    // Ottieni l'id dell'elemento cliccato
+    var parentId = jQueryelement.data("menu");
+
+    // Seleziona tutti gli elementi con data-parent uguale all'id dell'elemento cliccato
+    var childElements = jQuery('[data-parent="' + parentId + '"]');
+
+    // Rimuovi la classe d-none e aggiungi la classe d-block per renderli visibili
+    childElements.removeClass("d-none").addClass("d-block");
+
+    // Nascondi tutti gli elementi con image level > dataLevel
+    var imagesToHide = jQuery('[data-image-level="' + dataLevel + '"]');
+    imagesToHide.addClass("d-none").removeClass("d-block");
+  } else {
+    // Se l'elemento non ha figli, vai all'URL dell'href
+    var url = jQueryelement.find("a").attr("href");
+    if (url) {
+      window.location.href = url;
+    }
+  }
+}
+
+jQuery(document).ready(function () {
+  // Gestisci il clic sugli elementi del menu
+  jQuery(".desktop-item").on("click", function (event) {
+    event.preventDefault();
+
+    toggleSubmenu(jQuery(this));
+  });
+
+  // Chiudi il submenu quando l'utente esce dall'area del submenu
+  jQuery(".header__submenu").mouseleave(function () {
+    jQuery(".header__submenu").addClass("invisible");
+  });
+
+  // Nascondi tutti i submenu quando si clicca fuori da essi
+  jQuery(document).on("click", function (event) {
+    if (
+      !jQuery(event.target).closest(".desktop-item").length &&
+      !jQuery(event.target).closest(".submenu-wrapper").length
+    ) {
+      jQuery(".desktop-item.active").removeClass("active");
+      jQuery(".submenu__column.active").removeClass("active");
+    }
+  });
+});
+
+// MOBILE
+
+// Funzione per mostrare solo block-1 e block-2
+function resetMobileMenu() {
+  // Nascondi tutti gli elementi con data-element diversi da 1 e che non hanno già la classe d-none
+  jQuery('[data-element]:not([data-element="1"])')
+    .not(".d-none")
+    .addClass("d-none");
+  jQuery('[data-element="1"]').removeClass("d-none");
+  jQuery(".title_row").addClass("d-none");
+  jQuery(".empty_row").addClass("d-none");
+  jQuery('[data-empty="1"]').removeClass("d-none");
+
+  jQuery(".offcanvas__container").addClass("d-none");
+  jQuery(".header__menu--open").show();
+  jQuery(".header__menu--close").hide();
+  jQuery(".search-icon__container--mobile").show();
+  jQuery(".header-overlay").removeClass("d-none"); // Aggiungi questa linea se la classe header-overlay deve essere riapparsa durante la chiusura del menu
+  jQuery(".offcanvas__block1").removeClass("d-none");
+  jQuery(".offcanvas__block2").removeClass("d-none");
+}
+
+// Funzione per aprire il menu mobile
+function openMobileMenu() {
+  resetMobileMenu();
+  jQuery(".search-icon__container--mobile img").attr(
+    "src",
+    "/wp-content/uploads/2023/03/search-boffi.svg"
+  );
+  jQuery(".offcanvas__container").removeClass("d-none");
+  jQuery(".header__menu--close").show();
+  jQuery(".header__menu--open").hide();
+  jQuery(".search-icon__container--mobile").hide();
+  jQuery(".search__container--mobile").hide();
+  jQuery(".header-overlay").addClass("d-none"); // Aggiungi questa linea se la classe header-overlay deve essere nascosta durante l'apertura del menu
+}
+
+// Funzione per chiudere il menu mobile
+function closeMobileMenu() {
+  resetMobileMenu();
+}
+
+// Gestore di eventi click per aprire il menu mobile
+jQuery(".header__menu--open").click(function () {
+  openMobileMenu();
+});
+
+// Gestore di eventi click per chiudere il menu mobile
+jQuery(".header__menu--close").click(function () {
+  closeMobileMenu();
+});
+
+// Funzione ricorsiva per mostrare le colonne mobili
+function showMobileColumn(jQueryelement) {
+  // Verifica la presenza del div con classe right-arrow
+  var hasRightArrow = jQueryelement.find(".right-arrow").length > 0;
+
+  // Se il div è presente, mostra il container successivo
+  if (hasRightArrow) {
+    jQuery(".offcanvas__block1").addClass("d-none");
+    jQuery(".offcanvas__block2").addClass("d-none");
+    var dataElement = jQueryelement.data("element");
+
+    var dataMenu = jQueryelement.data("mobile-menu");
+
+    var dataParent = jQueryelement.data("mobile-parent");
+    if (dataParent == 33299) {
+      // Show specific items for "Our Brands"
+      jQuery('[data-mobile-parent="33299"]')
+        .removeClass("d-none")
+        .addClass("d-flex");
+    } else {
+      // Hide specific items for other cases
+      jQuery('[data-mobile-parent="33299"]')
+        .removeClass("d-flex")
+        .addClass("d-none");
+    }
+    jQuery('[data-element="mobile-columns"]').removeClass("d-none");
+    jQuery('[data-container="' + (dataElement + 1) + '"]').removeClass(
+      "d-none"
+    );
+    jQuery('[data-container="' + dataElement + '"]').addClass("d-none");
+
+    jQuery('[data-empty="' + (dataElement + 1) + '"]').removeClass("d-none");
+    jQuery('[data-empty="' + dataElement + '"]').addClass("d-none");
+
+    // Utilizza la funzione ricorsiva per cercare i container con data-mobile-menu-title uguale a quello dell'elemento selezionato
+    var titleContainers = jQuery('[data-mobile-menu-title="' + dataMenu + '"]');
+    var titlePrev = jQuery('[data-mobile-menu-title="' + dataParent + '"]');
+
+    // Mostra i titleContainers corrispondenti
+    titleContainers.removeClass("d-none").addClass("d-flex");
+    titlePrev.removeClass("d-flex").addClass("d-none");
+
+    // Utilizza la funzione ricorsiva per cercare i container con data-mobile-parent uguale a quello dell'elemento selezionato
+    var parentContainers = jQuery('[data-mobile-parent="' + dataMenu + '"]');
+    var parentPrev = jQuery('[data-mobile-parent="' + dataParent + '"]');
+
+    // Mostra i parentContainers corrispondenti
+    parentContainers.removeClass("d-none").addClass("d-flex");
+    parentPrev.removeClass("d-flex").addClass("d-none");
+  }
+}
+
+// Gestore di eventi click per i mobile-item
+jQuery(".mobile-item").on("click", function () {
+  showMobileColumn(jQuery(this));
+});
+
+// Funzione per tornare al container precedente
+function goBackToPreviousContainer(jQueryelement) {
+  var parentDataMenu = jQueryelement.data("mobile-menu-title");
+  var dataLevel = jQueryelement.data("mobile-level");
+  console.log(dataLevel);
+
+  // Se dataLevel è uguale a 1, apri il menu mobile come se avessi cliccato sulla voce del menu per la prima volta
+  if (dataLevel === 1) {
+    openMobileMenu();
+  } else {
+    // Mostra il container del parentDataMenu ovvero l'elemento che ha livello pari al dataLevel
+    // Rendo visibile così il container precedente
+    jQuery('[data-container="' + dataLevel + '"]').removeClass("d-none");
+    jQuery('[data-container="' + (dataLevel + 1) + '"]').addClass("d-none");
+
+    jQuery('[data-empty="' + dataLevel + '"]').removeClass("d-none");
+    var getItemPrevContainer = jQuery(
+      '[data-mobile-menu="' + parentDataMenu + '"]'
+    ).data("mobile-parent");
+    jQuery('[data-mobile-parent="' + getItemPrevContainer + '"]').removeClass(
+      "d-none"
+    );
+    jQuery(
+      '[data-mobile-menu-title="' + getItemPrevContainer + '"]'
+    ).removeClass("d-none");
+  }
+
+  // nascondi gli elementi del container corrente
+  var titleContainer = jQuery(
+    '[data-mobile-menu-title="' + parentDataMenu + '"]'
+  );
+  var parentContainer = jQuery('[data-mobile-parent="' + parentDataMenu + '"]');
+  titleContainer.addClass("d-none");
+  parentContainer.addClass("d-none");
+}
+
+// Gestore di eventi click per i title_row
+jQuery(".title_row").on("click", function () {
+  goBackToPreviousContainer(jQuery(this));
+});
+
+// espansione lingue su mobile
+
+jQuery(".language-mobile").click(function () {
+  jQuery(this).find(".top-arrow img").toggleClass("rotate");
+  jQuery(".all-languages-mobile").toggleClass("d-none");
+});

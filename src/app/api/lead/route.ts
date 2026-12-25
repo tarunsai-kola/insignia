@@ -24,8 +24,10 @@ function cleanText(value: unknown, maxLen = 200): string {
 function normalizeIndianPhone(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   let digits = raw.replace(/\D/g, "");
-  if (digits.length >= 12 && digits.startsWith("91")) {
+  if (digits.length === 12 && digits.startsWith("91")) {
     digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith("0")) {
+    digits = digits.slice(1);
   }
   if (digits.length !== 10 || !/^[6-9]\d{9}$/.test(digits)) {
     return null;
@@ -111,7 +113,7 @@ export async function POST(req: Request) {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(outbound),
       redirect: "follow",
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(20000),
       cache: "no-store",
     });
 

@@ -1,0 +1,12 @@
+jQuery(function ($) {
+    // qui vanno tutte le chiamate a .select2()
+    $("select.form__input").select2();
+    $("select#campo39").select2({ minimumResultsForSearch: Infinity });
+    $("select.wpcf7-form-control").select2();
+    $(".store_locator_filter_select").select2();
+
+    // se vuoi che la ricerca si auto-focusi
+    $(document).on('select2:open', () => {
+        document.querySelector('.select2-search__field').focus();
+    });
+});
