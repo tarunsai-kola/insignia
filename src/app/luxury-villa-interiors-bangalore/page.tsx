@@ -5,8 +5,9 @@ import { buildBreadcrumbSchema, buildImageObjectSchema, buildPageMetadata, build
 
 export const metadata = buildPageMetadata({
   path: "/luxury-villa-interiors-bangalore",
-  title: "Luxury Villa Interiors in Bangalore | Insignia Living",
-  description: "Bespoke luxury villa interior design in Bangalore by Insignia Living. Architectural planning, custom Italian kitchens, walk-in closets, and estate styling.",
+  title: "Luxury Villa Interior Designers Bangalore | Insignia Living",
+  description:
+    "Luxury villa interior designers in Bangalore for Palm Meadows, Sarjapur Road, and Hebbal estates. Architectural planning, Veracasa kitchens, Aristo walk-in closets, and turnkey execution.",
   ogImage: "/hero/hero-3.webp",
   ogType: "website",
 });
@@ -17,18 +18,19 @@ export default function Page() {
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Luxury Villa Interiors in Bangalore", path: "/luxury-villa-interiors-bangalore" },
+          { name: "Luxury Villa Interior Designers Bangalore", path: "/luxury-villa-interiors-bangalore" },
         ])}
       />
       <JsonLd
         data={buildServiceSchema({
-          name: "Luxury Villa Interiors in Bangalore",
-          description: "Bespoke luxury villa interior design in Bangalore by Insignia Living. Architectural planning, custom Italian kitchens, walk-in closets, and estate styling.",
+          name: "Luxury Villa Interior Designers Bangalore",
+          description:
+            "Luxury villa interior designers in Bangalore for Palm Meadows, Sarjapur Road, and Hebbal estates. Architectural planning, Veracasa kitchens, Aristo walk-in closets, and turnkey execution.",
           path: "/luxury-villa-interiors-bangalore",
           image: "/hero/hero-3.webp",
         })}
       />
-      <JsonLd data={buildImageObjectSchema("/hero/hero-3.webp", "Luxury Villa Interiors in Bangalore")} />
+      <JsonLd data={buildImageObjectSchema("/hero/hero-3.webp", "Luxury Villa Interior Designers Bangalore")} />
       <PageRenderer
         html={pageData.html}
         css={pageData.css}

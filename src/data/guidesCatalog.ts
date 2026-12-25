@@ -107,7 +107,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "interior-designers-in-whitefield",
     category: "location",
     navTitle: "Interior Designers in Whitefield",
-    metaTitle: "Luxury Interior Designers in Whitefield Bangalore | Insignia Living",
+    metaTitle: "Luxury Home Interiors Whitefield | Interior Designers | Insignia Living",
     metaDescription:
       "Bespoke luxury interior designers in Whitefield, Bangalore. Visit our Palm Meadows Experience Centre for luxury villa interiors, premium apartment interiors, Italian modular kitchens, and custom wardrobes.",
     heroEyebrow: "Whitefield Experience Studio · East Bangalore",
@@ -344,7 +344,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "interior-designers-in-sarjapur-road",
     category: "location",
     navTitle: "Interior Designers in Sarjapur Road",
-    metaTitle: "Interior Designers in Sarjapur Road Bangalore | Insignia Living",
+    metaTitle: "Premium Interior Designers Sarjapur Road | Insignia Living",
     metaDescription:
       "Turnkey residential interior designers in Sarjapur Road, Harlur, and Dommasandra. Bespoke villa & apartment case studies, transparent budget ranges, and verified client testimonials.",
     heroEyebrow: "Sarjapur Road · Harlur · Dommasandra Corridor",

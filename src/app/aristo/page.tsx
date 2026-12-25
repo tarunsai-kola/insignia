@@ -1,13 +1,21 @@
 import JsonLd from "@/components/JsonLd";
-import PageRenderer from "@/components/PageRenderer";
-import pageData from "@/data/pages/aristo.json";
-import { buildBreadcrumbSchema, buildImageObjectSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
+import PartnerBrandClient from "@/components/PartnerBrandClient";
+import { PARTNERS_CATALOG } from "@/data/partnersCatalog";
+import {
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildImageObjectSchema,
+  buildPageMetadata,
+  buildServiceSchema,
+} from "@/lib/seo";
+
+const brand = PARTNERS_CATALOG.aristo;
 
 export const metadata = buildPageMetadata({
   path: "/aristo",
-  title: "Aristo Wardrobe Systems | Bangalore | Insignia Living",
-  description: "Explore Aristo luxury wardrobe systems in Bangalore by Insignia Living: precision sliding doors, walk-in closets, and architectural room partitions.",
-  ogImage: "/images/aristo1.webp",
+  title: brand.seoTitle,
+  description: brand.seoDescription,
+  ogImage: brand.heroImage,
   ogType: "website",
 });
 
@@ -21,19 +29,25 @@ export default function Page() {
         ])}
       />
       <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Brand",
+          name: brand.name,
+          description: brand.tagline,
+          url: `${SITE_URL}/aristo`,
+          logo: `${SITE_URL}${brand.logo}`,
+        }}
+      />
+      <JsonLd
         data={buildServiceSchema({
-          name: "Aristo Aluminium Sliding Wardrobe & Partition Systems",
-          description: "Explore Aristo luxury wardrobe systems in Bangalore by Insignia Living: precision sliding doors, walk-in closets, and architectural room partitions.",
+          name: brand.headline,
+          description: brand.seoDescription,
           path: "/aristo",
-          image: "/images/aristo1.webp",
+          image: brand.heroImage,
         })}
       />
-      <JsonLd data={buildImageObjectSchema("/images/aristo1.webp", "Aristo Aluminium Sliding Wardrobe & Partition Systems")} />
-      <PageRenderer
-        html={pageData.html}
-        css={pageData.css}
-        scripts={pageData.scripts}
-      />
+      <JsonLd data={buildImageObjectSchema(brand.heroImage, brand.headline)} />
+      <PartnerBrandClient brand={brand} />
     </>
   );
 }

@@ -1,13 +1,21 @@
 import JsonLd from "@/components/JsonLd";
-import PageRenderer from "@/components/PageRenderer";
-import pageData from "@/data/pages/restly.json";
-import { buildBreadcrumbSchema, buildImageObjectSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
+import PartnerBrandClient from "@/components/PartnerBrandClient";
+import { PARTNERS_CATALOG } from "@/data/partnersCatalog";
+import {
+  SITE_URL,
+  buildBreadcrumbSchema,
+  buildImageObjectSchema,
+  buildPageMetadata,
+  buildServiceSchema,
+} from "@/lib/seo";
+
+const brand = PARTNERS_CATALOG.restly;
 
 export const metadata = buildPageMetadata({
   path: "/restly",
-  title: "Restly European Furniture | Insignia Living Bangalore",
-  description: "Explore Restly luxury European-inspired furniture in Bangalore. Premium bespoke sofas, dining suites, and bedroom pieces designed for sophisticated interiors.",
-  ogImage: "/images/restly1.jpg",
+  title: brand.seoTitle,
+  description: brand.seoDescription,
+  ogImage: brand.heroImage,
   ogType: "website",
 });
 
@@ -17,23 +25,29 @@ export default function Page() {
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Restly European Furniture", path: "/restly" },
+          { name: "Restly Furniture", path: "/restly" },
         ])}
       />
       <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Brand",
+          name: brand.name,
+          description: brand.tagline,
+          url: `${SITE_URL}/restly`,
+          logo: `${SITE_URL}${brand.logo}`,
+        }}
+      />
+      <JsonLd
         data={buildServiceSchema({
-          name: "Restly European Furniture & Upholstery",
-          description: "Explore Restly luxury European-inspired furniture in Bangalore. Premium bespoke sofas, dining suites, and bedroom pieces designed for sophisticated interiors.",
+          name: brand.headline,
+          description: brand.seoDescription,
           path: "/restly",
-          image: "/images/restly1.jpg",
+          image: brand.heroImage,
         })}
       />
-      <JsonLd data={buildImageObjectSchema("/images/restly1.jpg", "Restly European Furniture & Upholstery")} />
-      <PageRenderer
-        html={pageData.html}
-        css={pageData.css}
-        scripts={pageData.scripts}
-      />
+      <JsonLd data={buildImageObjectSchema(brand.heroImage, brand.headline)} />
+      <PartnerBrandClient brand={brand} />
     </>
   );
 }

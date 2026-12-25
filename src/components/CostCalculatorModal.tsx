@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
+import {
+  LEAD_ACK_STORAGE_KEY,
+  normalizeIndianPhone,
+  type LeadAckData,
+} from "@/lib/leadConfig";
+import { trackLeadSubmission } from "@/lib/analytics";
 
 export type CalcType = "home" | "kitchen" | "wardrobe";
 
@@ -67,6 +74,7 @@ export function CostCalculatorForm({
   initialType?: CalcType;
   onClose?: () => void;
 }) {
+  const router = useRouter();
   const [calcType, setCalcType] = useState<CalcType>(initialType);
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [bhk, setBhk] = useState<string>("3 BHK");
@@ -102,13 +110,8 @@ export function CostCalculatorForm({
       setError("Please enter your full name.");
       return;
     }
-    let digits = phone.replace(/\D/g, "");
-    if (digits.length === 12 && digits.startsWith("91")) {
-      digits = digits.slice(2);
-    } else if (digits.length === 11 && digits.startsWith("0")) {
-      digits = digits.slice(1);
-    }
-    if (digits.length !== 10 || !/^[6-9]\d{9}$/.test(digits)) {
+    const normalizedPhone = normalizeIndianPhone(phone);
+    if (!normalizedPhone) {
       setError("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
@@ -131,17 +134,45 @@ export function CostCalculatorForm({
           tier: tierLabel,
           location: location.trim(),
           name: name.trim(),
-          phone: `+91 ${digits}`,
+          phone: normalizedPhone,
           estimate,
           pageUrl: typeof window !== "undefined" ? window.location.href : "",
         }),
       });
-      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        leadRef?: string;
+        error?: string;
+      } | null;
       if (!res.ok || !data?.ok) {
         setError(data?.error || "Unable to submit right now. Please try again.");
         return;
       }
-      setStep(3);
+      const leadRef = data.leadRef || `INL-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+      const ack: LeadAckData = {
+        leadRef,
+        source: "cost_calculator",
+        name: name.trim(),
+        location: location.trim(),
+        propertyType: bhk,
+        service: calcTypeLabel,
+        calculatorType: calcTypeLabel,
+        estimate,
+        submittedAt: new Date().toISOString(),
+      };
+      try {
+        sessionStorage.setItem(LEAD_ACK_STORAGE_KEY, JSON.stringify(ack));
+      } catch {}
+      trackLeadSubmission({
+        leadSource: "cost_calculator",
+        leadRef,
+        propertyType: bhk,
+        serviceRequired: calcTypeLabel,
+        location: location.trim(),
+        calculatorType: calcTypeLabel,
+      });
+      onClose?.();
+      router.push("/thank-you");
     } catch {
       setError("Network error while submitting. Please try again or call +91 9900091907.");
     } finally {

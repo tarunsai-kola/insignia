@@ -1,50 +1,53 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-
-const POPULAR_LOCATIONS = [
-  "Whitefield",
-  "Indiranagar",
-  "Koramangala",
-  "Sarjapur Road",
-  "Jayanagar",
-];
-
-function normalizeIndianPhone(raw: string): string | null {
-  let digits = raw.replace(/\D/g, "");
-  if (digits.length === 12 && digits.startsWith("91")) {
-    digits = digits.slice(2);
-  } else if (digits.length === 11 && digits.startsWith("0")) {
-    digits = digits.slice(1);
-  }
-  if (digits.length !== 10 || !/^[6-9][0-9]{9}$/.test(digits)) {
-    return null;
-  }
-  return `+91 ${digits}`;
-}
+import { useRouter } from "next/navigation";
+import {
+  BUDGET_RANGES,
+  LEAD_ACK_STORAGE_KEY,
+  POPULAR_LOCATIONS,
+  PROPERTY_TYPES,
+  SERVICE_OPTIONS,
+  START_TIMELINES,
+  normalizeIndianPhone,
+  type LeadAckData,
+} from "@/lib/leadConfig";
+import { trackLeadSubmission } from "@/lib/analytics";
 
 export default function BookConsultationModal() {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
+  const [propertyType, setPropertyType] = useState("");
+  const [service, setService] = useState("");
+  const [budget, setBudget] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
-  const closeModal = () => {
-    setIsOpen(false);
-    setSubmitted(false);
-    setSubmitting(false);
+  const resetForm = () => {
     setError("");
+    setSubmitting(false);
     setName("");
     setPhone("");
     setLocation("");
+    setPropertyType("");
+    setService("");
+    setBudget("");
+    setStartDate("");
+    setWebsite("");
+  };
+
+  const closeModal = () => {
+    setIsOpen(false);
+    resetForm();
   };
 
   useEffect(() => {
     const onOpen = () => {
-      setSubmitted(false);
       setError("");
       setIsOpen(true);
     };
@@ -81,9 +84,26 @@ export default function BookConsultationModal() {
       return;
     }
     if (!location.trim() || location.trim().length < 2) {
-      setError("Please enter or select your property location.");
+      setError("Please enter or select your project location.");
       return;
     }
+    if (!propertyType) {
+      setError("Please select your property type.");
+      return;
+    }
+    if (!service) {
+      setError("Please select the service required.");
+      return;
+    }
+    if (!budget) {
+      setError("Please select your approximate project budget.");
+      return;
+    }
+    if (!startDate) {
+      setError("Please select your expected project start date.");
+      return;
+    }
+
     setError("");
     setSubmitting(true);
     try {
@@ -95,15 +115,52 @@ export default function BookConsultationModal() {
           name: name.trim(),
           phone: normalizedPhone,
           location: location.trim(),
+          propertyType,
+          service,
+          budget,
+          startDate,
+          website,
           pageUrl: typeof window !== "undefined" ? window.location.href : "",
         }),
       });
-      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        leadRef?: string;
+        error?: string;
+      } | null;
       if (!res.ok || !data?.ok) {
         setError(data?.error || "Unable to submit right now. Please try again.");
         return;
       }
-      setSubmitted(true);
+
+      const leadRef = data.leadRef || `INL-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+      const ack: LeadAckData = {
+        leadRef,
+        source: "book_consultation",
+        name: name.trim(),
+        location: location.trim(),
+        propertyType,
+        service,
+        budget,
+        startDate,
+        submittedAt: new Date().toISOString(),
+      };
+      try {
+        sessionStorage.setItem(LEAD_ACK_STORAGE_KEY, JSON.stringify(ack));
+      } catch {}
+
+      trackLeadSubmission({
+        leadSource: "book_consultation",
+        leadRef,
+        propertyType,
+        serviceRequired: service,
+        budgetRange: budget,
+        startTimeline: startDate,
+        location: location.trim(),
+      });
+
+      closeModal();
+      router.push("/thank-you");
     } catch {
       setError("Network error while submitting. Please try again or call +91 9900091907.");
     } finally {
@@ -133,7 +190,7 @@ export default function BookConsultationModal() {
       </div>
       <div className="bc-bg-scrim" aria-hidden="true" />
 
-      <div className="bc-dialog">
+      <div className="bc-dialog bc-dialog-wide">
         <div className="bc-media-pane">
           <img
             src="/images/veracasa-hero-hq.webp"
@@ -161,97 +218,167 @@ export default function BookConsultationModal() {
             &times;
           </button>
 
-          {!submitted ? (
-            <>
-              <div className="bc-form-header">
-                <p className="bc-form-eyebrow">Private Design Studio</p>
-                <h3>Book Consultation</h3>
-                <p className="bc-form-sub">
-                  Share your details and our architectural team will reach out promptly.
-                </p>
+          <div className="bc-form-header">
+            <p className="bc-form-eyebrow">Private Design Studio</p>
+            <h3>Book Consultation</h3>
+            <p className="bc-form-sub">
+              Quick project brief so the right senior designer connects with you within 6 hours.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="bc-form" noValidate>
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              style={{ display: "none" }}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
+
+            <div className="bc-row-2">
+              <div className="bc-field">
+                <label htmlFor="bcName">Name *</label>
+                <input
+                  id="bcName"
+                  type="text"
+                  placeholder="Your Full Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  autoFocus
+                  required
+                />
               </div>
 
-              <form onSubmit={handleSubmit} className="bc-form" noValidate>
-                <div className="bc-field">
-                  <label htmlFor="bcName">Name</label>
-                  <input
-                    id="bcName"
-                    type="text"
-                    placeholder="Your Full Name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    autoFocus
-                    required
-                  />
-                </div>
-
-                <div className="bc-field">
-                  <label htmlFor="bcPhone">Phone Number</label>
-                  <input
-                    id="bcPhone"
-                    type="tel"
-                    placeholder="+91 98765 43210"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    required
-                  />
-                </div>
-
-                <div className="bc-field">
-                  <label htmlFor="bcLocation">Location</label>
-                  <input
-                    id="bcLocation"
-                    type="text"
-                    placeholder="e.g. Whitefield, Indiranagar, Koramangala"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    required
-                  />
-                  <div className="bc-chips">
-                    {POPULAR_LOCATIONS.map((loc) => (
-                      <button
-                        key={loc}
-                        type="button"
-                        className={`bc-chip${location === loc ? " active" : ""}`}
-                        onClick={() => setLocation(loc)}
-                      >
-                        {loc}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {error ? <p className="bc-error">{error}</p> : null}
-
-                <button type="submit" className="bc-enter-btn" disabled={submitting}>
-                  <span>{submitting ? "Submitting..." : "Enter"}</span>
-                  {!submitting ? <i className="fas fa-arrow-right" /> : null}
-                </button>
-              </form>
-            </>
-          ) : (
-            <div className="bc-success">
-              <div className="bc-success-icon">
-                <i className="fas fa-check" />
+              <div className="bc-field">
+                <label htmlFor="bcPhone">Phone Number *</label>
+                <input
+                  id="bcPhone"
+                  type="tel"
+                  placeholder="+91 98765 43210"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                />
               </div>
-              <p className="bc-form-eyebrow">Consultation Confirmed</p>
-              <h3>Thank you{name.trim() ? `, ${name.trim()}` : ""}!</h3>
-              <p className="bc-success-headline">
-                Our team will connect you in 6 hours.
-              </p>
-              <div className="bc-success-meta">
-                <span>
-                  <i className="fas fa-phone-alt" /> {phone}
-                </span>
-                <span>
-                  <i className="fas fa-map-marker-alt" /> {location}
-                </span>
-              </div>
-              <button type="button" className="bc-enter-btn" onClick={closeModal}>
-                <span>Done</span>
-              </button>
             </div>
-          )}
+
+            <div className="bc-field">
+              <label htmlFor="bcLocation">Project Location *</label>
+              <input
+                id="bcLocation"
+                type="text"
+                placeholder="e.g. Whitefield, Indiranagar, Koramangala"
+                value={location}
+                onChange={(e) => setLocation(e.target.value)}
+                required
+              />
+              <div className="bc-chips">
+                {POPULAR_LOCATIONS.map((loc) => (
+                  <button
+                    key={loc}
+                    type="button"
+                    className={`bc-chip${location === loc ? " active" : ""}`}
+                    onClick={() => setLocation(loc)}
+                  >
+                    {loc}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="bc-row-2">
+              <div className="bc-field">
+                <label htmlFor="bcPropertyType">Property Type *</label>
+                <select
+                  id="bcPropertyType"
+                  value={propertyType}
+                  onChange={(e) => setPropertyType(e.target.value)}
+                  required
+                >
+                  <option value="" disabled>
+                    Select property
+                  </option>
+                  {PROPERTY_TYPES.map((pt) => (
+                    <option key={pt} value={pt}>
+                      {pt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="bc-field">
+                <label htmlFor="bcService">Service Required *</label>
+                <select
+                  id="bcService"
+                  value={service}
+                  onChange={(e) => setService(e.target.value)}
+                  required
+                >
+                  <option value="" disabled>
+                    Select service
+                  </option>
+                  {SERVICE_OPTIONS.map((svc) => (
+                    <option key={svc} value={svc}>
+                      {svc}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="bc-row-2">
+              <div className="bc-field">
+                <label htmlFor="bcBudget">Project Budget *</label>
+                <select
+                  id="bcBudget"
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                  required
+                >
+                  <option value="" disabled>
+                    Select budget
+                  </option>
+                  {BUDGET_RANGES.map((b) => (
+                    <option key={b} value={b}>
+                      {b}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="bc-field">
+                <label htmlFor="bcStartDate">Expected Start *</label>
+                <select
+                  id="bcStartDate"
+                  value={startDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  required
+                >
+                  <option value="" disabled>
+                    Select timeline
+                  </option>
+                  {START_TIMELINES.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <p className="bc-note">
+              Budget selections are qualification ranges only — tailored quotes follow your site study.
+            </p>
+
+            {error ? <p className="bc-error" role="alert">{error}</p> : null}
+
+            <button type="submit" className="bc-enter-btn" disabled={submitting}>
+              <span>{submitting ? "Submitting..." : "Book Private Consultation"}</span>
+              {!submitting ? <i className="fas fa-arrow-right" /> : null}
+            </button>
+          </form>
         </div>
       </div>
     </div>

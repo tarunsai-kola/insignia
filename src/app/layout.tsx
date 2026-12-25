@@ -3,6 +3,9 @@ import Script from "next/script";
 import { GoogleTagManager } from "@next/third-parties/google";
 import BookConsultationModal from "@/components/BookConsultationModal";
 import CostCalculatorModal from "@/components/CostCalculatorModal";
+import ConversionTracker from "@/components/ConversionTracker";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import MobileStickyBar from "@/components/MobileStickyBar";
 import JsonLd from "@/components/JsonLd";
 import { BRAND_NAME, SITE_URL, buildRootGraphSchema } from "@/lib/seo";
 
@@ -89,12 +92,15 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
         />
-        <link rel="stylesheet" href="/styles.css?v=4.0" />
+        <link rel="stylesheet" href="/styles.css?v=5.0" />
         <link rel="stylesheet" href="/blog.css?v=2.0" />
       </head>
       <body>
         <JsonLd data={buildRootGraphSchema()} />
         {children}
+        <ConversionTracker />
+        <FloatingWhatsApp />
+        <MobileStickyBar />
         <BookConsultationModal />
         <CostCalculatorModal />
         <Script

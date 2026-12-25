@@ -2,6 +2,12 @@
 
 import React, { memo, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
+import {
+  LEAD_ACK_STORAGE_KEY,
+  normalizeIndianPhone,
+  type LeadAckData,
+} from "@/lib/leadConfig";
+import { trackLeadSubmission } from "@/lib/analytics";
 
 interface PageRendererProps {
   html: string;
@@ -224,7 +230,143 @@ export default function PageRenderer({
       }
     };
 
+    const handleFormSubmit = async (e: SubmitEvent) => {
+      const form = e.target as HTMLFormElement | null;
+      if (!form || form.id !== "consultationForm") return;
+      e.preventDefault();
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const feedbackEl = form.querySelector<HTMLElement>("#formFeedback");
+      const setFeedback = (msg: string) => {
+        if (feedbackEl) {
+          feedbackEl.textContent = msg;
+          feedbackEl.hidden = !msg;
+        }
+      };
+
+      const fd = new FormData(form);
+      const name = String(fd.get("name") || "").trim();
+      const rawPhone = String(fd.get("phone") || "").trim();
+      const location = String(fd.get("location") || "").trim();
+      const propertyType = String(fd.get("propertyType") || "").trim();
+      const service = String(fd.get("service") || "").trim();
+      const budget = String(fd.get("budget") || "").trim();
+      const startDate = String(fd.get("startDate") || "").trim();
+      const website = String(fd.get("website") || "").trim();
+      const confirmEmail = String(fd.get("_confirm_email") || "").trim();
+
+      if (name.length < 2) {
+        setFeedback("Please enter your full name.");
+        return;
+      }
+      const normalizedPhone = normalizeIndianPhone(rawPhone);
+      if (!normalizedPhone) {
+        setFeedback("Please enter a valid 10-digit Indian mobile number.");
+        return;
+      }
+      if (location.length < 2) {
+        setFeedback("Please enter your project location.");
+        return;
+      }
+      if (!propertyType) {
+        setFeedback("Please select your property type.");
+        return;
+      }
+      if (!service) {
+        setFeedback("Please select the service required.");
+        return;
+      }
+      if (!budget) {
+        setFeedback("Please select your approximate project budget.");
+        return;
+      }
+      if (!startDate) {
+        setFeedback("Please select your expected project start date.");
+        return;
+      }
+
+      if (submitBtn?.dataset.submitting === "true") return;
+      const origHtml = submitBtn?.innerHTML || "";
+      if (submitBtn) {
+        submitBtn.dataset.submitting = "true";
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+      }
+      setFeedback("");
+
+      try {
+        const res = await fetch("/api/lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            source: "enquiry_form",
+            name,
+            phone: normalizedPhone,
+            location,
+            propertyType,
+            service,
+            budget,
+            startDate,
+            website,
+            _confirm_email: confirmEmail,
+            pageUrl: window.location.href,
+          }),
+        });
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          leadRef?: string;
+          error?: string;
+        } | null;
+
+        if (!res.ok || !data?.ok) {
+          setFeedback(data?.error || "Unable to submit right now. Please try again.");
+          return;
+        }
+
+        const leadRef =
+          data.leadRef || `INL-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+        const ack: LeadAckData = {
+          leadRef,
+          source: "enquiry_form",
+          name,
+          location,
+          propertyType,
+          service,
+          budget,
+          startDate,
+          submittedAt: new Date().toISOString(),
+        };
+        try {
+          sessionStorage.setItem(LEAD_ACK_STORAGE_KEY, JSON.stringify(ack));
+        } catch {}
+
+        trackLeadSubmission({
+          leadSource: "enquiry_form",
+          leadRef,
+          propertyType,
+          serviceRequired: service,
+          budgetRange: budget,
+          startTimeline: startDate,
+          location,
+        });
+
+        form.reset();
+        router.push("/thank-you");
+      } catch {
+        setFeedback(
+          "Network error while submitting. Please try again or call +91 9900091907."
+        );
+      } finally {
+        if (submitBtn) {
+          delete submitBtn.dataset.submitting;
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+        }
+      }
+    };
+
     container.addEventListener("click", handleClick);
+    container.addEventListener("submit", handleFormSubmit);
     document.addEventListener("click", handleDocClickOutside);
     document.addEventListener("keydown", handleKeyDown);
 
@@ -347,6 +489,7 @@ export default function PageRenderer({
       cancelScrollRaf?.();
       if (retryTimer) clearTimeout(retryTimer);
       container.removeEventListener("click", handleClick);
+      container.removeEventListener("submit", handleFormSubmit);
       document.removeEventListener("click", handleDocClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
       window.addEventListener = origWinAdd;

@@ -5,8 +5,9 @@ import { buildBreadcrumbSchema, buildImageObjectSchema, buildPageMetadata, build
 
 export const metadata = buildPageMetadata({
   path: "/modular-kitchens-bangalore",
-  title: "Modular Kitchens in Bangalore | Insignia Living",
-  description: "Premium modular kitchens in Bangalore by Insignia Living. Custom Italian designs from Veracasa and Aristo with durable finishes and intelligent storage.",
+  title: "Italian-Inspired Modular Kitchens Bangalore | Insignia Living",
+  description:
+    "Italian-inspired modular kitchens in Bangalore by Insignia Living. Custom Veracasa island, parallel, and L-shaped layouts built with BWP ply, quartz counters, and European hardware.",
   ogImage: "/hero/hero-1.webp",
   ogType: "website",
 });
@@ -17,18 +18,19 @@ export default function Page() {
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Modular Kitchens in Bangalore", path: "/modular-kitchens-bangalore" },
+          { name: "Italian-Inspired Modular Kitchens Bangalore", path: "/modular-kitchens-bangalore" },
         ])}
       />
       <JsonLd
         data={buildServiceSchema({
-          name: "Modular Kitchens in Bangalore",
-          description: "Premium modular kitchens in Bangalore by Insignia Living. Custom Italian designs from Veracasa and Aristo with durable finishes and intelligent storage.",
+          name: "Italian-Inspired Modular Kitchens Bangalore",
+          description:
+            "Italian-inspired modular kitchens in Bangalore by Insignia Living. Custom Veracasa island, parallel, and L-shaped layouts built with BWP ply, quartz counters, and European hardware.",
           path: "/modular-kitchens-bangalore",
           image: "/hero/hero-1.webp",
         })}
       />
-      <JsonLd data={buildImageObjectSchema("/hero/hero-1.webp", "Modular Kitchens in Bangalore")} />
+      <JsonLd data={buildImageObjectSchema("/hero/hero-1.webp", "Italian-Inspired Modular Kitchens Bangalore")} />
       <PageRenderer
         html={pageData.html}
         css={pageData.css}

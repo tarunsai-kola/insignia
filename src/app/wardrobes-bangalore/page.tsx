@@ -5,8 +5,9 @@ import { buildBreadcrumbSchema, buildImageObjectSchema, buildPageMetadata, build
 
 export const metadata = buildPageMetadata({
   path: "/wardrobes-bangalore",
-  title: "Custom Wardrobes in Bangalore | Insignia Living",
-  description: "Bespoke walk-in closets, sliding wardrobes, and built-in storage systems in Bangalore by Insignia Living, crafted with precision European engineering.",
+  title: "Walk-in Wardrobe Designers Bangalore | Insignia Living",
+  description:
+    "Walk-in wardrobe designers in Bangalore by Insignia Living. Custom Aristo aluminium sliding wardrobes, tinted-glass dressing suites, LED rails, and modular bedroom storage.",
   ogImage: "/images/walkin-4.jpeg",
   ogType: "website",
 });
@@ -17,18 +18,19 @@ export default function Page() {
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
-          { name: "Custom Wardrobes in Bangalore", path: "/wardrobes-bangalore" },
+          { name: "Walk-in Wardrobe Designers Bangalore", path: "/wardrobes-bangalore" },
         ])}
       />
       <JsonLd
         data={buildServiceSchema({
-          name: "Custom Wardrobes in Bangalore",
-          description: "Bespoke walk-in closets, sliding wardrobes, and built-in storage systems in Bangalore by Insignia Living, crafted with precision European engineering.",
+          name: "Walk-in Wardrobe Designers Bangalore",
+          description:
+            "Walk-in wardrobe designers in Bangalore by Insignia Living. Custom Aristo aluminium sliding wardrobes, tinted-glass dressing suites, LED rails, and modular bedroom storage.",
           path: "/wardrobes-bangalore",
           image: "/images/walkin-4.jpeg",
         })}
       />
-      <JsonLd data={buildImageObjectSchema("/images/walkin-4.jpeg", "Custom Wardrobes in Bangalore")} />
+      <JsonLd data={buildImageObjectSchema("/images/walkin-4.jpeg", "Walk-in Wardrobe Designers Bangalore")} />
       <PageRenderer
         html={pageData.html}
         css={pageData.css}

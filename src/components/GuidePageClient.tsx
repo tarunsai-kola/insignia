@@ -688,11 +688,12 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
         </footer>
 
         <a
-          href="https://wa.me/919900091907"
+          href="https://wa.me/919900091907?text=Hi%20Insignia%20Living%2C%20I%27d%20like%20to%20discuss%20my%20luxury%20interior%20design%20project."
           target="_blank"
           rel="noopener noreferrer"
           className="whatsapp-float"
           aria-label="Chat on WhatsApp"
+          data-track-location="floating_button"
         >
           <i className="fab fa-whatsapp" />
         </a>
