@@ -90,35 +90,35 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
     tagline:
       "Italian-inspired architectural kitchens and integrated living millwork — crafted in India with global-standard finishes, specified and installed by Insignia Living.",
     heroImage: "/images/veracasa-hero-hq.webp",
-    heroAlt: "Veracasa bespoke modular kitchen showroom installation",
+    heroAlt: "Veracasa modular kitchen with dark cabinetry and stone island by Insignia Living",
     seoTitle: "Veracasa Kitchens & Living Systems | Bangalore | Insignia Living",
     seoDescription:
-      "Explore Veracasa bespoke kitchens, wardrobes, and architectural living systems in Bangalore. Discover origin, finishes, technologies, installations, and how Insignia Living delivers end-to-end execution.",
+      "Explore Veracasa custom modular kitchens, wardrobes, and living systems in Bangalore. Made in India with durable finishes like BWP ply, HDHMR, PU lacquer, and veneers.",
     originSummary: "Italian design philosophy • Manufactured in India",
     facts: [
-      { label: "Design Origin", value: "Italian architectural design philosophy" },
+      { label: "Design Origin", value: "Italian design philosophy" },
       { label: "Manufactured In", value: "India (custom made-to-order facility)" },
       { label: "Core Categories", value: "Modular kitchens, living systems & coordinated wardrobes" },
       { label: "Design & Delivery", value: "Insignia Living, Whitefield, Bengaluru" },
     ],
-    introTitle: "A Kitchen Built as Architecture, Not a Boxed Module",
+    introTitle: "Kitchens Designed Around Your Space",
     introParagraphs: [
-      "Veracasa focuses on custom-proportioned kitchens and architectural living systems designed around how your home actually flows — functional zoning, natural light, appliance integration, and quiet material continuity from kitchen to living room.",
-      "Rather than forcing standard off-the-shelf module sizes into your floor plan, every Veracasa composition is engineered made-to-measure in India using global-standard decorative finishes, refined hardware, and multi-stage quality control — then brought together seamlessly on site by Insignia Living.",
+      "Veracasa offers custom kitchens and living systems designed to suit your home. Every layout considers your space, lighting, storage needs and appliances.",
+      "Unlike standard modular kitchens, Veracasa products can be customised to your room dimensions. They are made in India using premium finishes and quality hardware, with installation managed by Insignia Living.",
     ],
     introImage: "/images/veracasa-experience-hq.webp",
-    introAlt: "Veracasa tailored kitchen island and cabinetry detail",
+    introAlt: "Custom modular kitchen island with warm timber cabinetry",
     categoriesHeading: "Veracasa Product Categories",
     categoriesSubtitle:
-      "One coherent detailing language spanning the kitchen, dining zone, living room, and private dressing spaces.",
+      "Matching designs and finishes for your kitchen, dining room, living room and wardrobes.",
     categories: [
       {
         title: "Veracasa Cucine (Kitchens)",
-        subtitle: "Made-to-Measure Culinary Architecture",
+        subtitle: "Custom-Made Kitchens",
         description:
-          "Handleless island, L-shaped, U-shaped, and parallel kitchens designed around Indian wet/dry cooking zones, tall pantry larders, and built-in European appliances.",
+          "Handleless island, L-shaped, U-shaped, and parallel kitchens designed around Indian cooking zones, tall pantry storage, and built-in appliances.",
         image: "/images/verkit1.webp",
-        alt: "Veracasa Cucine modular kitchen",
+        alt: "Custom modular kitchen island with warm timber cabinetry",
         href: "/kitchen-collections",
         linkLabel: "Explore Kitchen Collections",
       },
@@ -126,55 +126,55 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         title: "Veracasa Living Systems",
         subtitle: "Media Walls, Libraries & Credenzas",
         description:
-          "Floor-to-ceiling TV feature walls, illuminated glass vitrines, sculptural consoles, and wall paneling finished to match your kitchen and dining millwork.",
+          "Custom TV wall units, illuminated glass display cabinets, consoles, and wall paneling finished to match your kitchen and dining furniture.",
         image: "/images/veracasaliving1.webp",
-        alt: "Veracasa architectural living room wall unit",
+        alt: "Custom living room TV wall with integrated storage and lighting",
       },
       {
         title: "Integrated Wardrobes & Dressing",
-        subtitle: "Unified Bedroom Millwork",
+        subtitle: "Matching Bedroom Wardrobes",
         description:
-          "Coordinated hinged and dressing-area cabinetry matching the exact veneer, lacquer, and metal-profile language used in your primary living areas.",
+          "Coordinated hinged and dressing-area wardrobes using the same wood veneer, lacquer, and trim finishes selected for your main living areas.",
         image: "/images/veracasaliving2.webp",
-        alt: "Veracasa coordinated wardrobe and bedroom cabinetry",
+        alt: "Custom bedroom wardrobe with coordinated wood and lacquer finishes",
         href: "/wardrobe-collections",
         linkLabel: "Explore Wardrobe Options",
       },
     ],
-    featuresHeading: "Unique Design Features & Craftsmanship",
+    featuresHeading: "Unique Design Features & Quality",
     features: [
       {
         num: "01",
-        title: "Spatial Zoning & Ergonomics",
+        title: "Smart Kitchen Planning",
         description:
-          "Layouts planned separately around prep, cooking, wet-utility, and hosting triangles — minimizing clutter while maximizing counter efficiency for Indian households.",
+          "We plan separate areas for preparation, cooking and cleaning to make your kitchen more practical and organised.",
       },
       {
         num: "02",
-        title: "Made-to-Measure Millwork",
+        title: "Custom-Made Cabinets",
         description:
-          "Dimensions are engineered to your room's exact beam lines, ceiling height, and appliance specs so fillers, shadow gaps, and vertical lines remain razor-clean.",
+          "Cabinets are made to fit your room dimensions, ceiling height and appliance requirements.",
       },
       {
         num: "03",
-        title: "Architectural Handleless Profiles",
+        title: "Handleless Cabinet Designs",
         description:
-          "Integrated gola channels, pocket-door breakfast stations, and flush-aligned tall units deliver a calm monolithic elevation without protruding handles.",
+          "Integrated channels, pocket-door appliance units, and clean tall cabinetry give your kitchen a seamless, uncluttered look without protruding handles.",
       },
       {
         num: "04",
-        title: "Whole-Home Detailing Continuity",
+        title: "Matching Finishes Across Your Home",
         description:
-          "Repeat the same wood tone, lacquer shade, and brushed-metal accent from the kitchen island straight through your dining credenza and TV wall.",
+          "Use the same wood tone, lacquer shade, and brushed-metal trim across your kitchen island, dining credenza, and living room TV wall.",
       },
     ],
-    finishesHeading: "Material & Finish Options",
+    finishesHeading: "Materials & Finishes",
     finishesSubtitle:
-      "Curated finish families selected for tactile depth, heat/moisture resilience, and visual longevity in Bengaluru's climate.",
+      "Choose from finishes designed for durability, easy maintenance and Bangalore's climate.",
     finishes: [
       {
         category: "Carcass & Core Substrates",
-        note: "Engineered for Bengaluru humidity and heavy daily load.",
+        note: "Built for Bangalore humidity and daily kitchen use.",
         options: [
           "Boiling Water Proof (BWP) marine-grade plywood options",
           "High-density moisture-resistant (HDHMR) boards",
@@ -184,83 +184,83 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
       },
       {
         category: "Shutter & Front Finishes",
-        note: "Tactile, matte, and reflective elevations.",
+        note: "Smooth, easy-clean surfaces and natural textures.",
         options: [
           "Multi-layer matte & satin PU lacquers",
           "Textured European-style wood veneers",
-          "Anti-fingerprint acrylic & Fenix-inspired matte surfaces",
+          "Anti-fingerprint acrylic & matte laminates",
           "Fluted, smoked & bronze-tinted glass shutters",
         ],
       },
       {
         category: "Countertops, Backdrops & Accents",
-        note: "Stone, porcelain, and architectural metalwork.",
+        note: "Durable worktops paired with neat hardware.",
         options: [
           "Engineered quartz & natural marble islands",
-          "Large-format sintered / porcelain slab worktops",
+          "Large-format porcelain / sintered slab worktops",
           "Champagne, matte black & brushed-brass aluminium profiles",
-          "Integrated warm 3000K LED profile illumination",
+          "Integrated warm LED strip lighting",
         ],
       },
     ],
     galleryHeading: "Installations & Showcase Gallery",
     gallerySubtitle:
-      "Selected Veracasa kitchen and living compositions demonstrating material pairings, island proportions, and illuminated millwork.",
+      "Selected Veracasa kitchen and living layouts showing finish combinations, island proportions, and illuminated storage.",
     galleryNote:
-      "Representative studio displays and design installations. View physical finish samples and project photographs during your Whitefield studio walkthrough.",
+      "Representative studio displays and design installations. View physical BWP plywood, HDHMR, PU lacquer, veneer, and hardware samples at our Whitefield studio.",
     gallery: [
       {
         src: "/images/cucine1.webp",
-        caption: "Contemporary modular island kitchen with warm timber cabinetry and recessed illumination",
+        caption: "Custom modular island kitchen with warm timber cabinetry and recessed lighting",
         tag: "Veracasa Cucine",
       },
       {
         src: "/images/verkit2.webp",
-        caption: "Minimal parallel kitchen pairing dark matte shutters with architectural stone",
+        caption: "Minimal parallel kitchen pairing dark matte shutters with light stone counters",
         tag: "Veracasa Cucine",
       },
       {
         src: "/images/veracasaliving3.webp",
-        caption: "Seamless open-plan living and dining wall millwork with backlit display niches",
+        caption: "Open-plan living and dining wall cabinetry with backlit display shelves",
         tag: "Veracasa Living",
       },
       {
         src: "/images/ver3.jpg",
-        caption: "Bespoke sculptural dining and crockery display composition in warm earth tones",
+        caption: "Custom dining and crockery cabinet layout in warm wood and neutral tones",
         tag: "Dining & Display",
       },
       {
         src: "/images/ver4.jpg",
-        caption: "Tailored cabinetry elevation with balanced vertical proportions and matte metal hardware",
-        tag: "Architectural Millwork",
+        caption: "Full-height cabinet design with clean vertical lines and matte hardware",
+        tag: "Custom Millwork",
       },
       {
         src: "/images/veracasa-hero-hq.webp",
-        caption: "Monolithic showcase kitchen uniting flush tall units, stone island, and ambient lighting",
+        caption: "Showcase modular kitchen combining tall pantry storage, stone island, and lighting",
         tag: "Studio Showcase",
       },
     ],
     reasonsHeading: "Why Choose Veracasa",
     reasons: [
       {
-        title: "True Custom Proportions",
+        title: "Customised to Your Space",
         description:
-          "Built around your floor plan and cooking style instead of rigid catalogue box widths.",
+          "Built around your floor plan and cooking style instead of rigid standard cabinet widths.",
       },
       {
-        title: "Cohesive Whole-Home Language",
+        title: "Matching Designs Across Rooms",
         description:
-          "Carry identical tones and profiles effortlessly from kitchen to living room and wardrobes.",
+          "Carry consistent tones and profiles easily from kitchen to living room and wardrobes.",
       },
       {
-        title: "India-Ready Practicality",
+        title: "Designed for Indian Homes",
         description:
-          "Combines minimalist Italian aesthetics with heavy-duty hardware, chimney ducting, and wet-zone durability.",
+          "Combines clean modern looks with durable BWP/HDHMR substrates, chimney ducting, and practical storage.",
       },
       {
-        title: "Single-Point Accountability",
+        title: "One Team Managing Your Project",
         description:
-          "Designed, site-supervised, installed, and supported locally by Insignia Living in Whitefield.",
+          "Planned, site-supervised, installed, and supported locally by Insignia Living in Whitefield.",
       },
     ],
     responsibilityNote:
