@@ -1513,19 +1513,21 @@ function main() {
   const projects = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf8"));
   const portfolio = JSON.parse(fs.readFileSync(PORTFOLIO_JSON_PATH, "utf8"));
 
-  // Replace everything between </section> of hero and <!-- CATEGORY INTRO -->
+  // Replace everything between </section> of hero and <!-- CATEGORY INTRO --> (or <!-- Portfolio SECTION -->)
   const heroMarker = "<!-- PAGE HERO -->";
   const categoryMarker = "<!-- CATEGORY INTRO -->";
+  const portfolioMarker = "<!-- Portfolio SECTION -->";
   const heroIdx = portfolio.html.indexOf(heroMarker);
   const heroEndIdx = portfolio.html.indexOf("</section>", heroIdx);
-  const catIdx = portfolio.html.indexOf(categoryMarker);
+  let afterIdx = portfolio.html.indexOf(categoryMarker);
+  if (afterIdx === -1) afterIdx = portfolio.html.indexOf(portfolioMarker);
 
-  if (heroIdx === -1 || heroEndIdx === -1 || catIdx === -1) {
-    throw new Error("Could not find expected hero/category markers in portfolio.json");
+  if (heroIdx === -1 || heroEndIdx === -1 || afterIdx === -1) {
+    throw new Error("Could not find expected hero/section markers in portfolio.json");
   }
 
   const before = portfolio.html.slice(0, heroEndIdx + "</section>".length);
-  const after = portfolio.html.slice(catIdx);
+  const after = portfolio.html.slice(afterIdx);
   portfolio.html = `${before}\n\n${buildShowcaseHtml(projects)}\n\n    ${after}`;
 
   // Strip old Bengaluru collage CSS block and append clean new showcase CSS
