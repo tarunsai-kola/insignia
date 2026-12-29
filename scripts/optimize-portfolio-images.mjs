@@ -45,12 +45,12 @@ const PROJECTS = [
   },
   {
     id: "embassy",
-    shortLabel: "Embassy Boulevard",
+    shortLabel: "Mr. Bala",
     folder: "embassy boulevard bangalore",
-    location: "Embassy Boulevard, Bengaluru",
-    title: "Embassy Boulevard",
+    location: "Koramangala, Bengaluru",
+    title: "Mr. Bala",
     description:
-      "Completed luxury villa interiors at Embassy Boulevard, Bengaluru.",
+      "Completed luxury residential interiors for Mr. Bala in Koramangala, Bengaluru.",
     preferredFirst: null,
   },
   {
