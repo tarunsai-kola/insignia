@@ -74,11 +74,16 @@ function buildShowcaseHtml(projects) {
               <h3 class="pg-project-title">${escapeHtml(p.title)}</h3>
               <p class="pg-project-desc">${escapeHtml(p.description)}</p>
             </div>
-            <button type="button" class="pg-open-all-btn" data-pg-open="${escapeHtml(p.slug)}" data-pg-idx="0" aria-label="Open gallery for ${escapeHtml(p.title)}">
-              <i class="far fa-images" aria-hidden="true"></i>
-              <span>View Gallery</span>
-              <i class="fas fa-arrow-right pg-btn-arrow" aria-hidden="true"></i>
-            </button>
+            <div class="pg-header-actions">
+              <button type="button" class="pg-open-all-btn" data-pg-open="${escapeHtml(p.slug)}" data-pg-idx="0" aria-label="Open gallery for ${escapeHtml(p.title)}">
+                <i class="far fa-images" aria-hidden="true"></i>
+                <span>View Gallery</span>
+                <i class="fas fa-arrow-right pg-btn-arrow" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="pg-quote-btn" data-pg-quote="${escapeHtml(p.title)}" aria-label="Request quote for ${escapeHtml(p.title)}">
+                <span>Request Quote</span>
+              </button>
+            </div>
           </header>
           <div class="pg-l-grid">
 ${tilesHtml}
@@ -96,6 +101,10 @@ ${tilesHtml}
         </div>
         <div class="pg-lb-actions">
           <span class="pg-lb-counter" id="pgLbCounter">1 / 1</span>
+          <button type="button" class="pg-lb-quote-btn" id="pgLbQuoteBtn" aria-label="Request quote for this project">
+            <i class="fas fa-comment-dollar" aria-hidden="true"></i>
+            <span>Request Quote</span>
+          </button>
           <button type="button" class="pg-lb-icon-btn" id="pgLbZoomBtn" aria-label="Toggle zoom" title="Zoom">
             <i class="fas fa-magnifying-glass-plus" aria-hidden="true"></i>
           </button>
@@ -385,6 +394,14 @@ function buildShowcaseCss() {
   max-width: 620px;
 }
 
+.pg-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 .pg-open-all-btn {
   appearance: none;
   flex-shrink: 0;
@@ -402,6 +419,35 @@ function buildShowcaseCss() {
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pg-quote-btn {
+  appearance: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .pg-quote-btn:hover {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #fffaf2;
+  }
 }
 
 [data-theme="dark"] .pg-open-all-btn {
@@ -621,9 +667,13 @@ function buildShowcaseCss() {
     font-size: 13px;
     line-height: 1.5;
   }
-  .pg-open-all-btn {
+  .pg-open-all-btn,
+  .pg-quote-btn {
     padding: 9px 14px;
     font-size: 12.5px;
+  }
+  .pg-header-actions {
+    gap: 8px;
   }
 
   /* Crisp 6-column Mobile Bento: 1 big 4:3 hero + 2 side-by-side 4:3 + 3 crisp squares */
@@ -766,6 +816,33 @@ body.pg-lb-locked .whatsapp-float {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   margin-right: 2px;
+}
+
+.pg-lb-quote-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid #c8a97e;
+  background: #c8a97e;
+  color: #0d0b08;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .pg-lb-quote-btn:hover {
+    background: #d8c5a0;
+    border-color: #d8c5a0;
+  }
 }
 
 .pg-lb-icon-btn {
@@ -1102,6 +1179,15 @@ body.pg-lb-locked .whatsapp-float {
     height: 36px;
     font-size: 14px;
   }
+  .pg-lb-quote-btn {
+    height: 36px;
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .pg-lb-quote-btn span {
+    display: none;
+  }
   .pg-lb-stage {
     padding: 10px 8px;
   }
@@ -1158,6 +1244,7 @@ function buildShowcaseScript(projects) {
   var lbLocation = document.getElementById("pgLbLocation");
   var lbTitle = document.getElementById("pgLbTitle");
   var lbCounter = document.getElementById("pgLbCounter");
+  var lbQuoteBtn = document.getElementById("pgLbQuoteBtn");
   var lbZoomBtn = document.getElementById("pgLbZoomBtn");
   var lbGridBtn = document.getElementById("pgLbGridBtn");
   var lbCloseBtn = document.getElementById("pgLbCloseBtn");
@@ -1409,12 +1496,24 @@ function buildShowcaseScript(projects) {
   }
 
   section.addEventListener("click", function(e) {
+    var quoteBtn = e.target.closest("[data-pg-quote]");
+    if (quoteBtn) {
+      window.dispatchEvent(new CustomEvent("open-book-consultation"));
+      return;
+    }
     var trigger = e.target.closest("[data-pg-open]");
     if (!trigger) return;
     var slug = trigger.getAttribute("data-pg-open");
     var idx = parseInt(trigger.getAttribute("data-pg-idx") || "0", 10) || 0;
     openGallery(slug, idx);
   });
+
+  if (lbQuoteBtn) {
+    lbQuoteBtn.addEventListener("click", function() {
+      closeGallery();
+      window.dispatchEvent(new CustomEvent("open-book-consultation"));
+    });
+  }
 
   lbThumbs.addEventListener("click", function(e) {
     var btn = e.target.closest("[data-thumb-idx]");
