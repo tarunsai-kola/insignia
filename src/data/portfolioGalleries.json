@@ -1,0 +1,2249 @@
+[
+  {
+    "id": "snnClermont",
+    "slug": "snn-clermont",
+    "shortLabel": "SNN Clermont",
+    "location": "Hebbal, Bengaluru",
+    "title": "SNN Clermont",
+    "description": "Luxury high-rise residential interiors at SNN Clermont by SNN Estates in Hebbal, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/01.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/01.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/02.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/02.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/03.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/03.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/04.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/04.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/05.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/05.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/06.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/06.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/07.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/07.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/08.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/08.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/09.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/09.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/10.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/10.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/11.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/11.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/12.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/12.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/13.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/13.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/14.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/14.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/15.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/15.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/16.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/16.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/17.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/17.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/18.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/18.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/19.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/19.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/20.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/20.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/21.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/21.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/22.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/22.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/23.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/23.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/24.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/24.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/25.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/25.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/26.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/26.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/27.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/27.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/28.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/28.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/29.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/29.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/30.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/30.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/31.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/31.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/32.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/32.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/33.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/33.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/34.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/34.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/35.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/35.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/36.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/36.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/37.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/37.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/38.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/38.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/39.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/39.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/40.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/40.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/41.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/41.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/42.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/42.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/43.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/43.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/44.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/44.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/snn-clermont/thumb/45.webp",
+        "full": "/portfolio-galleries/snn-clermont/full/45.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      }
+    ]
+  },
+  {
+    "id": "bengaluru",
+    "slug": "bengaluru",
+    "shortLabel": "Bengaluru",
+    "location": "Bengaluru",
+    "title": "Bengaluru Signature Residence",
+    "description": "A curated showcase of completed luxury interior spaces across Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/01.webp",
+        "full": "/portfolio-galleries/bengaluru/full/01.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/02.webp",
+        "full": "/portfolio-galleries/bengaluru/full/02.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/04.webp",
+        "full": "/portfolio-galleries/bengaluru/full/04.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/05.webp",
+        "full": "/portfolio-galleries/bengaluru/full/05.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/07.webp",
+        "full": "/portfolio-galleries/bengaluru/full/07.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/08.webp",
+        "full": "/portfolio-galleries/bengaluru/full/08.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/03.webp",
+        "full": "/portfolio-galleries/bengaluru/full/03.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/06.webp",
+        "full": "/portfolio-galleries/bengaluru/full/06.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/09.webp",
+        "full": "/portfolio-galleries/bengaluru/full/09.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/10.webp",
+        "full": "/portfolio-galleries/bengaluru/full/10.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/11.webp",
+        "full": "/portfolio-galleries/bengaluru/full/11.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/12.webp",
+        "full": "/portfolio-galleries/bengaluru/full/12.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/13.webp",
+        "full": "/portfolio-galleries/bengaluru/full/13.webp",
+        "w": 1350,
+        "h": 1800,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/bengaluru/thumb/14.webp",
+        "full": "/portfolio-galleries/bengaluru/full/14.webp",
+        "w": 1350,
+        "h": 1800,
+        "tw": 540,
+        "th": 720
+      }
+    ]
+  },
+  {
+    "id": "dnr",
+    "slug": "dnr",
+    "shortLabel": "DNR Casablanca",
+    "location": "DNR Casablanca, Bengaluru",
+    "title": "DNR Casablanca",
+    "description": "Completed luxury residential interiors at DNR Casablanca, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/01.webp",
+        "full": "/portfolio-galleries/dnr/full/01.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/02.webp",
+        "full": "/portfolio-galleries/dnr/full/02.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/03.webp",
+        "full": "/portfolio-galleries/dnr/full/03.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/08.webp",
+        "full": "/portfolio-galleries/dnr/full/08.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/11.webp",
+        "full": "/portfolio-galleries/dnr/full/11.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/13.webp",
+        "full": "/portfolio-galleries/dnr/full/13.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/04.webp",
+        "full": "/portfolio-galleries/dnr/full/04.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/05.webp",
+        "full": "/portfolio-galleries/dnr/full/05.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/06.webp",
+        "full": "/portfolio-galleries/dnr/full/06.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/07.webp",
+        "full": "/portfolio-galleries/dnr/full/07.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/09.webp",
+        "full": "/portfolio-galleries/dnr/full/09.webp",
+        "w": 1212,
+        "h": 1800,
+        "tw": 485,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/10.webp",
+        "full": "/portfolio-galleries/dnr/full/10.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/12.webp",
+        "full": "/portfolio-galleries/dnr/full/12.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/dnr/thumb/14.webp",
+        "full": "/portfolio-galleries/dnr/full/14.webp",
+        "w": 1800,
+        "h": 1238,
+        "tw": 720,
+        "th": 495
+      }
+    ]
+  },
+  {
+    "id": "embassy",
+    "slug": "embassy",
+    "shortLabel": "Embassy Boulevard",
+    "location": "Embassy Boulevard, Bengaluru",
+    "title": "Embassy Boulevard",
+    "description": "Completed luxury villa interiors at Embassy Boulevard, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/02.webp",
+        "full": "/portfolio-galleries/embassy/full/02.webp",
+        "w": 1280,
+        "h": 718,
+        "tw": 720,
+        "th": 404
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/05.webp",
+        "full": "/portfolio-galleries/embassy/full/05.webp",
+        "w": 1102,
+        "h": 767,
+        "tw": 720,
+        "th": 501
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/08.webp",
+        "full": "/portfolio-galleries/embassy/full/08.webp",
+        "w": 1280,
+        "h": 752,
+        "tw": 720,
+        "th": 423
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/10.webp",
+        "full": "/portfolio-galleries/embassy/full/10.webp",
+        "w": 1280,
+        "h": 715,
+        "tw": 720,
+        "th": 402
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/11.webp",
+        "full": "/portfolio-galleries/embassy/full/11.webp",
+        "w": 1280,
+        "h": 714,
+        "tw": 720,
+        "th": 402
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/12.webp",
+        "full": "/portfolio-galleries/embassy/full/12.webp",
+        "w": 1280,
+        "h": 710,
+        "tw": 720,
+        "th": 399
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/01.webp",
+        "full": "/portfolio-galleries/embassy/full/01.webp",
+        "w": 738,
+        "h": 770,
+        "tw": 690,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/03.webp",
+        "full": "/portfolio-galleries/embassy/full/03.webp",
+        "w": 1268,
+        "h": 1280,
+        "tw": 713,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/04.webp",
+        "full": "/portfolio-galleries/embassy/full/04.webp",
+        "w": 765,
+        "h": 763,
+        "tw": 720,
+        "th": 718
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/06.webp",
+        "full": "/portfolio-galleries/embassy/full/06.webp",
+        "w": 923,
+        "h": 1280,
+        "tw": 519,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/07.webp",
+        "full": "/portfolio-galleries/embassy/full/07.webp",
+        "w": 720,
+        "h": 1280,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/09.webp",
+        "full": "/portfolio-galleries/embassy/full/09.webp",
+        "w": 768,
+        "h": 768,
+        "tw": 720,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/13.webp",
+        "full": "/portfolio-galleries/embassy/full/13.webp",
+        "w": 1208,
+        "h": 1280,
+        "tw": 680,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/14.webp",
+        "full": "/portfolio-galleries/embassy/full/14.webp",
+        "w": 1280,
+        "h": 843,
+        "tw": 720,
+        "th": 474
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy/thumb/15.webp",
+        "full": "/portfolio-galleries/embassy/full/15.webp",
+        "w": 1280,
+        "h": 938,
+        "tw": 720,
+        "th": 528
+      }
+    ]
+  },
+  {
+    "id": "embassyLtd",
+    "slug": "embassy-ltd",
+    "shortLabel": "Embassy LTD",
+    "location": "Embassy LTD, Bengaluru",
+    "title": "Embassy LTD",
+    "description": "Completed luxury residential interiors at Embassy LTD, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/embassy-ltd/thumb/02.webp",
+        "full": "/portfolio-galleries/embassy-ltd/full/02.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy-ltd/thumb/03.webp",
+        "full": "/portfolio-galleries/embassy-ltd/full/03.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy-ltd/thumb/04.webp",
+        "full": "/portfolio-galleries/embassy-ltd/full/04.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy-ltd/thumb/05.webp",
+        "full": "/portfolio-galleries/embassy-ltd/full/05.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy-ltd/thumb/07.webp",
+        "full": "/portfolio-galleries/embassy-ltd/full/07.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy-ltd/thumb/01.webp",
+        "full": "/portfolio-galleries/embassy-ltd/full/01.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy-ltd/thumb/06.webp",
+        "full": "/portfolio-galleries/embassy-ltd/full/06.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/embassy-ltd/thumb/08.webp",
+        "full": "/portfolio-galleries/embassy-ltd/full/08.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      }
+    ]
+  },
+  {
+    "id": "whitefield",
+    "slug": "whitefield",
+    "shortLabel": "Whitefield",
+    "location": "Whitefield, Bengaluru",
+    "title": "Whitefield Residence",
+    "description": "Completed full-home luxury residential interiors in Whitefield, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/03.webp",
+        "full": "/portfolio-galleries/whitefield/full/03.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/04.webp",
+        "full": "/portfolio-galleries/whitefield/full/04.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/05.webp",
+        "full": "/portfolio-galleries/whitefield/full/05.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/06.webp",
+        "full": "/portfolio-galleries/whitefield/full/06.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/08.webp",
+        "full": "/portfolio-galleries/whitefield/full/08.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/09.webp",
+        "full": "/portfolio-galleries/whitefield/full/09.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/01.webp",
+        "full": "/portfolio-galleries/whitefield/full/01.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/02.webp",
+        "full": "/portfolio-galleries/whitefield/full/02.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/07.webp",
+        "full": "/portfolio-galleries/whitefield/full/07.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/10.webp",
+        "full": "/portfolio-galleries/whitefield/full/10.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/11.webp",
+        "full": "/portfolio-galleries/whitefield/full/11.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/12.webp",
+        "full": "/portfolio-galleries/whitefield/full/12.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/13.webp",
+        "full": "/portfolio-galleries/whitefield/full/13.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/14.webp",
+        "full": "/portfolio-galleries/whitefield/full/14.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/15.webp",
+        "full": "/portfolio-galleries/whitefield/full/15.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/16.webp",
+        "full": "/portfolio-galleries/whitefield/full/16.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/17.webp",
+        "full": "/portfolio-galleries/whitefield/full/17.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/18.webp",
+        "full": "/portfolio-galleries/whitefield/full/18.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/19.webp",
+        "full": "/portfolio-galleries/whitefield/full/19.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/20.webp",
+        "full": "/portfolio-galleries/whitefield/full/20.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/21.webp",
+        "full": "/portfolio-galleries/whitefield/full/21.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/22.webp",
+        "full": "/portfolio-galleries/whitefield/full/22.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/23.webp",
+        "full": "/portfolio-galleries/whitefield/full/23.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/24.webp",
+        "full": "/portfolio-galleries/whitefield/full/24.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/25.webp",
+        "full": "/portfolio-galleries/whitefield/full/25.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/26.webp",
+        "full": "/portfolio-galleries/whitefield/full/26.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/27.webp",
+        "full": "/portfolio-galleries/whitefield/full/27.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/28.webp",
+        "full": "/portfolio-galleries/whitefield/full/28.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/29.webp",
+        "full": "/portfolio-galleries/whitefield/full/29.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/30.webp",
+        "full": "/portfolio-galleries/whitefield/full/30.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/31.webp",
+        "full": "/portfolio-galleries/whitefield/full/31.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/32.webp",
+        "full": "/portfolio-galleries/whitefield/full/32.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/whitefield/thumb/33.webp",
+        "full": "/portfolio-galleries/whitefield/full/33.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      }
+    ]
+  },
+  {
+    "id": "assetz",
+    "slug": "assetz",
+    "shortLabel": "Assetz",
+    "location": "Assetz Property Group, Bengaluru",
+    "title": "Assetz Property Group",
+    "description": "Completed luxury residential interiors at Assetz Property Group, Bengaluru.",
+    "portraitHeavy": true,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/08.webp",
+        "full": "/portfolio-galleries/assetz/full/08.webp",
+        "w": 1280,
+        "h": 960,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/01.webp",
+        "full": "/portfolio-galleries/assetz/full/01.webp",
+        "w": 960,
+        "h": 1280,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/02.webp",
+        "full": "/portfolio-galleries/assetz/full/02.webp",
+        "w": 960,
+        "h": 1280,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/03.webp",
+        "full": "/portfolio-galleries/assetz/full/03.webp",
+        "w": 960,
+        "h": 1280,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/04.webp",
+        "full": "/portfolio-galleries/assetz/full/04.webp",
+        "w": 928,
+        "h": 1280,
+        "tw": 522,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/05.webp",
+        "full": "/portfolio-galleries/assetz/full/05.webp",
+        "w": 960,
+        "h": 1280,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/06.webp",
+        "full": "/portfolio-galleries/assetz/full/06.webp",
+        "w": 960,
+        "h": 1280,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/07.webp",
+        "full": "/portfolio-galleries/assetz/full/07.webp",
+        "w": 960,
+        "h": 1280,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/assetz/thumb/09.webp",
+        "full": "/portfolio-galleries/assetz/full/09.webp",
+        "w": 960,
+        "h": 1280,
+        "tw": 540,
+        "th": 720
+      }
+    ]
+  },
+  {
+    "id": "nambiar",
+    "slug": "nambiar",
+    "shortLabel": "Nambiar Ellegenza",
+    "location": "Muthanallur, Off Sarjapur Road",
+    "title": "Nambiar Ellegenza",
+    "description": "Bespoke interiors for a gated luxury villa community by Nambiar Builders, off Sarjapur Road, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/01.webp",
+        "full": "/portfolio-galleries/nambiar/full/01.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/02.webp",
+        "full": "/portfolio-galleries/nambiar/full/02.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/12.webp",
+        "full": "/portfolio-galleries/nambiar/full/12.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/13.webp",
+        "full": "/portfolio-galleries/nambiar/full/13.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/14.webp",
+        "full": "/portfolio-galleries/nambiar/full/14.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/15.webp",
+        "full": "/portfolio-galleries/nambiar/full/15.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/03.webp",
+        "full": "/portfolio-galleries/nambiar/full/03.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/04.webp",
+        "full": "/portfolio-galleries/nambiar/full/04.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/05.webp",
+        "full": "/portfolio-galleries/nambiar/full/05.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/06.webp",
+        "full": "/portfolio-galleries/nambiar/full/06.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/07.webp",
+        "full": "/portfolio-galleries/nambiar/full/07.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/08.webp",
+        "full": "/portfolio-galleries/nambiar/full/08.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/09.webp",
+        "full": "/portfolio-galleries/nambiar/full/09.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/10.webp",
+        "full": "/portfolio-galleries/nambiar/full/10.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/11.webp",
+        "full": "/portfolio-galleries/nambiar/full/11.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/16.webp",
+        "full": "/portfolio-galleries/nambiar/full/16.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/17.webp",
+        "full": "/portfolio-galleries/nambiar/full/17.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/18.webp",
+        "full": "/portfolio-galleries/nambiar/full/18.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/19.webp",
+        "full": "/portfolio-galleries/nambiar/full/19.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/20.webp",
+        "full": "/portfolio-galleries/nambiar/full/20.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/21.webp",
+        "full": "/portfolio-galleries/nambiar/full/21.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/22.webp",
+        "full": "/portfolio-galleries/nambiar/full/22.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/23.webp",
+        "full": "/portfolio-galleries/nambiar/full/23.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/24.webp",
+        "full": "/portfolio-galleries/nambiar/full/24.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/25.webp",
+        "full": "/portfolio-galleries/nambiar/full/25.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/26.webp",
+        "full": "/portfolio-galleries/nambiar/full/26.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/27.webp",
+        "full": "/portfolio-galleries/nambiar/full/27.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/28.webp",
+        "full": "/portfolio-galleries/nambiar/full/28.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/nambiar/thumb/29.webp",
+        "full": "/portfolio-galleries/nambiar/full/29.webp",
+        "w": 1800,
+        "h": 1709,
+        "tw": 720,
+        "th": 684
+      }
+    ]
+  },
+  {
+    "id": "pashmina",
+    "slug": "pashmina",
+    "shortLabel": "Pashmina Waterfront",
+    "location": "Old Madras Road, Battarahalli (KR Puram)",
+    "title": "Pashmina Waterfront",
+    "description": "High-rise residential apartment interiors on Old Madras Road in Battarahalli (KR Puram), Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/01.webp",
+        "full": "/portfolio-galleries/pashmina/full/01.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/03.webp",
+        "full": "/portfolio-galleries/pashmina/full/03.webp",
+        "w": 1024,
+        "h": 682,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/04.webp",
+        "full": "/portfolio-galleries/pashmina/full/04.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/05.webp",
+        "full": "/portfolio-galleries/pashmina/full/05.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/06.webp",
+        "full": "/portfolio-galleries/pashmina/full/06.webp",
+        "w": 1024,
+        "h": 682,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/07.webp",
+        "full": "/portfolio-galleries/pashmina/full/07.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/02.webp",
+        "full": "/portfolio-galleries/pashmina/full/02.webp",
+        "w": 683,
+        "h": 1024,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/08.webp",
+        "full": "/portfolio-galleries/pashmina/full/08.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/09.webp",
+        "full": "/portfolio-galleries/pashmina/full/09.webp",
+        "w": 683,
+        "h": 1024,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/10.webp",
+        "full": "/portfolio-galleries/pashmina/full/10.webp",
+        "w": 684,
+        "h": 1024,
+        "tw": 481,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/11.webp",
+        "full": "/portfolio-galleries/pashmina/full/11.webp",
+        "w": 1024,
+        "h": 682,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/12.webp",
+        "full": "/portfolio-galleries/pashmina/full/12.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/13.webp",
+        "full": "/portfolio-galleries/pashmina/full/13.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/14.webp",
+        "full": "/portfolio-galleries/pashmina/full/14.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/15.webp",
+        "full": "/portfolio-galleries/pashmina/full/15.webp",
+        "w": 683,
+        "h": 1024,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/pashmina/thumb/16.webp",
+        "full": "/portfolio-galleries/pashmina/full/16.webp",
+        "w": 1024,
+        "h": 683,
+        "tw": 720,
+        "th": 480
+      }
+    ]
+  },
+  {
+    "id": "prestigeMeridian",
+    "slug": "prestige-meridian",
+    "shortLabel": "Prestige Meridian",
+    "location": "MG Road, Bengaluru",
+    "title": "Prestige Meridian",
+    "description": "Completed luxury interior project at Prestige Meridian, MG Road, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/02.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/02.webp",
+        "w": 1600,
+        "h": 1200,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/05.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/05.webp",
+        "w": 1600,
+        "h": 1200,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/06.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/06.webp",
+        "w": 1600,
+        "h": 1200,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/07.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/07.webp",
+        "w": 1600,
+        "h": 1204,
+        "tw": 720,
+        "th": 542
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/08.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/08.webp",
+        "w": 1600,
+        "h": 1200,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/09.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/09.webp",
+        "w": 1600,
+        "h": 1200,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/01.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/01.webp",
+        "w": 1200,
+        "h": 1600,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/03.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/03.webp",
+        "w": 1204,
+        "h": 1600,
+        "tw": 542,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian/thumb/04.webp",
+        "full": "/portfolio-galleries/prestige-meridian/full/04.webp",
+        "w": 1204,
+        "h": 1600,
+        "tw": 542,
+        "th": 720
+      }
+    ]
+  },
+  {
+    "id": "prestigeMeridian2",
+    "slug": "prestige-meridian2",
+    "shortLabel": "Prestige Meridian 2",
+    "location": "MG Road, Bengaluru",
+    "title": "Prestige Meridian 2",
+    "description": "Completed luxury interior project at Prestige Meridian 2, MG Road, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/01.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/01.webp",
+        "w": 1280,
+        "h": 960,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/04.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/04.webp",
+        "w": 1280,
+        "h": 720,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/05.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/05.webp",
+        "w": 1280,
+        "h": 960,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/09.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/09.webp",
+        "w": 1280,
+        "h": 720,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/10.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/10.webp",
+        "w": 1280,
+        "h": 720,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/11.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/11.webp",
+        "w": 1280,
+        "h": 960,
+        "tw": 720,
+        "th": 540
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/02.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/02.webp",
+        "w": 960,
+        "h": 1280,
+        "tw": 540,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/03.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/03.webp",
+        "w": 720,
+        "h": 1280,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/06.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/06.webp",
+        "w": 720,
+        "h": 1280,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/07.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/07.webp",
+        "w": 720,
+        "h": 1280,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/08.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/08.webp",
+        "w": 720,
+        "h": 1280,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/12.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/12.webp",
+        "w": 720,
+        "h": 1280,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/13.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/13.webp",
+        "w": 1280,
+        "h": 720,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/14.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/14.webp",
+        "w": 1280,
+        "h": 720,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/prestige-meridian2/thumb/15.webp",
+        "full": "/portfolio-galleries/prestige-meridian2/full/15.webp",
+        "w": 1280,
+        "h": 720,
+        "tw": 720,
+        "th": 405
+      }
+    ]
+  },
+  {
+    "id": "sridhar",
+    "slug": "sridhar",
+    "shortLabel": "Sridhar Construction",
+    "location": "Bengaluru",
+    "title": "Sridhar Construction",
+    "description": "Completed residential interior project for Sridhar Construction, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/01.webp",
+        "full": "/portfolio-galleries/sridhar/full/01.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/02.webp",
+        "full": "/portfolio-galleries/sridhar/full/02.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/03.webp",
+        "full": "/portfolio-galleries/sridhar/full/03.webp",
+        "w": 1800,
+        "h": 1178,
+        "tw": 720,
+        "th": 471
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/05.webp",
+        "full": "/portfolio-galleries/sridhar/full/05.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/06.webp",
+        "full": "/portfolio-galleries/sridhar/full/06.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/07.webp",
+        "full": "/portfolio-galleries/sridhar/full/07.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/04.webp",
+        "full": "/portfolio-galleries/sridhar/full/04.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/08.webp",
+        "full": "/portfolio-galleries/sridhar/full/08.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/09.webp",
+        "full": "/portfolio-galleries/sridhar/full/09.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/10.webp",
+        "full": "/portfolio-galleries/sridhar/full/10.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/11.webp",
+        "full": "/portfolio-galleries/sridhar/full/11.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/12.webp",
+        "full": "/portfolio-galleries/sridhar/full/12.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/13.webp",
+        "full": "/portfolio-galleries/sridhar/full/13.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/14.webp",
+        "full": "/portfolio-galleries/sridhar/full/14.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/15.webp",
+        "full": "/portfolio-galleries/sridhar/full/15.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/16.webp",
+        "full": "/portfolio-galleries/sridhar/full/16.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/17.webp",
+        "full": "/portfolio-galleries/sridhar/full/17.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/18.webp",
+        "full": "/portfolio-galleries/sridhar/full/18.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/19.webp",
+        "full": "/portfolio-galleries/sridhar/full/19.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/20.webp",
+        "full": "/portfolio-galleries/sridhar/full/20.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/21.webp",
+        "full": "/portfolio-galleries/sridhar/full/21.webp",
+        "w": 1200,
+        "h": 1800,
+        "tw": 480,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/22.webp",
+        "full": "/portfolio-galleries/sridhar/full/22.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/23.webp",
+        "full": "/portfolio-galleries/sridhar/full/23.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/24.webp",
+        "full": "/portfolio-galleries/sridhar/full/24.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/25.webp",
+        "full": "/portfolio-galleries/sridhar/full/25.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      },
+      {
+        "thumb": "/portfolio-galleries/sridhar/thumb/26.webp",
+        "full": "/portfolio-galleries/sridhar/full/26.webp",
+        "w": 1800,
+        "h": 1200,
+        "tw": 720,
+        "th": 480
+      }
+    ]
+  },
+  {
+    "id": "sriBalaji",
+    "slug": "sri-balaji",
+    "shortLabel": "Sri Balaji Developers",
+    "location": "Bengaluru",
+    "title": "Sri Balaji Developers",
+    "description": "Completed residential interior project for Sri Balaji Developers, Bengaluru.",
+    "portraitHeavy": false,
+    "images": [
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/02.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/02.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/03.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/03.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/04.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/04.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/06.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/06.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/08.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/08.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/10.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/10.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/01.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/01.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/05.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/05.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/07.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/07.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/09.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/09.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/11.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/11.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/12.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/12.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/13.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/13.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/14.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/14.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/15.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/15.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/16.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/16.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/17.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/17.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/18.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/18.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/19.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/19.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/20.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/20.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/21.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/21.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/22.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/22.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/23.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/23.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/24.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/24.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/25.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/25.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/26.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/26.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/27.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/27.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/28.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/28.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/29.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/29.webp",
+        "w": 1800,
+        "h": 1012,
+        "tw": 720,
+        "th": 405
+      },
+      {
+        "thumb": "/portfolio-galleries/sri-balaji/thumb/30.webp",
+        "full": "/portfolio-galleries/sri-balaji/full/30.webp",
+        "w": 1012,
+        "h": 1800,
+        "tw": 405,
+        "th": 720
+      }
+    ]
+  }
+]
