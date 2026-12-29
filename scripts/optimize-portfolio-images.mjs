@@ -55,12 +55,12 @@ const PROJECTS = [
   },
   {
     id: "embassyLtd",
-    shortLabel: "Embassy LTD",
+    shortLabel: "Lake Riviera",
     folder: "embassy LTD bangalore",
-    location: "Embassy LTD, Bengaluru",
-    title: "Embassy LTD",
+    location: "Lake Riviera, Bengaluru",
+    title: "Lake Riviera",
     description:
-      "Completed luxury residential interiors at Embassy LTD, Bengaluru.",
+      "Completed luxury residential interiors at Lake Riviera, Bengaluru.",
     preferredFirst: null,
   },
   {
