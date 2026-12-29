@@ -80,8 +80,8 @@ function buildShowcaseHtml(projects) {
                 <span>View Gallery</span>
                 <i class="fas fa-arrow-right pg-btn-arrow" aria-hidden="true"></i>
               </button>
-              <button type="button" class="pg-quote-btn" data-pg-quote="${escapeHtml(p.title)}" aria-label="Request quote for ${escapeHtml(p.title)}">
-                <span>Request Quote</span>
+              <button type="button" class="pg-quote-btn" data-pg-quote="${escapeHtml(p.title)}" aria-label="Get a free quotation for ${escapeHtml(p.title)}">
+                <span>Free Quotation</span>
               </button>
             </div>
           </header>
@@ -101,9 +101,9 @@ ${tilesHtml}
         </div>
         <div class="pg-lb-actions">
           <span class="pg-lb-counter" id="pgLbCounter">1 / 1</span>
-          <button type="button" class="pg-lb-quote-btn" id="pgLbQuoteBtn" aria-label="Request quote for this project">
+          <button type="button" class="pg-lb-quote-btn" id="pgLbQuoteBtn" aria-label="Get a free quotation for this project">
             <i class="fas fa-comment-dollar" aria-hidden="true"></i>
-            <span>Request Quote</span>
+            <span>Free Quotation</span>
           </button>
           <button type="button" class="pg-lb-icon-btn" id="pgLbZoomBtn" aria-label="Toggle zoom" title="Zoom">
             <i class="fas fa-magnifying-glass-plus" aria-hidden="true"></i>
