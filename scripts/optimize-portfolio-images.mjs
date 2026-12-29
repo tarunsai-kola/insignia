@@ -25,12 +25,12 @@ const PROJECTS = [
   },
   {
     id: "bengaluru",
-    shortLabel: "Bengaluru",
+    shortLabel: "Mahesh & Priya",
     folder: "bangaluru-new",
-    location: "Bengaluru",
-    title: "Bengaluru Signature Residence",
+    location: "Banashankari, Bengaluru",
+    title: "Mahesh & Priya",
     description:
-      "A curated showcase of completed luxury interior spaces across Bengaluru.",
+      "Completed luxury residential interiors for Mahesh & Priya in Banashankari, Bengaluru.",
     preferredFirst: null,
   },
   {
