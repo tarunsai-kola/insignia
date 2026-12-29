@@ -65,12 +65,12 @@ const PROJECTS = [
   },
   {
     id: "whitefield",
-    shortLabel: "Whitefield",
+    shortLabel: "Mr. John",
     folder: "whitefield",
-    location: "Whitefield, Bengaluru",
-    title: "Whitefield Residence",
+    location: "Jayanagar, Bengaluru",
+    title: "Mr. John",
     description:
-      "Completed full-home luxury residential interiors in Whitefield, Bengaluru.",
+      "Completed full-home luxury residential interiors for Mr. John in Jayanagar, Bengaluru.",
     preferredFirst: null,
   },
   {
