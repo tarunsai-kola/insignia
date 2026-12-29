@@ -179,7 +179,7 @@ function buildShowcaseCss() {
 
 .pg-showcase {
   background: var(--bg-primary);
-  padding: 72px 0 64px;
+  padding: 72px 0 16px;
   position: relative;
 }
 
@@ -562,7 +562,7 @@ function buildShowcaseCss() {
 
 @media (max-width: 680px) {
   .pg-showcase {
-    padding: 44px 0 48px;
+    padding: 44px 0 12px;
   }
   .pg-inner {
     padding: 0 14px;
