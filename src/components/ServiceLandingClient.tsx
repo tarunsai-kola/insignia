@@ -90,9 +90,9 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
       <div className="noise-overlay" aria-hidden="true" />
 
       <nav className={`nav${scrolled ? " scrolled" : ""}`} id="mainNav">
-        <Link href="/" className="nav-logo" onClick={closeNav}>
-          <img src="/images/blacklogo.png" alt="INSIGNIA" className="logo-light" width={150} height={40} loading="eager" decoding="async" />
-          <img src="/images/whitelogo.png" alt="INSIGNIA" className="logo-dark" width={150} height={40} loading="eager" decoding="async" />
+        <Link href="/" className="nav-logo" aria-label="Insignia Living home" onClick={closeNav}>
+          <img src="/images/blacklogo.webp" alt="INSIGNIA" className="logo-light" width={150} height={40} loading="eager" decoding="async" />
+          <img src="/images/whitelogo.webp" alt="INSIGNIA" className="logo-dark" width={150} height={40} loading="eager" decoding="async" />
         </Link>
         <button
           className="nav-toggle"
@@ -338,8 +338,8 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
       <footer className="footer">
         <div className="footer-content">
           <div className="footer-logo">
-            <img src="/images/blacklogo.png" alt="INSIGNIA" className="logo-light" width={150} height={40} loading="lazy" />
-            <img src="/images/whitelogo.png" alt="INSIGNIA" className="logo-dark" width={150} height={40} loading="lazy" />
+            <img src="/images/blacklogo.webp" alt="INSIGNIA" className="logo-light" width={150} height={40} loading="lazy" />
+            <img src="/images/whitelogo.webp" alt="INSIGNIA" className="logo-dark" width={150} height={40} loading="lazy" />
           </div>
           <div className="footer-grid">
             <div className="footer-col">
@@ -382,7 +382,7 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
         </div>
       </footer>
 
-      <a href={buildWhatsAppUrl(data.whatsappMsg)} target="_blank" rel="noopener noreferrer" className="whatsapp-float" aria-label="Chat on WhatsApp" data-track-location={`${data.slug}_floating`}>
+      <a href={buildWhatsAppUrl(data.whatsappMsg)} target="_blank" rel="noopener noreferrer" className="whatsapp-float" aria-label="Chat with Insignia Living on WhatsApp" data-track-location={`${data.slug}_floating`}>
         <i className="fab fa-whatsapp" />
       </a>
     </div>

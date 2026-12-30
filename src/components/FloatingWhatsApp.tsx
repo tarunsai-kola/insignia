@@ -15,7 +15,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-float"
-      aria-label="Chat on WhatsApp"
+      aria-label="Chat with Insignia Living on WhatsApp"
       data-track-location="floating_button"
     >
       <i className="fab fa-whatsapp" />

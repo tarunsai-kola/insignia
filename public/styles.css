@@ -1,3 +1,4 @@
+@import "./fa-subset.css";
 /* ============================================
    INSIGNIA LIVING — LUXURY INTERIORS
    Shared Stylesheet
@@ -4177,6 +4178,12 @@ img[data-lazy-img="true"] {
   border-radius: 10px;
   overflow: hidden;
 }
+.seo-faq-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
 .seo-faq-trigger {
   width: 100%;
   padding: 18px 20px;
@@ -4186,6 +4193,9 @@ img[data-lazy-img="true"] {
   gap: 14px;
   cursor: pointer;
   list-style: none;
+  background: transparent;
+  border: 0;
+  text-align: left;
   font-family: var(--font-heading, 'Playfair Display', Georgia, serif);
   font-size: 17.5px;
   font-weight: 500;
@@ -4194,7 +4204,8 @@ img[data-lazy-img="true"] {
 .seo-faq-trigger::-webkit-details-marker {
   display: none;
 }
-.seo-faq-item[open] .seo-faq-trigger i {
+.seo-faq-item[open] .seo-faq-trigger i,
+.seo-faq-trigger[aria-expanded="true"] i {
   transform: rotate(180deg);
 }
 .seo-faq-trigger i {
@@ -4208,6 +4219,15 @@ img[data-lazy-img="true"] {
   font-size: 14.5px;
   line-height: 1.68;
   color: var(--text-secondary, #4f4640);
+}
+.seo-faq-answer p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+.seo-faq-answer[hidden] {
+  display: none;
 }
 .seo-guide-cards {
   display: grid;

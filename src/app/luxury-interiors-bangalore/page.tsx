@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata({
   path: "/luxury-interiors-bangalore",
   title: TITLE,
   description: DESCRIPTION,
-  ogImage: "/images/blr-hero.png",
+  ogImage: "/images/blr-hero.webp",
   ogType: "website",
 });
 
@@ -27,7 +27,7 @@ export default function Page() {
             { name: "Home", path: "/" },
             { name: "Luxury Interior Design in Bangalore", path: "/luxury-interiors-bangalore" },
           ],
-          image: "/images/blr-hero.png",
+          image: "/images/blr-hero.webp",
           imageCaption: "Luxury Interior Design in Bangalore",
           service: {
             name: "Luxury Interior Design in Bangalore",

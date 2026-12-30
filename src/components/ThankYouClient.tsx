@@ -53,7 +53,7 @@ export default function ThankYouClient() {
       <div className="ty-topbar">
         <Link href="/" className="ty-logo-link" aria-label="Insignia Living Home">
           <img
-            src="/images/blacklogo.png"
+            src="/images/blacklogo.webp"
             alt="Insignia Living"
             width={142}
             height={40}

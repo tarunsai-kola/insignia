@@ -12,7 +12,7 @@ export const metadata = buildPageMetadata({
   path: "/luxury-kitchen-trends-indian-homes",
   title: TITLE,
   description: DESCRIPTION,
-  ogImage: "/images/luxury-1.jpg",
+  ogImage: "/images/luxury-1.webp",
   ogType: "article",
 });
 
@@ -60,7 +60,7 @@ export default function Page() {
               path: "/luxury-kitchen-trends-indian-homes",
             },
           ],
-          image: "/images/luxury-1.jpg",
+          image: "/images/luxury-1.webp",
           imageCaption: "Luxury Kitchen Trends for Indian Homes",
           article: {
             headline: "Luxury Kitchen Trends for Indian Homes",

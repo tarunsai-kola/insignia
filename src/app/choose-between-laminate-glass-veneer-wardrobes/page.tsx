@@ -12,7 +12,7 @@ export const metadata = buildPageMetadata({
   path: "/choose-between-laminate-glass-veneer-wardrobes",
   title: TITLE,
   description: DESCRIPTION,
-  ogImage: "/images/openable-3.jpg",
+  ogImage: "/images/openable-3.webp",
   ogType: "article",
 });
 
@@ -60,12 +60,13 @@ export default function Page() {
               path: "/choose-between-laminate-glass-veneer-wardrobes",
             },
           ],
-          image: "/images/openable-3.jpg",
+          image: "/images/openable-3.webp",
           imageCaption: "How to Choose Between Laminate, Glass and Veneer Wardrobes",
           article: {
             headline: "How to Choose Between Laminate, Glass and Veneer Wardrobes",
             description: DESCRIPTION,
             articleSection: "Materials",
+            datePublished: "2026-12-25",
           },
           faqs: FINISH_COMPARE_FAQS,
         })}

@@ -264,11 +264,13 @@ export function CostCalculatorForm({
 
       {/* Calculator Type Tabs */}
       {step !== 3 && (
-        <div className="cc-type-tabs" role="tablist">
+        <div className="cc-type-tabs" role="tablist" aria-label="Calculator type">
           {(["home", "kitchen", "wardrobe"] as CalcType[]).map((t) => (
             <button
               key={t}
               type="button"
+              role="tab"
+              aria-selected={calcType === t}
               className={`cc-type-tab${calcType === t ? " active" : ""}`}
               onClick={() => setCalcType(t)}
             >
@@ -331,11 +333,14 @@ export function CostCalculatorForm({
             </label>
             <input
               id="ccLocationInput"
+              name="location"
               type="text"
               className="cc-input"
               placeholder="e.g., Whitefield, Bengaluru"
+              autoComplete="street-address"
               value={location}
               aria-invalid={error.toLowerCase().includes("location")}
+              aria-describedby={error ? "ccFormError" : undefined}
               onChange={(e) => { setLocation(e.target.value); setError(""); }}
             />
             <div className="cc-quick-locs">
@@ -352,7 +357,7 @@ export function CostCalculatorForm({
             </div>
           </div>
 
-          {error ? <p className="cc-error">{error}</p> : null}
+          {error ? <p id="ccFormError" className="cc-error" role="alert">{error}</p> : null}
 
           <button type="submit" className="cc-submit-btn">
             Next &rarr;
@@ -384,11 +389,14 @@ export function CostCalculatorForm({
             </label>
             <input
               id="ccNameInput"
+              name="name"
               type="text"
               className="cc-input"
               placeholder="Enter your full name"
+              autoComplete="name"
               value={name}
               aria-invalid={error.toLowerCase().includes("name")}
+              aria-describedby={error ? "ccFormError" : undefined}
               onChange={(e) => { setName(e.target.value); setError(""); }}
               required
               autoFocus
@@ -401,17 +409,20 @@ export function CostCalculatorForm({
             </label>
             <input
               id="ccPhoneInput"
+              name="phone"
               type="tel"
               className="cc-input"
               placeholder="Enter 10-digit mobile number"
+              autoComplete="tel"
               value={phone}
               aria-invalid={error.toLowerCase().includes("mobile")}
+              aria-describedby={error ? "ccFormError" : undefined}
               onChange={(e) => { setPhone(e.target.value); setError(""); }}
               required
             />
           </div>
 
-          {error ? <p className="cc-error">{error}</p> : null}
+          {error ? <p id="ccFormError" className="cc-error" role="alert">{error}</p> : null}
 
           <div className="cc-step2-actions">
             <button

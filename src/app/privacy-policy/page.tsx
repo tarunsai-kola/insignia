@@ -23,6 +23,8 @@ export default function Page() {
           path: "/privacy-policy",
           name: TITLE,
           description: DESCRIPTION,
+          image: "/hero/hero-1.webp",
+          imageCaption: "Insignia Living Bangalore Privacy Policy",
           breadcrumbs: [
             { name: "Home", path: "/" },
             { name: "Privacy Policy", path: "/privacy-policy" },

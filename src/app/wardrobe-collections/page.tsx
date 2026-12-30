@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata({
   path: "/wardrobe-collections",
   title: TITLE,
   description: DESCRIPTION,
-  ogImage: "/images/walkin-4.jpeg",
+  ogImage: "/images/walkin-4.webp",
   ogType: "website",
 });
 
@@ -28,7 +28,7 @@ export default function Page() {
             { name: "Home", path: "/" },
             { name: "Wardrobe Collections", path: "/wardrobe-collections" },
           ],
-          image: "/images/walkin-4.jpeg",
+          image: "/images/walkin-4.webp",
           imageCaption: "Aristo Wardrobe Collections in Bangalore",
           service: {
             name: "Aristo Wardrobe Collections in Bangalore",

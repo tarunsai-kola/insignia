@@ -127,9 +127,9 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
 
       {/* Primary Site Navigation */}
       <nav className={`nav${scrolled ? " scrolled" : ""}`} id="mainNav">
-        <Link href="/" className="nav-logo" onClick={closeNav}>
+        <Link href="/" className="nav-logo" aria-label="Insignia Living home" onClick={closeNav}>
           <img
-            src="/images/blacklogo.png"
+            src="/images/blacklogo.webp"
             alt="INSIGNIA"
             className="logo-light"
             width={150}
@@ -137,7 +137,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
             loading="eager"
           />
           <img
-            src="/images/whitelogo.png"
+            src="/images/whitelogo.webp"
             alt="INSIGNIA"
             className="logo-dark"
             width={150}
@@ -647,6 +647,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
                     }
                     role="button"
                     tabIndex={0}
+                    aria-label={`Preview ${proj.title} photo`}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
@@ -1186,7 +1187,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
           <div className="footer-content">
             <div className="footer-logo">
               <img
-                src="/images/blacklogo.png"
+                src="/images/blacklogo.webp"
                 alt="INSIGNIA"
                 className="logo-light"
                 width={3752}
@@ -1194,7 +1195,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
                 loading="lazy"
               />
               <img
-                src="/images/whitelogo.png"
+                src="/images/whitelogo.webp"
                 alt="INSIGNIA"
                 className="logo-dark"
                 width={1581}
@@ -1249,7 +1250,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
           target="_blank"
           rel="noopener noreferrer"
           className="whatsapp-float"
-          aria-label="Chat on WhatsApp"
+          aria-label="Chat with Insignia Living on WhatsApp"
           data-track-location="floating_button"
         >
           <i className="fab fa-whatsapp" />

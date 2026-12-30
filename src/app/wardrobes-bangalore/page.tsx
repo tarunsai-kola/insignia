@@ -14,7 +14,7 @@ export const metadata = buildPageMetadata({
   path: "/wardrobes-bangalore",
   title: TITLE,
   description: DESCRIPTION,
-  ogImage: "/images/walkin-4.jpeg",
+  ogImage: "/images/walkin-4.webp",
   ogType: "website",
 });
 
@@ -63,7 +63,7 @@ export default function Page() {
             { name: "Home", path: "/" },
             { name: "Custom & Aristo Wardrobes in Bangalore", path: "/wardrobes-bangalore" },
           ],
-          image: "/images/walkin-4.jpeg",
+          image: "/images/walkin-4.webp",
           imageCaption: "Custom & Aristo Wardrobes Bangalore",
           service: {
             name: "Custom & Aristo Wardrobes in Bangalore",

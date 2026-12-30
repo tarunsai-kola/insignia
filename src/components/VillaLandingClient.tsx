@@ -69,7 +69,7 @@ const MATERIAL_SWATCHES = [
   {
     title: "Wood Veneers",
     note: "Natural walnut & smoked-oak architectural veneers for feature walls and passage doors.",
-    image: "/images/m1.png",
+    image: "/images/m1.webp",
     alt: "Modular cabinet finish panels in matte charcoal, warm neutral, taupe and white",
     w: 1500,
     h: 1000,
@@ -322,9 +322,9 @@ export default function VillaLandingClient({ faqs }: { faqs: VillaFaqItem[] }) {
 
       {/* Navigation */}
       <nav className={`nav${scrolled ? " scrolled" : ""}`} id="mainNav">
-        <Link href="/" className="nav-logo" onClick={closeNav}>
+        <Link href="/" className="nav-logo" aria-label="Insignia Living home" onClick={closeNav}>
           <img
-            src="/images/blacklogo.png"
+            src="/images/blacklogo.webp"
             alt="INSIGNIA"
             className="logo-light"
             width={150}
@@ -333,7 +333,7 @@ export default function VillaLandingClient({ faqs }: { faqs: VillaFaqItem[] }) {
             decoding="async"
           />
           <img
-            src="/images/whitelogo.png"
+            src="/images/whitelogo.webp"
             alt="INSIGNIA"
             className="logo-dark"
             width={150}
@@ -1011,7 +1011,7 @@ export default function VillaLandingClient({ faqs }: { faqs: VillaFaqItem[] }) {
         <div className="footer-content">
           <div className="footer-logo">
             <img
-              src="/images/blacklogo.png"
+              src="/images/blacklogo.webp"
               alt="INSIGNIA"
               className="logo-light"
               width={150}
@@ -1019,7 +1019,7 @@ export default function VillaLandingClient({ faqs }: { faqs: VillaFaqItem[] }) {
               loading="lazy"
             />
             <img
-              src="/images/whitelogo.png"
+              src="/images/whitelogo.webp"
               alt="INSIGNIA"
               className="logo-dark"
               width={150}
@@ -1076,7 +1076,7 @@ export default function VillaLandingClient({ faqs }: { faqs: VillaFaqItem[] }) {
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-float"
-        aria-label="Chat on WhatsApp"
+        aria-label="Chat with Insignia Living on WhatsApp"
         data-track-location="luxury_villa_floating"
       >
         <i className="fab fa-whatsapp" />

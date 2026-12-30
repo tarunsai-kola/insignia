@@ -12,7 +12,7 @@ export const metadata = buildPageMetadata({
   path: "/best-wardrobe-materials-bangalore-weather",
   title: TITLE,
   description: DESCRIPTION,
-  ogImage: "/images/sliding-7.jpg",
+  ogImage: "/images/sliding-7.webp",
   ogType: "article",
 });
 
@@ -60,12 +60,13 @@ export default function Page() {
               path: "/best-wardrobe-materials-bangalore-weather",
             },
           ],
-          image: "/images/sliding-7.jpg",
+          image: "/images/sliding-7.webp",
           imageCaption: "Best Wardrobe Materials for Bangalore Weather",
           article: {
             headline: "Best Wardrobe Materials for Bangalore Weather",
             description: DESCRIPTION,
             articleSection: "Materials",
+            datePublished: "2026-12-25",
           },
           faqs: WEATHER_MATERIAL_FAQS,
         })}

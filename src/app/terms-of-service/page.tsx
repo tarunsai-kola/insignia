@@ -23,6 +23,8 @@ export default function Page() {
           path: "/terms-of-service",
           name: TITLE,
           description: DESCRIPTION,
+          image: "/hero/hero-1.webp",
+          imageCaption: "Insignia Living Bangalore Terms of Service",
           breadcrumbs: [
             { name: "Home", path: "/" },
             { name: "Terms of Service", path: "/terms-of-service" },

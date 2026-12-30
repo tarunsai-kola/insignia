@@ -11,7 +11,7 @@ export const metadata = buildPageMetadata({
   path: "/room-partitions",
   title: TITLE,
   description: DESCRIPTION,
-  ogImage: "/images/blr-hero.png",
+  ogImage: "/images/blr-hero.webp",
   ogType: "website",
 });
 
@@ -27,7 +27,7 @@ export default function Page() {
             { name: "Home", path: "/" },
             { name: "Room Partitions & Sliding Systems", path: "/room-partitions" },
           ],
-          image: "/images/blr-hero.png",
+          image: "/images/blr-hero.webp",
           imageCaption: "Glass Room Partitions & Sliding Systems",
           service: {
             name: "Glass Room Partitions & Sliding Systems",

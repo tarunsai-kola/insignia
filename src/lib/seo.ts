@@ -112,6 +112,64 @@ export function getRouteLastModified(path: string): string | undefined {
   return SITE_ROUTES.find((r) => r.path === normalized)?.lastModified;
 }
 
+const AREA_SERVED_BENGALURU = [
+  { "@type": "City", name: "Bengaluru" },
+  { "@type": "Place", name: "Whitefield, Bengaluru" },
+  { "@type": "Place", name: "Sarjapur Road, Bengaluru" },
+  { "@type": "Place", name: "Electronic City, Bengaluru" },
+  { "@type": "Place", name: "Hebbal, Bengaluru" },
+  { "@type": "Place", name: "Yelahanka, Bengaluru" },
+  { "@type": "Place", name: "Banashankari, Bengaluru" },
+  { "@type": "AdministrativeArea", name: "Karnataka" },
+];
+
+const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "/hero/hero-1.webp": { width: 1344, height: 756 },
+  "/hero/hero-2.webp": { width: 1344, height: 756 },
+  "/hero/hero-3.webp": { width: 1344, height: 756 },
+  "/hero/hero-4.webp": { width: 1920, height: 1080 },
+  "/images/aristo2.webp": { width: 1024, height: 1024 },
+  "/images/blr-hero.png": { width: 1024, height: 1024 },
+  "/images/blr-hero.webp": { width: 1024, height: 1024 },
+  "/images/contact.webp": { width: 1200, height: 800 },
+  "/images/expk.webp": { width: 1280, height: 720 },
+  "/images/expk1.webp": { width: 1024, height: 1024 },
+  "/images/expk2.webp": { width: 1024, height: 1024 },
+  "/images/external/4c90dd43_photo-1600585154526-990dced4db0d.webp": { width: 800, height: 1200 },
+  "/images/external/729bc962_photo-1600607687939-ce8a6c25118c.webp": { width: 1200, height: 800 },
+  "/images/external/d882a1ee_photo-1600585152220-90363fe7e115.webp": { width: 1200, height: 800 },
+  "/images/hm1.png": { width: 1024, height: 1024 },
+  "/images/hm1-sq.webp": { width: 1024, height: 1024 },
+  "/images/luxury-1.jpg": { width: 1280, height: 664 },
+  "/images/luxury-1.webp": { width: 1280, height: 664 },
+  "/images/m2.webp": { width: 1200, height: 960 },
+  "/images/materials-hero.webp": { width: 1280, height: 960 },
+  "/images/openable-3.jpg": { width: 1000, height: 1000 },
+  "/images/openable-3.webp": { width: 1000, height: 1000 },
+  "/images/p1.webp": { width: 1200, height: 852 },
+  "/images/p5.png": { width: 717, height: 1076 },
+  "/images/p5.webp": { width: 717, height: 1076 },
+  "/images/partitions-hero.webp": { width: 1200, height: 801 },
+  "/images/rm1.webp": { width: 1200, height: 799 },
+  "/images/sliding-7.jpg": { width: 1280, height: 720 },
+  "/images/sliding-7.webp": { width: 1280, height: 720 },
+  "/images/sliding-hero.webp": { width: 1280, height: 720 },
+  "/images/ver3.jpg": { width: 1199, height: 1161 },
+  "/images/ver3.webp": { width: 1199, height: 1161 },
+  "/images/veracasa-hero-hq.webp": { width: 1280, height: 720 },
+  "/images/walkin-1.webp": { width: 1200, height: 800 },
+  "/images/walkin-4.jpeg": { width: 1242, height: 1232 },
+  "/images/walkin-4.webp": { width: 1242, height: 1232 },
+  "/images/walkin-hero.webp": { width: 1200, height: 843 },
+  "/images/whero.png": { width: 1024, height: 1024 },
+  "/images/whero.webp": { width: 1024, height: 1024 },
+  "/newimages/The-Decorilla-Online-Interior-Design-Process.webp": { width: 1600, height: 1067 },
+  "/portfolio-galleries/bengaluru/thumb/04.webp": { width: 720, height: 480 },
+  "/portfolio-galleries/snn-clermont/thumb/01.webp": { width: 720, height: 480 },
+  "/potfilio/Real-Interior-Design-Projects-By-Decorilla.webp": { width: 1600, height: 1198 },
+  "/servies/Gemini_Generated_Image_yun11vyun11vyun1.webp": { width: 1200, height: 800 },
+};
+
 export function buildRootGraphSchema() {
   const contactPoints = [
     {
@@ -140,22 +198,26 @@ export function buildRootGraphSchema() {
         "@id": `${SITE_URL}/#organization`,
         name: BRAND_NAME,
         alternateName: "Insignia Living by FDC",
+        description:
+          "Insignia Living by FDC is a luxury interior design studio in Whitefield, Bangalore crafting turnkey home interiors, modular kitchens and custom wardrobes.",
         url: `${SITE_URL}/`,
         logo: {
           "@type": "ImageObject",
           "@id": `${SITE_URL}/#logo`,
           url: `${SITE_URL}/images/blacklogo.png`,
           contentUrl: `${SITE_URL}/images/blacklogo.png`,
-          width: 3752,
-          height: 1042,
+          width: 560,
+          height: 156,
           caption: "Insignia Living Logo",
         },
+        image: { "@id": `${SITE_URL}/#studio-image` },
         email: BRAND_EMAIL,
         telephone: BRAND_PHONE_PRIMARY,
         address: {
           "@type": "PostalAddress",
           ...BRAND_ADDRESS,
         },
+        areaServed: AREA_SERVED_BENGALURU,
         contactPoint: contactPoints,
         sameAs: BRAND_SAME_AS,
         foundingDate: "2009",
@@ -193,16 +255,7 @@ export function buildRootGraphSchema() {
           longitude: BRAND_GEO.longitude,
         },
         foundingDate: "2009",
-        areaServed: [
-          { "@type": "City", name: "Bengaluru" },
-          { "@type": "Place", name: "Whitefield, Bengaluru" },
-          { "@type": "Place", name: "Sarjapur Road, Bengaluru" },
-          { "@type": "Place", name: "Electronic City, Bengaluru" },
-          { "@type": "Place", name: "Hebbal, Bengaluru" },
-          { "@type": "Place", name: "Yelahanka, Bengaluru" },
-          { "@type": "Place", name: "Banashankari, Bengaluru" },
-          { "@type": "AdministrativeArea", name: "Karnataka" },
-        ],
+        areaServed: AREA_SERVED_BENGALURU,
         priceRange: "₹₹₹₹",
         openingHoursSpecification: [
           {
@@ -220,6 +273,44 @@ export function buildRootGraphSchema() {
           },
         ],
         sameAs: BRAND_SAME_AS,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Residential Interior Design Services",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Turnkey Full Home Interiors",
+                url: `${SITE_URL}/turnkey-interior-designers-bangalore`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Custom Modular Kitchens",
+                url: `${SITE_URL}/modular-kitchens-bangalore`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Custom & Aristo Wardrobes",
+                url: `${SITE_URL}/wardrobes-bangalore`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Luxury Villa Interiors",
+                url: `${SITE_URL}/luxury-villa-interiors-bangalore`,
+              },
+            },
+          ],
+        },
         knowsAbout: [
           "Luxury Interior Design",
           "Turnkey Residential Interiors",
@@ -287,6 +378,7 @@ export function buildServiceSchema(opts: {
     url: pageUrl,
     mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
     provider: { "@id": `${SITE_URL}/#business` },
+    termsOfService: canonicalUrl("/terms-of-service"),
     ...(opts.brandId ? { brand: { "@id": opts.brandId } } : {}),
     areaServed: (opts.areaServed ?? ["Whitefield, Bengaluru", "Bengaluru", "Karnataka"]).map(
       (name) => ({ "@type": "Place", name })
@@ -348,13 +440,16 @@ export function buildFaqSchema(
 }
 
 export function buildImageObjectSchema(url: string, caption: string, path?: string) {
+  const relPath = url.startsWith(SITE_URL) ? url.slice(SITE_URL.length) : url;
   const fullImg = url.startsWith("http") ? url : `${SITE_URL}${url}`;
+  const dims = IMAGE_DIMENSIONS[relPath];
   return {
     "@context": "https://schema.org",
     "@type": "ImageObject",
     ...(path ? { "@id": `${canonicalUrl(path)}#primaryimage` } : {}),
     url: fullImg,
     contentUrl: fullImg,
+    ...(dims ? { width: dims.width, height: dims.height } : {}),
     caption,
     representativeOfPage: true,
     inLanguage: "en-IN",

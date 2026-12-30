@@ -82,7 +82,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
   veracasa: {
     slug: "veracasa",
     name: "Veracasa",
-    logo: "/images/vercasa.png",
+    logo: "/images/vercasa.webp",
     logoWidth: 331,
     logoHeight: 79,
     eyebrow: "Curated Partner Collection • Kitchens & Living Systems",
@@ -225,7 +225,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         tag: "Veracasa Living",
       },
       {
-        src: "/images/ver3.jpg",
+        src: "/images/ver3.webp",
         caption: "Custom dining and crockery cabinet layout in warm wood and neutral tones",
         tag: "Dining & Display",
       },
@@ -298,7 +298,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
   aristo: {
     slug: "aristo",
     name: "Aristo",
-    logo: "/images/aristo.png",
+    logo: "/images/aristo.webp",
     logoWidth: 610,
     logoHeight: 171,
     eyebrow: "Curated Partner Collection • Wardrobe & Partition Systems",
@@ -353,7 +353,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         subtitle: "Aluminium-Framed Shutters & Pantry Doors",
         description:
           "Moisture-resistant aluminium-framed glass fronts and coordinated sliding pantry doors engineered for modern luxury kitchens.",
-        image: "/images/luxury-1.jpg",
+        image: "/images/luxury-1.webp",
         alt: "Aristo kitchen profile system integration",
         href: "/kitchen-collections",
         linkLabel: "Explore Kitchen Collections",
@@ -526,7 +526,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
   restly: {
     slug: "restly",
     name: "Restly",
-    logo: "/images/restly.png",
+    logo: "/images/restly.webp",
     logoWidth: 511,
     logoHeight: 397,
     eyebrow: "Curated Partner Collection • Bespoke Seating & Furniture",
@@ -561,7 +561,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         subtitle: "Tailored Formal & Family Seating",
         description:
           "Straight-line contemporary sofas, sectional loungers, Chesterfield-inspired silhouettes, and power-motion recliners sized to your floor plan.",
-        image: "/images/restly1.jpg",
+        image: "/images/restly1.webp",
         alt: "Restly luxury sofa collection",
       },
       {
@@ -569,7 +569,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         subtitle: "Quiet Sanctuary Master Suites",
         description:
           "Low-profile platform beds, statement stitched headboards, and coordinated bedside accents proportioned around your wall paneling.",
-        image: "/images/restly3.jpg",
+        image: "/images/restly3.webp",
         alt: "Restly modern upholstered bedroom suite",
       },
       {
@@ -577,7 +577,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         subtitle: "Architectural Anchors for Hosting",
         description:
           "Sculptural stone- and timber-topped dining tables paired with ergonomic upholstered chairs tailored to complement kitchen and crockery finishes.",
-        image: "/images/restly5.jpg",
+        image: "/images/restly5.webp",
         alt: "Restly luxury dining table and seating",
       },
       {
@@ -585,7 +585,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         subtitle: "Finishing Layers & Accents",
         description:
           "Accent lounge chairs, pouffes, coffee tables, side tables, and bar stools that complete sightlines and conversation clusters.",
-        image: "/images/restly6.jpg",
+        image: "/images/restly6.webp",
         alt: "Restly accent chairs and occasional tables",
       },
     ],
@@ -663,7 +663,7 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         tag: "Modular Sofa",
       },
       {
-        src: "/images/restly4.jpg",
+        src: "/images/restly4.webp",
         caption: "Warm neutral lounge upholstery balanced with clean architectural coffee tables",
         tag: "Living Suite",
       },
@@ -678,12 +678,12 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
         tag: "Contemporary Seating",
       },
       {
-        src: "/images/restly3.jpg",
+        src: "/images/restly3.webp",
         caption: "Statement designer bed composition harmonized with muted wall finishes",
         tag: "Master Bedroom",
       },
       {
-        src: "/images/restly5.jpg",
+        src: "/images/restly5.webp",
         caption: "Formal dining anchor crafted for effortless entertaining and visual warmth",
         tag: "Dining Suite",
       },

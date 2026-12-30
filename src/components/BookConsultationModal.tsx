@@ -261,10 +261,13 @@ export default function BookConsultationModal() {
                 <label htmlFor="bcName">Name *</label>
                 <input
                   id="bcName"
+                  name="name"
                   type="text"
                   placeholder="Your Full Name"
+                  autoComplete="name"
                   value={name}
                   aria-invalid={invalidField === "bcName"}
+                  aria-describedby={invalidField === "bcName" ? "bcFormError" : undefined}
                   onChange={(e) => { setName(e.target.value); setError(""); setInvalidField(""); }}
                   autoFocus
                   required
@@ -275,10 +278,13 @@ export default function BookConsultationModal() {
                 <label htmlFor="bcPhone">Phone Number *</label>
                 <input
                   id="bcPhone"
+                  name="phone"
                   type="tel"
                   placeholder="+91 98765 43210"
+                  autoComplete="tel"
                   value={phone}
                   aria-invalid={invalidField === "bcPhone"}
+                  aria-describedby={invalidField === "bcPhone" ? "bcFormError" : undefined}
                   onChange={(e) => { setPhone(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 />
@@ -289,10 +295,13 @@ export default function BookConsultationModal() {
               <label htmlFor="bcLocation">Project Location *</label>
               <input
                 id="bcLocation"
+                name="location"
                 type="text"
                 placeholder="e.g. Whitefield, Indiranagar, Koramangala"
+                autoComplete="street-address"
                 value={location}
                 aria-invalid={invalidField === "bcLocation"}
+                aria-describedby={invalidField === "bcLocation" ? "bcFormError" : undefined}
                 onChange={(e) => { setLocation(e.target.value); setError(""); setInvalidField(""); }}
                 required
               />
@@ -315,8 +324,10 @@ export default function BookConsultationModal() {
                 <label htmlFor="bcPropertyType">Property Type *</label>
                   <select
                   id="bcPropertyType"
+                  name="propertyType"
                   value={propertyType}
                   aria-invalid={invalidField === "bcPropertyType"}
+                  aria-describedby={invalidField === "bcPropertyType" ? "bcFormError" : undefined}
                   onChange={(e) => { setPropertyType(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 >
@@ -335,8 +346,10 @@ export default function BookConsultationModal() {
                 <label htmlFor="bcService">Service Required *</label>
                 <select
                   id="bcService"
+                  name="service"
                   value={service}
                   aria-invalid={invalidField === "bcService"}
+                  aria-describedby={invalidField === "bcService" ? "bcFormError" : undefined}
                   onChange={(e) => { setService(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 >
@@ -357,8 +370,10 @@ export default function BookConsultationModal() {
                 <label htmlFor="bcBudget">Project Budget *</label>
                 <select
                   id="bcBudget"
+                  name="budget"
                   value={budget}
                   aria-invalid={invalidField === "bcBudget"}
+                  aria-describedby={invalidField === "bcBudget" ? "bcFormError" : undefined}
                   onChange={(e) => { setBudget(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 >
@@ -377,8 +392,10 @@ export default function BookConsultationModal() {
                 <label htmlFor="bcStartDate">Expected Start *</label>
                 <select
                   id="bcStartDate"
+                  name="startDate"
                   value={startDate}
                   aria-invalid={invalidField === "bcStartDate"}
+                  aria-describedby={invalidField === "bcStartDate" ? "bcFormError" : undefined}
                   onChange={(e) => { setStartDate(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 >
@@ -397,7 +414,7 @@ export default function BookConsultationModal() {
               Budget selections are qualification ranges only — tailored quotes follow your site study.
             </p>
 
-            {error ? <p className="bc-error" role="alert">{error}</p> : null}
+            {error ? <p id="bcFormError" className="bc-error" role="alert">{error}</p> : null}
 
             <button type="submit" className="bc-enter-btn" disabled={submitting}>
               <span>{submitting ? "Submitting..." : "Book Private Consultation"}</span>

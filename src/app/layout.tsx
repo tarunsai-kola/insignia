@@ -7,7 +7,6 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import JsonLd from "@/components/JsonLd";
 import { BRAND_NAME, SITE_URL, buildRootGraphSchema } from "@/lib/seo";
-import "../../public/fa-subset.css";
 import "../../public/styles.css";
 
 const playfair = Playfair_Display({
@@ -88,11 +87,11 @@ export default function RootLayout({
       lang="en-IN"
       className={`${playfair.variable} ${cormorant.variable} ${inter.variable}`}
     >
-      {process.env.VERCEL_ENV === "production" && (
-        <GoogleTagManager gtmId="GTM-PT787XFN" />
-      )}
       <head />
       <body>
+        {process.env.VERCEL_ENV === "production" && (
+          <GoogleTagManager gtmId="GTM-PT787XFN" />
+        )}
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>

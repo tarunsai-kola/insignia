@@ -180,6 +180,7 @@ export function ShortEnquiryForm() {
             autoComplete="name"
             value={name}
             aria-invalid={invalidField === "shortName"}
+            aria-describedby={invalidField === "shortName" ? "shortFormError" : undefined}
             onChange={(e) => {
               setName(e.target.value);
               setError("");
@@ -201,6 +202,7 @@ export function ShortEnquiryForm() {
             autoComplete="tel"
             value={phone}
             aria-invalid={invalidField === "shortPhone"}
+            aria-describedby={invalidField === "shortPhone" ? "shortFormError" : undefined}
             onChange={(e) => {
               setPhone(e.target.value);
               setError("");
@@ -221,9 +223,11 @@ export function ShortEnquiryForm() {
             name="location"
             type="text"
             placeholder="e.g. Whitefield, Sarjapur Road"
+            autoComplete="street-address"
             list="shortLocationsList"
             value={location}
             aria-invalid={invalidField === "shortLocation"}
+            aria-describedby={invalidField === "shortLocation" ? "shortFormError" : undefined}
             onChange={(e) => {
               setLocation(e.target.value);
               setError("");
@@ -247,6 +251,7 @@ export function ShortEnquiryForm() {
             name="service"
             value={service}
             aria-invalid={invalidField === "shortService"}
+            aria-describedby={invalidField === "shortService" ? "shortFormError" : undefined}
             onChange={(e) => {
               setService(e.target.value);
               setError("");
@@ -267,7 +272,7 @@ export function ShortEnquiryForm() {
       </div>
 
       {error ? (
-        <p className="form-feedback" role="alert">
+        <p id="shortFormError" className="form-feedback" role="alert">
           {error}
         </p>
       ) : null}

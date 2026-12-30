@@ -550,7 +550,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     heroTitle: "Interior Designers in Sarjapur Road",
     heroSubtitle:
       "High-craft spatial architecture for Prestige City, Sobha Royal Pavilion, Godrej Park Retreat, and independent villas along Sarjapur–ORR.",
-    heroImage: "/images/blr-hero.png",
+    heroImage: "/images/blr-hero.webp",
     calculatorType: "home",
     quickStats: [
       { value: "45 Days", label: "Modular Installation SLA" },
@@ -601,7 +601,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
         scope: "Full Interior + Steel Glass Partition + Formal Dining Library",
         budget: "₹48.5 Lakhs",
         timeline: "58 Days",
-        image: "/images/blr-hero.png",
+        image: "/images/blr-hero.webp",
         summary:
           "Unified the villa's dining hall and family lounge with a bespoke floor-to-ceiling fluted walnut display wall, solid timber dining centerpiece, and triple-track blackened steel partitions leading seamlessly onto the living pavilion.",
         materials: ["Natural Walnut Display Unit", "Aristo Sliding Partitions", "Belgian Linen Drapery", "Honed Limestone Tiles"],
@@ -781,7 +781,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     heroTitle: "Interior Designers in Electronic City",
     heroSubtitle:
       "Intelligent space-saving kitchens, acoustic home offices, and crisp turnkey interiors crafted for Electronic City's premier apartment towers.",
-    heroImage: "/images/ver3.jpg",
+    heroImage: "/images/ver3.webp",
     calculatorType: "home",
     quickStats: [
       { value: "₹9.5L+", label: "Turnkey 2BHK Starting" },
@@ -832,7 +832,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
         scope: "Living TV Wall + Fluted Study Alcove + Full Bedrooms",
         budget: "₹18.4 Lakhs",
         timeline: "42 Days",
-        image: "/images/ver3.jpg",
+        image: "/images/ver3.webp",
         summary:
           "Framed the living lounge around concrete-textured large-format cladding paired with vertical oak ribs and a 10-foot floating console hiding Wi-Fi hubs, PlayStation docks, and soundbars completely out of sight.",
         materials: ["Oak Fluted Slats", "Matte Concrete Laminate", "Backlit Open Alcove", "Hettich Innotech Drawers"],
@@ -854,7 +854,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
         scope: "Dressing Island + Tinted Glass Closets + Bed Panelling",
         budget: "₹22.5 Lakhs",
         timeline: "45 Days",
-        image: "/images/walkin-4.jpeg",
+        image: "/images/walkin-4.webp",
         summary:
           "Converted the attached box-room into a backlit smoked-glass walk-in dressing gallery complete with a central fluted drawer island, belt/watch velvety organisers, and recessed ceiling magnetic track lights.",
         materials: ["Aristo Smoked Glass", "Fluted Oak Drawer Island", "Magnetic Track Lights", "Velvet Organiser Trays"],
@@ -3256,7 +3256,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
         scope: "Signature Villa Turnkey + Acoustic Partitions + Dining Hall",
         budget: "₹51.0 Lakhs",
         timeline: "62 Days",
-        image: "/images/hm1.png",
+        image: "/images/hm1-sq.webp",
         summary:
           "Integrated an impressive executive dining–boardroom hall dressed in Calacatta marble, brass pendant globes, floor-to-ceiling backlit ceramic/timber shelving, and blackened steel partitions.",
         materials: ["Calacatta Dining Slab", "Steel-Frame Partitions", "Walnut Acoustic Shelving", "Custom Veracasa Chairs"],

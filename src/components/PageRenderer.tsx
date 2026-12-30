@@ -235,6 +235,7 @@ export default function PageRenderer({
       const form = el?.closest<HTMLFormElement>("#consultationForm");
       if (!form || !el) return;
       el.removeAttribute("aria-invalid");
+      el.removeAttribute("aria-describedby");
       const feedbackEl = form.querySelector<HTMLElement>("#formFeedback");
       if (feedbackEl && !feedbackEl.hidden) {
         feedbackEl.textContent = "";
@@ -257,6 +258,7 @@ export default function PageRenderer({
         const field = form.querySelector<HTMLElement>(`[name="${fieldName}"]`);
         if (field) {
           field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", "formFeedback");
           field.focus();
         }
         if (feedbackEl) {
