@@ -8,6 +8,7 @@ type LeadSource = "cost_calculator" | "book_consultation" | "enquiry_form";
 
 interface LeadPayload {
   source?: LeadSource;
+  formVariant?: "standard_7" | "short_4";
   calculatorType?: string;
   bhk?: string;
   tier?: string;
@@ -49,14 +50,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, leadRef: generateLeadRef() });
   }
 
-  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
-  if (!webhookUrl || !webhookUrl.startsWith("https://script.google.com/")) {
-    return NextResponse.json(
-      { ok: false, error: "Lead storage is not configured yet. Please call +91 9900091907." },
-      { status: 503 }
-    );
-  }
-
   const source = body.source;
   if (
     source !== "cost_calculator" &&
@@ -72,7 +65,7 @@ export async function POST(req: Request) {
   const name = cleanText(body.name, 120);
   if (name.length < 2) {
     return NextResponse.json(
-      { ok: false, error: "Please enter your full name." },
+      { ok: false, error: "Please enter your full name (minimum 2 characters)." },
       { status: 400 }
     );
   }
@@ -80,7 +73,7 @@ export async function POST(req: Request) {
   const phone = typeof body.phone === "string" ? normalizeIndianPhone(body.phone) : null;
   if (!phone) {
     return NextResponse.json(
-      { ok: false, error: "Please enter a valid 10-digit Indian mobile number." },
+      { ok: false, error: "Please enter a valid 10-digit Indian mobile number starting with 6–9." },
       { status: 400 }
     );
   }
@@ -88,18 +81,19 @@ export async function POST(req: Request) {
   const location = cleanText(body.location, 150);
   if (location.length < 2) {
     return NextResponse.json(
-      { ok: false, error: "Please enter or select your project location." },
+      { ok: false, error: "Please enter or select your Bengaluru project location." },
       { status: 400 }
     );
   }
 
-  const propertyType = cleanText(body.propertyType || body.bhk, 60);
+  const isShortVariant = body.formVariant === "short_4";
+  const propertyType = cleanText(body.propertyType || body.bhk, 60) || (isShortVariant ? "Quick Enquiry (Unspecified)" : "");
   const service = cleanText(body.service, 80);
-  const budget = cleanText(body.budget, 60);
-  const startDate = cleanText(body.startDate, 60);
+  const budget = cleanText(body.budget, 60) || (isShortVariant ? "Not decided" : "");
+  const startDate = cleanText(body.startDate, 60) || (isShortVariant ? "Flexible / Planning" : "");
 
   if (source === "enquiry_form" || source === "book_consultation") {
-    if (!propertyType) {
+    if (!isShortVariant && !propertyType) {
       return NextResponse.json(
         { ok: false, error: "Please select your property type." },
         { status: 400 }
@@ -111,18 +105,26 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-    if (!budget) {
+    if (!isShortVariant && !budget) {
       return NextResponse.json(
         { ok: false, error: "Please select your approximate project budget." },
         { status: 400 }
       );
     }
-    if (!startDate) {
+    if (!isShortVariant && !startDate) {
       return NextResponse.json(
         { ok: false, error: "Please select your expected project start date." },
         { status: 400 }
       );
     }
+  }
+
+  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+  if (!webhookUrl || !webhookUrl.startsWith("https://script.google.com/")) {
+    return NextResponse.json(
+      { ok: false, error: "Lead storage is not configured yet. Please call +91 9900091907." },
+      { status: 503 }
+    );
   }
 
   const leadRef = generateLeadRef();

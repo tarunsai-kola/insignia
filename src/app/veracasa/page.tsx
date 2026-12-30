@@ -1,13 +1,7 @@
 import JsonLd from "@/components/JsonLd";
 import PartnerBrandClient from "@/components/PartnerBrandClient";
 import { PARTNERS_CATALOG } from "@/data/partnersCatalog";
-import {
-  SITE_URL,
-  buildBreadcrumbSchema,
-  buildImageObjectSchema,
-  buildPageMetadata,
-  buildServiceSchema,
-} from "@/lib/seo";
+import { buildPageGraphSchema, buildPageMetadata } from "@/lib/seo";
 
 const brand = PARTNERS_CATALOG.veracasa;
 
@@ -23,30 +17,29 @@ export default function Page() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Veracasa", path: "/veracasa" },
-        ])}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Brand",
-          name: brand.name,
-          description: brand.tagline,
-          url: `${SITE_URL}/veracasa`,
-          logo: `${SITE_URL}${brand.logo}`,
-        }}
-      />
-      <JsonLd
-        data={buildServiceSchema({
-          name: brand.headline,
-          description: brand.seoDescription,
+        data={buildPageGraphSchema({
           path: "/veracasa",
+          name: brand.seoTitle,
+          description: brand.seoDescription,
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: brand.name, path: "/veracasa" },
+          ],
           image: brand.heroImage,
+          imageCaption: brand.headline,
+          brand: {
+            name: brand.name,
+            description: brand.tagline,
+            logo: brand.logo,
+          },
+          service: {
+            name: brand.headline,
+            serviceType: "Veracasa Modular Kitchens & Architectural Cabinetry Systems",
+            description: brand.seoDescription,
+          },
         })}
       />
-      <JsonLd data={buildImageObjectSchema(brand.heroImage, brand.headline)} />
       <PartnerBrandClient brand={brand} />
     </>
   );

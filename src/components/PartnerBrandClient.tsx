@@ -140,7 +140,7 @@ export default function PartnerBrandClient({ brand }: PartnerBrandClientProps) {
       </nav>
       <div className="nav-backdrop" id="navBackdrop" onClick={closeNav} />
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
         <section className="guide-hero">
           <div className="guide-hero-media">
@@ -150,10 +150,10 @@ export default function PartnerBrandClient({ brand }: PartnerBrandClientProps) {
           <div className="guide-hero-inner">
             <nav className="guide-breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
-              <span>/</span>
-              <span>Partner Collections</span>
-              <span>/</span>
-              <span>{brand.name}</span>
+              <span aria-hidden="true">/</span>
+              <Link href="/services">Services</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{brand.name}</span>
             </nav>
 
             <div className={`partner-hero-logo-wrap${brand.slug === "restly" ? " partner-hero-logo-restly" : ""}`}>
@@ -175,6 +175,12 @@ export default function PartnerBrandClient({ brand }: PartnerBrandClientProps) {
               <button type="button" className="guide-btn-gold" onClick={openConsultation}>
                 {brand.ctaButtonLabel} <i className="fas fa-arrow-right" />
               </button>
+              <Link
+                href={`/cost-calculator?type=${brand.slug === "veracasa" ? "kitchen" : brand.slug === "aristo" ? "wardrobe" : "home"}`}
+                className="guide-btn-outline"
+              >
+                Estimate {brand.slug === "veracasa" ? "Kitchen" : brand.slug === "aristo" ? "Wardrobe" : "Home"} Cost
+              </Link>
               <a href="#collections" className="guide-btn-outline">
                 Explore Collections &darr;
               </a>
@@ -378,6 +384,15 @@ export default function PartnerBrandClient({ brand }: PartnerBrandClientProps) {
                 <button type="button" className="partner-cta-primary" onClick={openConsultation}>
                   {brand.ctaButtonLabel} <i className="fas fa-arrow-right" />
                 </button>
+                <Link
+                  href={`/cost-calculator?type=${brand.slug === "veracasa" ? "kitchen" : brand.slug === "aristo" ? "wardrobe" : "home"}`}
+                  className="partner-cta-secondary"
+                >
+                  <i className="fas fa-calculator" aria-hidden="true" /> Estimate Cost
+                </Link>
+                <Link href="/contact" className="partner-cta-secondary">
+                  <i className="fas fa-map-marker-alt" aria-hidden="true" /> Visit Whitefield Studio
+                </Link>
                 <a
                   href={buildWhatsAppUrl(brand.whatsappMessage)}
                   target="_blank"
@@ -409,7 +424,7 @@ export default function PartnerBrandClient({ brand }: PartnerBrandClientProps) {
           </div>
           <div className="footer-grid">
             <div className="footer-col">
-              <h4 className="footer-col-title">Services</h4>
+              <h2 className="footer-col-title">Services</h2>
               <Link href="/">Home</Link>
               <Link href="/about">About</Link>
               <Link href="/services">Services</Link>
@@ -420,7 +435,7 @@ export default function PartnerBrandClient({ brand }: PartnerBrandClientProps) {
               <Link href="/terms-of-service">Terms</Link>
             </div>
             <div className="footer-col">
-              <h4 className="footer-col-title">Collections</h4>
+              <h2 className="footer-col-title">Collections</h2>
               <Link href="/veracasa">Veracasa</Link>
               <Link href="/restly">Restly</Link>
               <Link href="/aristo">Aristo</Link>
@@ -428,15 +443,16 @@ export default function PartnerBrandClient({ brand }: PartnerBrandClientProps) {
               <Link href="/wardrobe-collections">Wardrobe Collections</Link>
             </div>
             <div className="footer-col">
-              <h4 className="footer-col-title">Bangalore Locations</h4>
+              <h2 className="footer-col-title">Bangalore Locations</h2>
               <Link href="/luxury-interiors-bangalore">Luxury Interiors</Link>
               <Link href="/interior-designers-in-whitefield">Whitefield</Link>
               <Link href="/interior-designers-in-sarjapur-road">Sarjapur Road</Link>
               <Link href="/interior-designers-in-electronic-city">Electronic City</Link>
               <Link href="/interior-designers-in-north-bangalore">North Bangalore</Link>
+              <Link href="/interior-designers-in-banashankari">Banashankari</Link>
             </div>
             <div className="footer-col">
-              <h4 className="footer-col-title">Cost &amp; Design Guides</h4>
+              <h2 className="footer-col-title">Cost &amp; Design Guides</h2>
               <Link href="/2bhk-interior-design-cost">2BHK Interior Cost</Link>
               <Link href="/3bhk-interior-design-cost">3BHK Interior Cost</Link>
               <Link href="/modular-kitchen-design-and-pricing">Kitchen Pricing</Link>

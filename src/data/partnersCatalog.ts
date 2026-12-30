@@ -91,9 +91,9 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
       "Italian-inspired architectural kitchens and integrated living millwork — crafted in India with global-standard finishes, specified and installed by Insignia Living.",
     heroImage: "/images/veracasa-hero-hq.webp",
     heroAlt: "Veracasa modular kitchen with dark cabinetry and stone island by Insignia Living",
-    seoTitle: "Veracasa Kitchens & Living Systems | Bangalore | Insignia Living",
+    seoTitle: "Veracasa Kitchens & Living Systems Bangalore | Insignia",
     seoDescription:
-      "Explore Veracasa custom modular kitchens, wardrobes, and living systems in Bangalore. Made in India with durable finishes like BWP ply, HDHMR, PU lacquer, and veneers.",
+      "Explore Veracasa custom modular kitchens, wardrobes and living systems in Bangalore. Crafted in BWP ply, HDHMR, PU lacquer and veneers with Insignia Living.",
     originSummary: "Italian design philosophy • Manufactured in India",
     facts: [
       { label: "Design Origin", value: "Italian design philosophy" },
@@ -307,9 +307,9 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
       "Russian-origin engineering (founded 2003), manufactured and supported in India through KBros Aristo Pvt. Ltd. — specified, integrated, and installed by Insignia Living.",
     heroImage: "/images/walkin-1.webp",
     heroAlt: "Aristo luxury walk-in wardrobe and aluminium system installation",
-    seoTitle: "Aristo Sliding Wardrobes & Partitions | Bangalore | Insignia Living",
+    seoTitle: "Aristo Sliding Wardrobes & Partitions | Insignia Living",
     seoDescription:
-      "Explore Aristo aluminium sliding wardrobes, walk-in closets, and glass room partitions in Bangalore. Learn Aristo's Russia-India origin, soft-close technologies, finishes, and Insignia Living installation.",
+      "Explore Aristo aluminium sliding wardrobes, walk-in closets and glass partitions in Bangalore. View finishes and Whitefield studio demos by Insignia Living.",
     originSummary: "Russia (origin, est. 2003) • Indo-Russian JV in Bengaluru, India",
     facts: [
       { label: "Brand Origin", value: "Russia (founded 2003)" },
@@ -535,9 +535,9 @@ export const PARTNERS_CATALOG: Record<"veracasa" | "aristo" | "restly", PartnerB
       "European- and Italian-inspired contemporary furniture — proudly manufactured in Electronic City, Bengaluru, and curated into cohesive room compositions by Insignia Living.",
     heroImage: "/images/rm1.webp",
     heroAlt: "Restly luxury living room sofa and lounge seating setup",
-    seoTitle: "Restly Luxury Sofas, Beds & Furniture | Bangalore | Insignia Living",
+    seoTitle: "Restly Luxury Sofas & Beds Bangalore | Insignia Living",
     seoDescription:
-      "Explore Restly bespoke sofas, motion recliners, designer beds, and dining furniture in Bangalore. Manufactured in Bengaluru with European-inspired aesthetics and styled into turnkey homes by Insignia Living.",
+      "Explore Restly bespoke sofas, motion recliners, beds and dining furniture in Bangalore. Crafted in Bengaluru and styled into turnkey homes by Insignia Living.",
     originSummary: "India (Electronic City, Bengaluru) • European-inspired design",
     facts: [
       { label: "Design Sensibility", value: "European & Italian-inspired silhouettes" },

@@ -49,7 +49,7 @@ export default function ThankYouClient() {
     : undefined;
 
   return (
-    <main className="ty-page">
+    <main id="main-content" className="ty-page">
       <div className="ty-topbar">
         <Link href="/" className="ty-logo-link" aria-label="Insignia Living Home">
           <img

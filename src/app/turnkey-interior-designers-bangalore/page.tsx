@@ -1,11 +1,8 @@
 import JsonLd from "@/components/JsonLd";
 import ServiceLandingClient, { type ServiceLandingData } from "@/components/ServiceLandingClient";
 import {
-  buildBreadcrumbSchema,
-  buildFaqSchema,
-  buildImageObjectSchema,
+  buildPageGraphSchema,
   buildPageMetadata,
-  buildServiceSchema,
 } from "@/lib/seo";
 
 const PAGE_DATA: ServiceLandingData = {
@@ -26,6 +23,11 @@ const PAGE_DATA: ServiceLandingData = {
   ],
   introEyebrow: "Zero Vendor Juggling",
   introTitle: "One Studio Accountable for Every Millimeter",
+  directAnswer: {
+    label: "Quick Answer — What Turnkey Covers",
+    answer:
+      "Turnkey interior design places architectural space planning, 3D renders, itemized BOQs, civil and electrical changes, gypsum ceilings, custom kitchens, wardrobes, furniture curation, and final handover under one contract and project manager.",
+  },
   introParagraphs: [
     "Managing separate carpenters, false-ceiling contractors, electricians, stone fabricators, and furniture vendors causes delays, mismatched finishes, and blame-shifting. Insignia Living delivers true turnkey execution: one design team, one itemized BOQ, one project schedule, and one point of handover responsibility.",
     "We clearly separate what Insignia designs, executes, and manufactures directly versus proprietary partner-brand systems (Veracasa kitchens, Aristo sliding wardrobes/partitions, Restly seating & beds) — so you always know exactly who builds each piece and which warranty backs it.",
@@ -61,6 +63,79 @@ const PAGE_DATA: ServiceLandingData = {
         "Hardware alignment, lighting scene checks, deep cleaning, furniture placement, and documented handover checklist.",
     },
   ],
+  comparisonSection: {
+    eyebrow: "Execution Comparison",
+    heading: "Factory-Made Modular vs. On-Site Carpenter Interiors",
+    intro:
+      "Bangalore homeowners often weigh machine-finished factory modular cabinetry against traditional local carpenter work on site. Here is how both execution methods compare in apartment and villa projects.",
+    caption: "Comparison of Factory-Made Modular Interiors vs. On-Site Carpenter Fabrication",
+    headers: ["Criteria", "Factory-Made Modular (Turnkey)", "Traditional On-Site Carpentry"],
+    rows: [
+      {
+        label: "Panel Cutting & Edge-Banding",
+        cells: [
+          "CNC-cut dimensions with machine-pressed PUR edge-banding that seals plywood/HDHMR edges from kitchen steam and monsoon humidity.",
+          "Hand-sawed cuts with manually pasted PVC tape, leaving small corner seams vulnerable to moisture peeling.",
+        ],
+      },
+      {
+        label: "Surface Finish Consistency",
+        cells: [
+          "Dust-free booth lacquer, anti-fingerprint acrylic, and calibrated press lamination applied smoothly across shutters.",
+          "Brushed or roller polishing on site often picks up ambient apartment dust and slight grain unevenness.",
+        ],
+      },
+      {
+        label: "On-Site Noise, Dust & Society Hours",
+        cells: [
+          "Major cutting happens in the Bengaluru factory; apartment site teams handle clean assembly within gated society noise curfews.",
+          "Weekslong wood sawing, sanding, and adhesive fumes inside the flat create dust and neighbour restrictions.",
+        ],
+      },
+      {
+        label: "Complex Wall Adjustments",
+        cells: [
+          "Factory tolerances pair with scribed site fillers so flush floor-to-ceiling wardrobes still hug slanted builder walls tightly.",
+          "Direct wall-to-wall scribing handles odd pillar curves immediately without shipping wait time.",
+        ],
+      },
+      {
+        label: "BOQ & Schedule Predictability",
+        cells: [
+          "Frozen 3D drawings lock exact module pricing and parallel 45–60 day fabrication timelines.",
+          "Material wastage, hardware add-ons, and artisan attendance can stretch delivery dates and final cost.",
+        ],
+      },
+    ],
+  },
+  orderedStepsSection: {
+    eyebrow: "Buyer Verification Guide",
+    heading: "5 Checks Before Signing a Turnkey Interior Contract",
+    intro:
+      "Protect quality and schedule predictability across any turnkey quotation in Bangalore:",
+    steps: [
+      {
+        title: "Verify core board grades per room",
+        detail: "Confirm IS:710 BWP waterproof ply around kitchen sinks/utility zones and calibrated BWR or HDHMR in dry wardrobes.",
+      },
+      {
+        title: "Audit edge-banding and hardware model names",
+        detail: "Ensure the BOQ names exact Hettich or Blum drawer runners and factory edge-banding rather than generic soft-close notes.",
+      },
+      {
+        title: "Separate proprietary partner warranties",
+        detail: "Review distinct product specifications for third-party systems like Aristo aluminium rails, Veracasa modules, and Restly seating.",
+      },
+      {
+        title: "Freeze electrical & ceiling layouts before production",
+        detail: "Coordinate chandelier points, profile LED drivers, and hob chimney duct paths prior to cutting any wood panels.",
+      },
+      {
+        title: "Walk through physical finish samples",
+        detail: "Inspect full shutters and quartz joints at the Whitefield studio rather than relying strictly on 3D digital swatches.",
+      },
+    ],
+  },
   linksHeading: "Explore Related Services & Locations",
   relatedLinks: [
     {
@@ -122,7 +197,7 @@ export const metadata = buildPageMetadata({
   path: `/${PAGE_DATA.slug}`,
   title: "Turnkey Interior Designers Bangalore | Insignia Living",
   description:
-    "Turnkey interior designers in Bangalore offering single-point design, 3D visualization, civil coordination, modular fabrication, and partner-brand integration with transparent BOQs.",
+    "Turnkey interior designers in Bangalore offering single-point 3D design, civil coordination, factory modular fabrication and transparent itemized BOQs.",
   ogImage: PAGE_DATA.heroImage,
   ogType: "website",
 });
@@ -131,22 +206,25 @@ export default function Page() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-          { name: PAGE_DATA.breadcrumbLabel, path: `/${PAGE_DATA.slug}` },
-        ])}
-      />
-      <JsonLd
-        data={buildServiceSchema({
-          name: PAGE_DATA.title,
-          description: PAGE_DATA.subtitle,
+        data={buildPageGraphSchema({
           path: `/${PAGE_DATA.slug}`,
+          name: "Turnkey Interior Designers Bangalore | Insignia Living",
+          description: PAGE_DATA.subtitle,
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: PAGE_DATA.breadcrumbLabel, path: `/${PAGE_DATA.slug}` },
+          ],
           image: PAGE_DATA.heroImage,
+          imageCaption: PAGE_DATA.title,
+          service: {
+            name: PAGE_DATA.title,
+            serviceType: "Turnkey Residential Interior Architecture & Modular Execution",
+            description: PAGE_DATA.subtitle,
+          },
+          faqs: PAGE_DATA.faqs,
         })}
       />
-      <JsonLd data={buildFaqSchema(PAGE_DATA.faqs)} />
-      <JsonLd data={buildImageObjectSchema(PAGE_DATA.heroImage, PAGE_DATA.title)} />
       <ServiceLandingClient data={PAGE_DATA} />
     </>
   );

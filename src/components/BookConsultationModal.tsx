@@ -12,7 +12,7 @@ import {
   normalizeIndianPhone,
   type LeadAckData,
 } from "@/lib/leadConfig";
-import { trackLeadSubmission } from "@/lib/analytics";
+import { getAttributedPageUrl, trackLeadSubmission } from "@/lib/analytics";
 
 export default function BookConsultationModal() {
   const router = useRouter();
@@ -26,10 +26,12 @@ export default function BookConsultationModal() {
   const [startDate, setStartDate] = useState("");
   const [website, setWebsite] = useState("");
   const [error, setError] = useState("");
+  const [invalidField, setInvalidField] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const resetForm = () => {
     setError("");
+    setInvalidField("");
     setSubmitting(false);
     setName("");
     setPhone("");
@@ -48,12 +50,16 @@ export default function BookConsultationModal() {
 
   useEffect(() => {
     const onOpen = () => {
+      window.__pendingConsultOpen = false;
       setError("");
       setIsOpen(true);
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeModal();
     };
+    if (window.__pendingConsultOpen) {
+      onOpen();
+    }
     window.addEventListener("open-book-consultation", onOpen);
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -71,47 +77,56 @@ export default function BookConsultationModal() {
     };
   }, [isOpen]);
 
+  const focusField = (id: string, msg: string) => {
+    setInvalidField(id);
+    setError(msg);
+    setTimeout(() => document.getElementById(id)?.focus(), 0);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
     if (!name.trim() || name.trim().length < 2) {
-      setError("Please enter your full name.");
+      focusField("bcName", "Please enter your full name (minimum 2 characters).");
       return;
     }
     const normalizedPhone = normalizeIndianPhone(phone);
     if (!normalizedPhone) {
-      setError("Please enter a valid 10-digit Indian mobile number.");
+      focusField("bcPhone", "Please enter a valid 10-digit Indian mobile number starting with 6–9.");
       return;
     }
     if (!location.trim() || location.trim().length < 2) {
-      setError("Please enter or select your project location.");
+      focusField("bcLocation", "Please enter or select your Bengaluru project location.");
       return;
     }
     if (!propertyType) {
-      setError("Please select your property type.");
+      focusField("bcPropertyType", "Please select your property type.");
       return;
     }
     if (!service) {
-      setError("Please select the service required.");
+      focusField("bcService", "Please select the interior service required.");
       return;
     }
     if (!budget) {
-      setError("Please select your approximate project budget.");
+      focusField("bcBudget", "Please select your approximate project budget.");
       return;
     }
     if (!startDate) {
-      setError("Please select your expected project start date.");
+      focusField("bcStartDate", "Please select your expected project start date.");
       return;
     }
 
+    setInvalidField("");
     setError("");
     setSubmitting(true);
+    const isHoneypot = Boolean(website.trim());
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           source: "book_consultation",
+          formVariant: "standard_7",
           name: name.trim(),
           phone: normalizedPhone,
           location: location.trim(),
@@ -120,7 +135,7 @@ export default function BookConsultationModal() {
           budget,
           startDate,
           website,
-          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+          pageUrl: getAttributedPageUrl() || (typeof window !== "undefined" ? window.location.href : ""),
         }),
       });
       const data = (await res.json().catch(() => null)) as {
@@ -149,15 +164,18 @@ export default function BookConsultationModal() {
         sessionStorage.setItem(LEAD_ACK_STORAGE_KEY, JSON.stringify(ack));
       } catch {}
 
-      trackLeadSubmission({
-        leadSource: "book_consultation",
-        leadRef,
-        propertyType,
-        serviceRequired: service,
-        budgetRange: budget,
-        startTimeline: startDate,
-        location: location.trim(),
-      });
+      if (!isHoneypot) {
+        trackLeadSubmission({
+          leadSource: "book_consultation",
+          formVariant: "standard_7",
+          leadRef,
+          propertyType,
+          serviceRequired: service,
+          budgetRange: budget,
+          startTimeline: startDate,
+          location: location.trim(),
+        });
+      }
 
       closeModal();
       router.push("/thank-you");
@@ -246,7 +264,8 @@ export default function BookConsultationModal() {
                   type="text"
                   placeholder="Your Full Name"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  aria-invalid={invalidField === "bcName"}
+                  onChange={(e) => { setName(e.target.value); setError(""); setInvalidField(""); }}
                   autoFocus
                   required
                 />
@@ -259,7 +278,8 @@ export default function BookConsultationModal() {
                   type="tel"
                   placeholder="+91 98765 43210"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  aria-invalid={invalidField === "bcPhone"}
+                  onChange={(e) => { setPhone(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 />
               </div>
@@ -272,7 +292,8 @@ export default function BookConsultationModal() {
                 type="text"
                 placeholder="e.g. Whitefield, Indiranagar, Koramangala"
                 value={location}
-                onChange={(e) => setLocation(e.target.value)}
+                aria-invalid={invalidField === "bcLocation"}
+                onChange={(e) => { setLocation(e.target.value); setError(""); setInvalidField(""); }}
                 required
               />
               <div className="bc-chips">
@@ -292,10 +313,11 @@ export default function BookConsultationModal() {
             <div className="bc-row-2">
               <div className="bc-field">
                 <label htmlFor="bcPropertyType">Property Type *</label>
-                <select
+                  <select
                   id="bcPropertyType"
                   value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value)}
+                  aria-invalid={invalidField === "bcPropertyType"}
+                  onChange={(e) => { setPropertyType(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 >
                   <option value="" disabled>
@@ -314,7 +336,8 @@ export default function BookConsultationModal() {
                 <select
                   id="bcService"
                   value={service}
-                  onChange={(e) => setService(e.target.value)}
+                  aria-invalid={invalidField === "bcService"}
+                  onChange={(e) => { setService(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 >
                   <option value="" disabled>
@@ -335,7 +358,8 @@ export default function BookConsultationModal() {
                 <select
                   id="bcBudget"
                   value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
+                  aria-invalid={invalidField === "bcBudget"}
+                  onChange={(e) => { setBudget(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 >
                   <option value="" disabled>
@@ -354,7 +378,8 @@ export default function BookConsultationModal() {
                 <select
                   id="bcStartDate"
                   value={startDate}
-                  onChange={(e) => setStartDate(e.target.value)}
+                  aria-invalid={invalidField === "bcStartDate"}
+                  onChange={(e) => { setStartDate(e.target.value); setError(""); setInvalidField(""); }}
                   required
                 >
                   <option value="" disabled>

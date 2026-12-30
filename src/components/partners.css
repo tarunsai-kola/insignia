@@ -66,7 +66,7 @@
   font-weight: 600;
   letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: #9b7d42;
+  color: #745520;
   margin-bottom: 6px;
 }
 .partner-fact-value {
@@ -95,7 +95,7 @@
   font-weight: 600;
   letter-spacing: 2.6px;
   text-transform: uppercase;
-  color: #9c7e41;
+  color: #745520;
   margin-bottom: 10px;
 }
 .partner-section-dark .partner-eyebrow {
@@ -230,6 +230,9 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+}
+.partner-features-grid.villa-process-grid {
+  grid-template-columns: repeat(3, 1fr);
 }
 .partner-feature-card {
   border: 1px solid rgba(217, 190, 130, 0.25);
@@ -537,6 +540,7 @@
 @media (max-width: 1024px) {
   .partner-facts-grid,
   .partner-features-grid,
+  .partner-features-grid.villa-process-grid,
   .partner-reasons-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -556,6 +560,7 @@
   }
   .partner-facts-grid,
   .partner-features-grid,
+  .partner-features-grid.villa-process-grid,
   .partner-reasons-grid,
   .partner-finishes-grid,
   .partner-gallery-grid,

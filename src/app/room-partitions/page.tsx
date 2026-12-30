@@ -1,12 +1,16 @@
 import JsonLd from "@/components/JsonLd";
 import PageRenderer from "@/components/PageRenderer";
 import pageData from "@/data/pages/room-partitions.json";
-import { buildBreadcrumbSchema, buildImageObjectSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
+import { buildPageGraphSchema, buildPageMetadata } from "@/lib/seo";
+
+const TITLE = "Room Partitions & Sliding Systems | Insignia Living";
+const DESCRIPTION =
+  "Redefine open-concept living with Aristo room partition systems by Insignia Living. Elegant glass, aluminium, and sliding acoustic dividers for modern interiors.";
 
 export const metadata = buildPageMetadata({
   path: "/room-partitions",
-  title: "Room Partitions & Sliding Systems | Insignia Living",
-  description: "Redefine open-concept living with Aristo room partition systems by Insignia Living. Elegant glass, aluminium, and sliding acoustic dividers for modern interiors.",
+  title: TITLE,
+  description: DESCRIPTION,
   ogImage: "/images/blr-hero.png",
   ogType: "website",
 });
@@ -15,20 +19,23 @@ export default function Page() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Room Partitions & Sliding Systems", path: "/room-partitions" },
-        ])}
-      />
-      <JsonLd
-        data={buildServiceSchema({
-          name: "Glass Room Partitions & Sliding Systems",
-          description: "Redefine open-concept living with Aristo room partition systems by Insignia Living. Elegant glass, aluminium, and sliding acoustic dividers for modern interiors.",
+        data={buildPageGraphSchema({
           path: "/room-partitions",
+          name: TITLE,
+          description: DESCRIPTION,
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Room Partitions & Sliding Systems", path: "/room-partitions" },
+          ],
           image: "/images/blr-hero.png",
+          imageCaption: "Glass Room Partitions & Sliding Systems",
+          service: {
+            name: "Glass Room Partitions & Sliding Systems",
+            serviceType: "Aluminium-Framed Glass Room Partitions & Acoustic Sliding Dividers",
+            description: DESCRIPTION,
+          },
         })}
       />
-      <JsonLd data={buildImageObjectSchema("/images/blr-hero.png", "Glass Room Partitions & Sliding Systems")} />
       <PageRenderer
         html={pageData.html}
         css={pageData.css}

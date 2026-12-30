@@ -8,7 +8,11 @@ import {
   normalizeIndianPhone,
   type LeadAckData,
 } from "@/lib/leadConfig";
-import { trackLeadSubmission } from "@/lib/analytics";
+import {
+  getAttributedPageUrl,
+  trackCalculatorComplete,
+  trackLeadSubmission,
+} from "@/lib/analytics";
 
 export type CalcType = "home" | "kitchen" | "wardrobe";
 
@@ -69,15 +73,23 @@ function getEstimateRange(type: CalcType, bhk: string, tierId: string): string {
 
 export function CostCalculatorForm({
   initialType = "home",
+  initialBhk = "3 BHK",
+  syncTypeFromUrl = false,
+  headingAs = "h2",
   onClose,
 }: {
   initialType?: CalcType;
+  initialBhk?: string;
+  syncTypeFromUrl?: boolean;
+  headingAs?: "h1" | "h2";
   onClose?: () => void;
 }) {
   const router = useRouter();
   const [calcType, setCalcType] = useState<CalcType>(initialType);
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [bhk, setBhk] = useState<string>("3 BHK");
+  const [bhk, setBhk] = useState<string>(
+    BHK_OPTIONS.includes(initialBhk) ? initialBhk : "3 BHK"
+  );
   const [tier, setTier] = useState<string>("signature");
   const [location, setLocation] = useState<string>("");
   const [name, setName] = useState<string>("");
@@ -89,6 +101,32 @@ export function CostCalculatorForm({
     setCalcType(initialType);
   }, [initialType]);
 
+  useEffect(() => {
+    if (initialBhk && BHK_OPTIONS.includes(initialBhk)) {
+      setBhk(initialBhk);
+    }
+  }, [initialBhk]);
+
+  useEffect(() => {
+    if (!syncTypeFromUrl || typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const rawType = params.get("type");
+    if (rawType === "kitchen" || rawType === "wardrobe" || rawType === "home") {
+      setCalcType(rawType);
+    }
+    const rawBhk = (params.get("bhk") || "").toLowerCase().replace(/\s+/g, "");
+    const bhkMap: Record<string, string> = {
+      "1bhk": "1 BHK",
+      "2bhk": "2 BHK",
+      "3bhk": "3 BHK",
+      "4bhk": "4 BHK",
+      villa: "4+ BHK / Villa",
+    };
+    if (bhkMap[rawBhk]) {
+      setBhk(bhkMap[rawBhk]);
+    }
+  }, [syncTypeFromUrl]);
+
   const handleStep1Next = (e: React.FormEvent) => {
     e.preventDefault();
     if (!bhk) {
@@ -96,7 +134,8 @@ export function CostCalculatorForm({
       return;
     }
     if (!location.trim() || location.trim().length < 2) {
-      setError("Please enter or select your property location.");
+      setError("Please enter or select your Bengaluru property location.");
+      document.getElementById("ccLocationInput")?.focus();
       return;
     }
     setError("");
@@ -107,12 +146,14 @@ export function CostCalculatorForm({
     e.preventDefault();
     if (submitting) return;
     if (!name.trim() || name.trim().length < 2) {
-      setError("Please enter your full name.");
+      setError("Please enter your full name (minimum 2 characters).");
+      document.getElementById("ccNameInput")?.focus();
       return;
     }
     const normalizedPhone = normalizeIndianPhone(phone);
     if (!normalizedPhone) {
-      setError("Please enter a valid 10-digit Indian mobile number.");
+      setError("Please enter a valid 10-digit Indian mobile number starting with 6–9.");
+      document.getElementById("ccPhoneInput")?.focus();
       return;
     }
     setError("");
@@ -136,7 +177,7 @@ export function CostCalculatorForm({
           name: name.trim(),
           phone: normalizedPhone,
           estimate,
-          pageUrl: typeof window !== "undefined" ? window.location.href : "",
+          pageUrl: getAttributedPageUrl() || (typeof window !== "undefined" ? window.location.href : ""),
         }),
       });
       const data = (await res.json().catch(() => null)) as {
@@ -165,11 +206,21 @@ export function CostCalculatorForm({
       } catch {}
       trackLeadSubmission({
         leadSource: "cost_calculator",
+        formVariant: "calculator_2step",
         leadRef,
         propertyType: bhk,
         serviceRequired: calcTypeLabel,
         location: location.trim(),
         calculatorType: calcTypeLabel,
+        estimateRange: estimate,
+      });
+      trackCalculatorComplete({
+        leadRef,
+        calculatorType: calcTypeLabel,
+        bhk,
+        tier: tierLabel,
+        estimateRange: estimate,
+        location: location.trim(),
       });
       onClose?.();
       router.push("/thank-you");
@@ -193,7 +244,11 @@ export function CostCalculatorForm({
       <div className="cc-header">
         <div>
           <span className="cc-eyebrow">Insignia Living Estimator</span>
-          <h2 className="cc-title">{CALC_LABELS[calcType]}</h2>
+          {headingAs === "h1" ? (
+            <h1 className="cc-title">{CALC_LABELS[calcType]}</h1>
+          ) : (
+            <h2 className="cc-title">{CALC_LABELS[calcType]}</h2>
+          )}
         </div>
         {onClose ? (
           <button
@@ -237,12 +292,13 @@ export function CostCalculatorForm({
       {step === 1 && (
         <form onSubmit={handleStep1Next} className="cc-form">
           <div className="cc-field">
-            <label className="cc-label">Select Your BHK / Residence Type</label>
-            <div className="cc-chips">
+            <span className="cc-label" id="ccBhkLabel">Select Your BHK / Residence Type</span>
+            <div className="cc-chips" role="group" aria-labelledby="ccBhkLabel">
               {BHK_OPTIONS.map((opt) => (
                 <button
                   key={opt}
                   type="button"
+                  aria-pressed={bhk === opt}
                   className={`cc-chip${bhk === opt ? " active" : ""}`}
                   onClick={() => setBhk(opt)}
                 >
@@ -253,12 +309,13 @@ export function CostCalculatorForm({
           </div>
 
           <div className="cc-field">
-            <label className="cc-label">Finish &amp; Material Tier</label>
-            <div className="cc-chips">
+            <span className="cc-label" id="ccTierLabel">Finish &amp; Material Tier</span>
+            <div className="cc-chips" role="group" aria-labelledby="ccTierLabel">
               {TIER_OPTIONS.map((t) => (
                 <button
                   key={t.id}
                   type="button"
+                  aria-pressed={tier === t.id}
                   className={`cc-chip${tier === t.id ? " active" : ""}`}
                   onClick={() => setTier(t.id)}
                 >
@@ -278,7 +335,8 @@ export function CostCalculatorForm({
               className="cc-input"
               placeholder="e.g., Whitefield, Bengaluru"
               value={location}
-              onChange={(e) => setLocation(e.target.value)}
+              aria-invalid={error.toLowerCase().includes("location")}
+              onChange={(e) => { setLocation(e.target.value); setError(""); }}
             />
             <div className="cc-quick-locs">
               {QUICK_LOCATIONS.map((loc) => (
@@ -330,7 +388,8 @@ export function CostCalculatorForm({
               className="cc-input"
               placeholder="Enter your full name"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              aria-invalid={error.toLowerCase().includes("name")}
+              onChange={(e) => { setName(e.target.value); setError(""); }}
               required
               autoFocus
             />
@@ -346,7 +405,8 @@ export function CostCalculatorForm({
               className="cc-input"
               placeholder="Enter 10-digit mobile number"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              aria-invalid={error.toLowerCase().includes("mobile")}
+              onChange={(e) => { setPhone(e.target.value); setError(""); }}
               required
             />
           </div>
@@ -413,16 +473,30 @@ export function CostCalculatorForm({
 export default function CostCalculatorModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [calcType, setCalcType] = useState<CalcType>("home");
+  const [defaultBhk, setDefaultBhk] = useState<string>("3 BHK");
 
   useEffect(() => {
-    const onOpen = (e: Event) => {
-      const detail = (e as CustomEvent<{ type?: CalcType }>).detail;
-      if (detail?.type) setCalcType(detail.type);
+    const applyOpen = (detail?: { type?: string; bhk?: string }) => {
+      window.__pendingCalcOpen = null;
+      if (detail?.type === "home" || detail?.type === "kitchen" || detail?.type === "wardrobe") {
+        setCalcType(detail.type);
+      }
+      if (detail?.bhk && BHK_OPTIONS.includes(detail.bhk)) {
+        setDefaultBhk(detail.bhk);
+      } else {
+        setDefaultBhk("3 BHK");
+      }
       setIsOpen(true);
+    };
+    const onOpen = (e: Event) => {
+      applyOpen((e as CustomEvent<{ type?: CalcType; bhk?: string }>).detail);
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
     };
+    if (window.__pendingCalcOpen) {
+      applyOpen(window.__pendingCalcOpen);
+    }
     window.addEventListener("open-cost-calculator", onOpen);
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -446,6 +520,7 @@ export default function CostCalculatorModal() {
       <div className="cc-modal-wrap">
         <CostCalculatorForm
           initialType={calcType}
+          initialBhk={defaultBhk}
           onClose={() => setIsOpen(false)}
         />
       </div>

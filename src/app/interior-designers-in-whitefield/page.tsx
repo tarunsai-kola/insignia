@@ -2,12 +2,7 @@ import GuidePageClient from "@/components/GuidePageClient";
 import JsonLd from "@/components/JsonLd";
 import { GUIDES_CATALOG } from "@/data/guidesCatalog";
 import { buildGuideMetadata } from "@/lib/guideMeta";
-import {
-  buildBreadcrumbSchema,
-  buildFaqSchema,
-  buildImageObjectSchema,
-  buildServiceSchema,
-} from "@/lib/seo";
+import { buildPageGraphSchema } from "@/lib/seo";
 
 const slug = "interior-designers-in-whitefield" as const;
 const guide = GUIDES_CATALOG[slug];
@@ -18,22 +13,33 @@ export default function Page() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: guide.navTitle, path: `/${guide.slug}` },
-        ])}
-      />
-      <JsonLd
-        data={buildServiceSchema({
-          name: guide.navTitle,
-          description: guide.metaDescription,
+        data={buildPageGraphSchema({
           path: `/${guide.slug}`,
+          name: guide.metaTitle,
+          description: guide.metaDescription,
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: guide.navTitle, path: `/${guide.slug}` },
+          ],
           image: guide.heroImage,
-          areaServed: ["Whitefield, Bengaluru", "Varthur, Bengaluru", "ITPL, Bengaluru"],
+          imageCaption: guide.heroTitle,
+          service: {
+            name: guide.heroTitle,
+            serviceType: "Home Interiors, Modular Kitchens & Custom Wardrobes in Whitefield",
+            description: guide.metaDescription,
+            areaServed: [
+              "Whitefield, Bengaluru",
+              "Ramagondanahalli, Bengaluru",
+              "Varthur, Bengaluru",
+              "ITPL, Bengaluru",
+              "Brookefield, Bengaluru",
+              "Kadugodi, Bengaluru",
+              "Hope Farm, Bengaluru",
+            ],
+          },
+          faqs: guide.faqs,
         })}
       />
-      <JsonLd data={buildFaqSchema(guide.faqs)} />
-      <JsonLd data={buildImageObjectSchema(guide.heroImage, guide.heroTitle)} />
       <GuidePageClient guide={guide} />
     </>
   );

@@ -6,6 +6,15 @@ import { PRIMARY_PHONE_DISPLAY, PRIMARY_PHONE_TEL, buildWhatsAppUrl } from "@/li
 import "@/components/guides.css";
 import "@/components/partners.css";
 
+export interface ServiceComparisonTable {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  caption: string;
+  headers: string[];
+  rows: Array<{ label: string; cells: string[] }>;
+}
+
 export interface ServiceLandingData {
   slug: string;
   breadcrumbLabel: string;
@@ -19,11 +28,22 @@ export interface ServiceLandingData {
   introEyebrow: string;
   introTitle: string;
   introParagraphs: string[];
+  directAnswer?: {
+    label: string;
+    answer: string;
+  };
   introImage: string;
   introAlt: string;
   modulesHeading: string;
   modulesSubtitle: string;
   modules: Array<{ num: string; title: string; description: string }>;
+  comparisonSection?: ServiceComparisonTable;
+  orderedStepsSection?: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    steps: Array<{ title: string; detail: string }>;
+  };
   linksHeading: string;
   relatedLinks: Array<{ label: string; title: string; note: string; href: string }>;
   faqs: Array<{ question: string; answer: string }>;
@@ -129,7 +149,7 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
       </nav>
       <div className="nav-backdrop" id="navBackdrop" onClick={closeNav} />
 
-      <main>
+      <main id="main-content">
         <section className="guide-hero">
           <div className="guide-hero-media">
             <img src={data.heroImage} alt={data.heroAlt} width={1344} height={756} loading="eager" decoding="async" fetchPriority="high" />
@@ -138,10 +158,10 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
           <div className="guide-hero-inner">
             <nav className="guide-breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
-              <span>/</span>
+              <span aria-hidden="true">/</span>
               <Link href="/services">Services</Link>
-              <span>/</span>
-              <span>{data.breadcrumbLabel}</span>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{data.breadcrumbLabel}</span>
             </nav>
             <p className="guide-hero-eyebrow">{data.eyebrow}</p>
             <h1 className="guide-hero-title">{data.title}</h1>
@@ -173,6 +193,12 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
             <div className="partner-intro-copy">
               <p className="partner-eyebrow">{data.introEyebrow}</p>
               <h2 className="partner-h2">{data.introTitle}</h2>
+              {data.directAnswer && (
+                <div className="seo-note-callout" role="region" aria-label={data.directAnswer.label}>
+                  <strong>{data.directAnswer.label}: </strong>
+                  {data.directAnswer.answer}
+                </div>
+              )}
               {data.introParagraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -202,6 +228,57 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
             </div>
           </div>
         </section>
+
+        {data.comparisonSection && (
+          <section className="partner-section" id="comparison">
+            <div className="partner-container">
+              <p className="partner-eyebrow">{data.comparisonSection.eyebrow}</p>
+              <h2 className="partner-h2">{data.comparisonSection.heading}</h2>
+              <p className="partner-lead">{data.comparisonSection.intro}</p>
+              <div className="seo-table-wrap">
+                <table className="seo-table">
+                  <caption>{data.comparisonSection.caption}</caption>
+                  <thead>
+                    <tr>
+                      {data.comparisonSection.headers.map((header) => (
+                        <th key={header} scope="col">
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.comparisonSection.rows.map((row) => (
+                      <tr key={row.label}>
+                        <th scope="row">{row.label}</th>
+                        {row.cells.map((cell, ci) => (
+                          <td key={ci}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {data.orderedStepsSection && (
+                <div style={{ marginTop: "36px" }}>
+                  <p className="partner-eyebrow">{data.orderedStepsSection.eyebrow}</p>
+                  <h2 className="partner-h2" style={{ fontSize: "clamp(22px, 2.4vw, 30px)" }}>
+                    {data.orderedStepsSection.heading}
+                  </h2>
+                  <p className="partner-lead">{data.orderedStepsSection.intro}</p>
+                  <ol className="seo-ordered-list">
+                    {data.orderedStepsSection.steps.map((step) => (
+                      <li key={step.title}>
+                        <strong>{step.title}: </strong>
+                        {step.detail}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         <section className="partner-section partner-section-alt">
           <div className="partner-container">
@@ -266,7 +343,7 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
           </div>
           <div className="footer-grid">
             <div className="footer-col">
-              <h4 className="footer-col-title">Services</h4>
+              <h2 className="footer-col-title">Services</h2>
               <Link href="/">Home</Link>
               <Link href="/about">About</Link>
               <Link href="/services">Services</Link>
@@ -277,7 +354,7 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
               <Link href="/terms-of-service">Terms</Link>
             </div>
             <div className="footer-col">
-              <h4 className="footer-col-title">Collections</h4>
+              <h2 className="footer-col-title">Collections</h2>
               <Link href="/veracasa">Veracasa</Link>
               <Link href="/restly">Restly</Link>
               <Link href="/aristo">Aristo</Link>
@@ -285,7 +362,7 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
               <Link href="/wardrobe-collections">Wardrobe Collections</Link>
             </div>
             <div className="footer-col">
-              <h4 className="footer-col-title">Services &amp; Locations</h4>
+              <h2 className="footer-col-title">Services &amp; Locations</h2>
               <Link href="/3bhk-interior-designers-bangalore">3BHK Interiors</Link>
               <Link href="/turnkey-interior-designers-bangalore">Turnkey Interiors</Link>
               <Link href="/interior-designers-in-whitefield">Whitefield</Link>
@@ -293,7 +370,7 @@ export default function ServiceLandingClient({ data }: { data: ServiceLandingDat
               <Link href="/luxury-villa-interiors-bangalore">Luxury Villas</Link>
             </div>
             <div className="footer-col">
-              <h4 className="footer-col-title">Cost &amp; Design Guides</h4>
+              <h2 className="footer-col-title">Cost &amp; Design Guides</h2>
               <Link href="/2bhk-interior-design-cost">2BHK Interior Cost</Link>
               <Link href="/3bhk-interior-design-cost">3BHK Interior Cost</Link>
               <Link href="/modular-kitchen-design-and-pricing">Kitchen Pricing</Link>

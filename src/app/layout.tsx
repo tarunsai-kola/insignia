@@ -1,22 +1,43 @@
 import type { Metadata } from "next";
-import Script from "next/script";
+import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
-import BookConsultationModal from "@/components/BookConsultationModal";
-import CostCalculatorModal from "@/components/CostCalculatorModal";
 import ConversionTracker from "@/components/ConversionTracker";
+import DynamicModals from "@/components/DynamicModals";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import JsonLd from "@/components/JsonLd";
 import { BRAND_NAME, SITE_URL, buildRootGraphSchema } from "@/lib/seo";
+import "../../public/fa-subset.css";
+import "../../public/styles.css";
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-playfair",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-cormorant",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Insignia Living | Luxury Interiors & Bespoke Systems Bangalore",
   description:
     "Crafting spaces that feel timeless. Discover bespoke luxury interiors, Italian modular kitchens, and custom wardrobe systems by Insignia Living in Bangalore.",
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
   openGraph: {
     title: "Insignia Living | Luxury Interiors & Bespoke Systems Bangalore",
     description:
@@ -63,54 +84,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN">
+    <html
+      lang="en-IN"
+      className={`${playfair.variable} ${cormorant.variable} ${inter.variable}`}
+    >
       {process.env.VERCEL_ENV === "production" && (
         <GoogleTagManager gtmId="GTM-PT787XFN" />
       )}
-      <head>
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css"
-        />
-        <link rel="stylesheet" href="/styles.css?v=5.0" />
-        <link rel="stylesheet" href="/blog.css?v=2.0" />
-      </head>
+      <head />
       <body>
+        <a href="#main-content" className="skip-to-content">
+          Skip to main content
+        </a>
         <JsonLd data={buildRootGraphSchema()} />
         {children}
         <ConversionTracker />
         <FloatingWhatsApp />
         <MobileStickyBar />
-        <BookConsultationModal />
-        <CostCalculatorModal />
-        <Script
-          src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
-          strategy="beforeInteractive"
-        />
-        <Script
-          src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"
-          strategy="beforeInteractive"
-        />
+        <DynamicModals />
       </body>
     </html>
   );

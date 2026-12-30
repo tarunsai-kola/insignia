@@ -1,12 +1,16 @@
 import JsonLd from "@/components/JsonLd";
 import PageRenderer from "@/components/PageRenderer";
 import pageData from "@/data/pages/luxury-interiors-bangalore.json";
-import { buildBreadcrumbSchema, buildImageObjectSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
+import { buildPageGraphSchema, buildPageMetadata } from "@/lib/seo";
+
+const TITLE = "Luxury Interior Design in Bangalore | Insignia Living";
+const DESCRIPTION =
+  "Transform your home with Insignia Living, the premier luxury interior design studio in Bangalore. Bespoke living spaces, modular kitchens, and custom wardrobes.";
 
 export const metadata = buildPageMetadata({
   path: "/luxury-interiors-bangalore",
-  title: "Luxury Interior Design in Bangalore | Insignia Living",
-  description: "Transform your home with Insignia Living, the premier luxury interior design studio in Bangalore. Bespoke living spaces, modular kitchens, and custom wardrobes.",
+  title: TITLE,
+  description: DESCRIPTION,
   ogImage: "/images/blr-hero.png",
   ogType: "website",
 });
@@ -15,20 +19,23 @@ export default function Page() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Luxury Interior Design in Bangalore", path: "/luxury-interiors-bangalore" },
-        ])}
-      />
-      <JsonLd
-        data={buildServiceSchema({
-          name: "Luxury Interior Design in Bangalore",
-          description: "Transform your home with Insignia Living, the premier luxury interior design studio in Bangalore. Bespoke living spaces, modular kitchens, and custom wardrobes.",
+        data={buildPageGraphSchema({
           path: "/luxury-interiors-bangalore",
+          name: TITLE,
+          description: DESCRIPTION,
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Luxury Interior Design in Bangalore", path: "/luxury-interiors-bangalore" },
+          ],
           image: "/images/blr-hero.png",
+          imageCaption: "Luxury Interior Design in Bangalore",
+          service: {
+            name: "Luxury Interior Design in Bangalore",
+            serviceType: "Turnkey Luxury Residential Interior Design",
+            description: DESCRIPTION,
+          },
         })}
       />
-      <JsonLd data={buildImageObjectSchema("/images/blr-hero.png", "Luxury Interior Design in Bangalore")} />
       <PageRenderer
         html={pageData.html}
         css={pageData.css}

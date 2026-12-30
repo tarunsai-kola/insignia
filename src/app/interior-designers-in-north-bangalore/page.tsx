@@ -2,12 +2,7 @@ import GuidePageClient from "@/components/GuidePageClient";
 import JsonLd from "@/components/JsonLd";
 import { GUIDES_CATALOG } from "@/data/guidesCatalog";
 import { buildGuideMetadata } from "@/lib/guideMeta";
-import {
-  buildBreadcrumbSchema,
-  buildFaqSchema,
-  buildImageObjectSchema,
-  buildServiceSchema,
-} from "@/lib/seo";
+import { buildPageGraphSchema } from "@/lib/seo";
 
 const slug = "interior-designers-in-north-bangalore" as const;
 const guide = GUIDES_CATALOG[slug];
@@ -18,22 +13,33 @@ export default function Page() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: guide.navTitle, path: `/${guide.slug}` },
-        ])}
-      />
-      <JsonLd
-        data={buildServiceSchema({
-          name: guide.navTitle,
-          description: guide.metaDescription,
+        data={buildPageGraphSchema({
           path: `/${guide.slug}`,
+          name: guide.metaTitle,
+          description: guide.metaDescription,
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: guide.navTitle, path: `/${guide.slug}` },
+          ],
           image: guide.heroImage,
-          areaServed: ["Hebbal, Bengaluru", "Jakkur, Bengaluru", "Yelahanka, Bengaluru", "Devanahalli, Bengaluru"],
+          imageCaption: guide.heroTitle,
+          service: {
+            name: guide.heroTitle,
+            serviceType: "Residential Interior Design, Modular Kitchens & Custom Wardrobes",
+            description: guide.metaDescription,
+            areaServed: [
+              "Hebbal, Bengaluru",
+              "Jakkur, Bengaluru",
+              "Yelahanka, Bengaluru",
+              "Sahakar Nagar, Bengaluru",
+              "Hennur, Bengaluru",
+              "Thanisandra, Bengaluru",
+              "Devanahalli, Bengaluru",
+            ],
+          },
+          faqs: guide.faqs,
         })}
       />
-      <JsonLd data={buildFaqSchema(guide.faqs)} />
-      <JsonLd data={buildImageObjectSchema(guide.heroImage, guide.heroTitle)} />
       <GuidePageClient guide={guide} />
     </>
   );

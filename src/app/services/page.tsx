@@ -1,12 +1,16 @@
 import JsonLd from "@/components/JsonLd";
 import PageRenderer from "@/components/PageRenderer";
 import pageData from "@/data/pages/services.json";
-import { buildBreadcrumbSchema, buildImageObjectSchema, buildPageMetadata, buildServiceSchema } from "@/lib/seo";
+import { buildPageGraphSchema, buildPageMetadata } from "@/lib/seo";
+
+const TITLE = "Interior Design Services in Bangalore | Insignia Living";
+const DESCRIPTION =
+  "Comprehensive luxury interior services in Bangalore: bespoke kitchens, fitted wardrobes, architectural partitions, curated furniture, and turnkey living spaces.";
 
 export const metadata = buildPageMetadata({
   path: "/services",
-  title: "Interior Design Services in Bangalore | Insignia Living",
-  description: "Comprehensive luxury interior services in Bangalore: bespoke kitchens, fitted wardrobes, architectural partitions, curated furniture, and turnkey living spaces.",
+  title: TITLE,
+  description: DESCRIPTION,
   ogImage: "/servies/Gemini_Generated_Image_yun11vyun11vyun1.webp",
   ogType: "website",
 });
@@ -15,20 +19,23 @@ export default function Page() {
   return (
     <>
       <JsonLd
-        data={buildBreadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Interior Design Services in Bangalore", path: "/services" },
-        ])}
-      />
-      <JsonLd
-        data={buildServiceSchema({
-          name: "Interior Design Services in Bangalore",
-          description: "Comprehensive luxury interior services in Bangalore: bespoke kitchens, fitted wardrobes, architectural partitions, curated furniture, and turnkey living spaces.",
+        data={buildPageGraphSchema({
           path: "/services",
+          name: TITLE,
+          description: DESCRIPTION,
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            { name: "Interior Design Services in Bangalore", path: "/services" },
+          ],
           image: "/servies/Gemini_Generated_Image_yun11vyun11vyun1.webp",
+          imageCaption: "Interior Design Services in Bangalore",
+          service: {
+            name: "Interior Design Services in Bangalore",
+            serviceType: "Turnkey Residential Interior Design, Kitchens & Wardrobes",
+            description: DESCRIPTION,
+          },
         })}
       />
-      <JsonLd data={buildImageObjectSchema("/servies/Gemini_Generated_Image_yun11vyun11vyun1.webp", "Interior Design Services in Bangalore")} />
       <PageRenderer
         html={pageData.html}
         css={pageData.css}

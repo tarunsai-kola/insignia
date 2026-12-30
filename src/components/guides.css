@@ -259,7 +259,7 @@
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #947236;
+  color: #745520;
   font-weight: 600;
   margin-bottom: 10px;
 }
@@ -556,6 +556,14 @@
   border-collapse: collapse;
   min-width: 720px;
 }
+.guide-table-caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 13px;
+  color: #5c534c;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
 .guide-cost-table th,
 .guide-cost-table td {
   text-align: left;
@@ -564,7 +572,21 @@
   vertical-align: top;
   font-size: 13.8px;
 }
-.guide-cost-table th {
+.guide-cost-table th[scope="row"] {
+  background: transparent;
+  font-family: inherit;
+  font-weight: 600;
+  color: #1f1b18;
+}
+.guide-cost-table tfoot th,
+.guide-cost-table tfoot td {
+  background: #f3ecdf;
+  border-top: 2px solid #cbb073;
+  border-bottom: none;
+  font-weight: 600;
+  color: #1b1713;
+}
+.guide-cost-table thead th {
   font-family: var(--font-heading, "Playfair Display", Georgia, serif);
   font-size: 14px;
   font-weight: 600;
@@ -848,14 +870,511 @@
   cursor: pointer;
 }
 
+/* Whitefield Studio Visit, Dual CTAs, Service Capabilities & Pricing Links */
+.guide-section,
+.guide-section-alt,
+.guide-reviews-band,
+.guide-studio-section {
+  scroll-margin-top: 84px;
+}
+.guide-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #1b6b42;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.guide-btn-whatsapp:hover {
+  background: #21804f;
+  transform: translateY(-2px);
+}
+.guide-btn-whatsapp-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #14532d;
+  color: #ffffff;
+  border: 1px solid #14532d;
+  padding: 14px 24px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+.guide-btn-whatsapp-dark:hover {
+  background: #166534;
+  transform: translateY(-2px);
+}
+.guide-btn-dark-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: #1f1b18;
+  border: 1px solid rgba(31, 27, 24, 0.32);
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.guide-btn-dark-outline:hover {
+  background: rgba(162, 134, 83, 0.1);
+  border-color: #a28653;
+}
+.guide-studio-section {
+  background: #f4efe6;
+  padding: 76px 24px;
+}
+.guide-studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: stretch;
+}
+.guide-studio-details-card {
+  margin-top: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(162, 134, 83, 0.24);
+  border-radius: 12px;
+  padding: 24px;
+}
+.guide-studio-details-card h3 {
+  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-size: 21px;
+  color: #1f1b18;
+  margin-bottom: 10px;
+}
+.guide-studio-address,
+.guide-studio-meta {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #3f3833;
+  margin-bottom: 8px;
+}
+.guide-studio-meta a {
+  color: #7c5f2b;
+  text-decoration: none;
+  font-weight: 600;
+}
+.guide-studio-meta a:hover {
+  text-decoration: underline;
+}
+.guide-studio-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.guide-studio-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #2f2924;
+  line-height: 1.5;
+}
+.guide-studio-checklist i {
+  color: #947236;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.guide-studio-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.guide-studio-map-card {
+  background: #ffffff;
+  border: 1px solid rgba(162, 134, 83, 0.24);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.guide-studio-map-frame {
+  flex: 1;
+  min-height: 360px;
+  position: relative;
+}
+.guide-studio-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  display: block;
+}
+.guide-studio-map-footer {
+  padding: 14px 18px;
+  background: #faf7f2;
+  border-top: 1px solid rgba(162, 134, 83, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #4f4640;
+}
+.guide-studio-map-footer a {
+  color: #7c5f2b;
+  font-weight: 600;
+  text-decoration: none;
+}
+.guide-services-block {
+  margin-top: 52px;
+  padding-top: 44px;
+  border-top: 1px solid rgba(162, 134, 83, 0.22);
+}
+.guide-services-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.guide-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+.guide-service-link-card {
+  background: #ffffff;
+  border: 1px solid rgba(162, 134, 83, 0.24);
+  border-radius: 10px;
+  padding: 20px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.guide-service-link-card:hover {
+  transform: translateY(-2px);
+  border-color: #a28653;
+}
+.guide-service-card-title {
+  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-size: 18px;
+  color: #1f1b18;
+  margin: 6px 0 8px;
+}
+.guide-service-card-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #544b45;
+  margin: 0;
+}
+.guide-pricing-links {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.guide-pricing-links > span {
+  font-size: 13px;
+  color: #544b45;
+  font-weight: 500;
+}
+.guide-pricing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #faf7f2;
+  border: 1px solid rgba(162, 134, 83, 0.35);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #7c5f2b;
+  text-decoration: none;
+}
+.guide-pricing-pill:hover {
+  background: #f0e6d6;
+}
+.guide-scope-section {
+  background: #ffffff;
+  padding: 68px 24px;
+  border-top: 1px solid rgba(162, 134, 83, 0.14);
+  scroll-margin-top: 84px;
+}
+.guide-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.guide-scope-card {
+  border-radius: 12px;
+  padding: 28px;
+  border: 1px solid rgba(162, 134, 83, 0.24);
+}
+.guide-scope-card.is-included {
+  background: #231c18;
+  color: #ffffff;
+  border-color: rgba(203, 176, 115, 0.45);
+}
+.guide-scope-card.is-excluded {
+  background: #faf7f2;
+  color: #2f2924;
+}
+.guide-scope-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.guide-scope-badge.is-in {
+  background: rgba(203, 176, 115, 0.2);
+  color: #ebd397;
+}
+.guide-scope-badge.is-out {
+  background: rgba(31, 27, 24, 0.08);
+  color: #5c534c;
+}
+.guide-scope-card h3 {
+  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.guide-scope-card.is-included h3 {
+  color: #ffffff;
+}
+.guide-scope-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.guide-scope-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.guide-scope-card.is-included .guide-scope-list li {
+  color: rgba(255, 255, 255, 0.88);
+}
+.guide-scope-card.is-included .guide-scope-list i {
+  color: #e4cb90;
+  margin-top: 4px;
+}
+.guide-scope-card.is-excluded .guide-scope-list i {
+  color: #8b7b6e;
+  margin-top: 4px;
+}
+.guide-consult-right {
+  display: flex;
+  flex-direction: column;
+}
+.guide-coverage-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.guide-coverage-chip {
+  background: #faf7f2;
+  border: 1px solid rgba(162, 134, 83, 0.3);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3a312b;
+}
+.guide-consult-divider {
+  height: 1px;
+  background: rgba(162, 134, 83, 0.22);
+  margin: 20px 0;
+}
+.guide-answer-box {
+  margin-top: 20px;
+  padding: 20px 22px;
+  background: #f7f1e6;
+  border-left: 3px solid #b4924c;
+  border-radius: 0 10px 10px 0;
+}
+.guide-answer-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #8a692b;
+  margin-bottom: 6px;
+}
+.guide-answer-q {
+  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-size: 19px;
+  color: #1f1b18;
+  margin: 0 0 8px;
+}
+.guide-answer-box p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #352e28;
+}
+.guide-answer-note {
+  margin-top: 10px !important;
+  font-size: 13px !important;
+  color: #6b5839 !important;
+  font-weight: 500;
+}
+.guide-factors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+.guide-factor-card {
+  background: #ffffff;
+  border: 1px solid rgba(162, 134, 83, 0.24);
+  border-radius: 10px;
+  padding: 22px;
+}
+.guide-factor-impact {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8b6a2c;
+  background: #f7efe0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.guide-factor-card h3 {
+  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-size: 19px;
+  color: #1f1b18;
+  margin-bottom: 8px;
+}
+.guide-factor-card p {
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: #4f4640;
+  margin: 0;
+}
+.guide-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+.guide-tip-card {
+  background: #faf7f2;
+  border: 1px solid rgba(162, 134, 83, 0.24);
+  border-radius: 10px;
+  padding: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.guide-tip-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #231c18;
+  color: #e4cb90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.guide-tip-card h3,
+.guide-tip-card h4 {
+  font-family: var(--font-heading, "Playfair Display", Georgia, serif);
+  font-size: 18px;
+  color: #1f1b18;
+  margin: 0 0 6px;
+}
+.guide-tip-card p {
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: #4c443d;
+  margin: 0;
+}
+.guide-calc-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+  width: 100%;
+}
+.guide-calc-metric {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(203, 176, 115, 0.28);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.guide-calc-metric-title {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e4cb90;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.guide-calc-metric-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.86);
+  padding: 3px 0;
+}
+.guide-calc-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
 @media (max-width: 1024px) {
-  .guide-intro-grid {
+  .guide-intro-grid,
+  .guide-studio-layout,
+  .guide-scope-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
   .guide-projects-grid,
   .guide-tiers-grid,
-  .guide-reviews-grid {
+  .guide-reviews-grid,
+  .guide-services-grid,
+  .guide-factors-grid,
+  .guide-calc-matrix {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .guide-related-grid {
@@ -875,15 +1394,67 @@
   .guide-projects-grid,
   .guide-tiers-grid,
   .guide-reviews-grid,
-  .guide-related-grid {
+  .guide-related-grid,
+  .guide-services-grid,
+  .guide-factors-grid,
+  .guide-tips-grid,
+  .guide-calc-matrix {
     grid-template-columns: 1fr;
   }
   .guide-section,
   .guide-section-alt,
-  .guide-reviews-band {
+  .guide-reviews-band,
+  .guide-studio-section,
+  .guide-scope-section {
     padding: 58px 18px;
   }
   .guide-breakdown-card {
     padding: 20px 16px;
   }
+  .guide-studio-map-frame,
+  .guide-studio-map-frame iframe {
+    min-height: 280px;
+  }
+  .guide-table-caption {
+    max-width: calc(100vw - 68px);
+    white-space: normal;
+  }
+}
+
+.guide-breadcrumb a:focus-visible,
+.guide-jump-link:focus-visible,
+.guide-related-card:focus-visible,
+.guide-service-link-card:focus-visible,
+.guide-pricing-pill:focus-visible,
+.guide-project-link:focus-visible {
+  outline: 2px solid #9e7e42;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.guide-project-links {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(162, 134, 83, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.guide-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #8c6b2d;
+  text-decoration: none;
+}
+
+.guide-project-link:hover {
+  color: #634918;
+  text-decoration: underline;
 }

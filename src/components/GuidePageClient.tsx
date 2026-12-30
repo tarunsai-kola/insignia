@@ -3,10 +3,65 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { GUIDES_CATALOG, type GuidePageData } from "@/data/guidesCatalog";
+import { buildWhatsAppUrl } from "@/lib/leadConfig";
 import "./guides.css";
 
 interface GuidePageClientProps {
   guide: GuidePageData;
+}
+
+function getProjectLinks(title: string, location: string): {
+  portfolioHref: string;
+  portfolioLabel: string;
+  locationHref?: string;
+  locationLabel?: string;
+} {
+  const t = title.toLowerCase();
+  const loc = location.toLowerCase();
+
+  let portfolioHref = "/portfolio";
+  let portfolioLabel = "Explore Full Portfolio";
+
+  if (t.includes("snn clermont")) {
+    portfolioHref = "/portfolio#project-snn-clermont";
+    portfolioLabel = "View SNN Clermont Gallery";
+  } else if (t.includes("mahesh")) {
+    portfolioHref = "/portfolio#project-bengaluru";
+    portfolioLabel = "View Banashankari Gallery";
+  } else if (t.includes("dnr casablanca")) {
+    portfolioHref = "/portfolio#project-dnr";
+    portfolioLabel = "View DNR Casablanca Gallery";
+  } else if (t.includes("mr. john")) {
+    portfolioHref = "/portfolio#project-whitefield";
+    portfolioLabel = "View Jayanagar Residence";
+  } else if (t.includes("pashmina")) {
+    portfolioHref = "/portfolio#project-pashmina";
+    portfolioLabel = "View Pashmina Waterfront";
+  } else if (t.includes("lake riviera")) {
+    portfolioHref = "/portfolio#project-embassy-ltd";
+    portfolioLabel = "View Lake Riviera Gallery";
+  }
+
+  let locationHref: string | undefined;
+  let locationLabel: string | undefined;
+  if (loc.includes("whitefield") || loc.includes("battarahalli") || loc.includes("varthur")) {
+    locationHref = "/interior-designers-in-whitefield";
+    locationLabel = "Whitefield Guide";
+  } else if (loc.includes("sarjapur") || loc.includes("dommasandra")) {
+    locationHref = "/interior-designers-in-sarjapur-road";
+    locationLabel = "Sarjapur Road Guide";
+  } else if (loc.includes("electronic city") || loc.includes("neeladri")) {
+    locationHref = "/interior-designers-in-electronic-city";
+    locationLabel = "Electronic City Guide";
+  } else if (loc.includes("hebbal") || loc.includes("north bengaluru") || loc.includes("nandi")) {
+    locationHref = "/interior-designers-in-north-bangalore";
+    locationLabel = "North Bangalore Guide";
+  } else if (loc.includes("banashankari") || loc.includes("jayanagar")) {
+    locationHref = "/interior-designers-in-banashankari";
+    locationLabel = "Banashankari Guide";
+  }
+
+  return { portfolioHref, portfolioLabel, locationHref, locationLabel };
 }
 
 export default function GuidePageClient({ guide }: GuidePageClientProps) {
@@ -54,10 +109,16 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
     window.dispatchEvent(new CustomEvent("open-book-consultation"));
   };
 
-  const openCalculator = (type: "home" | "kitchen" | "wardrobe", e?: React.MouseEvent) => {
+  const openCalculator = (
+    type: "home" | "kitchen" | "wardrobe",
+    e?: React.MouseEvent,
+    bhk?: string
+  ) => {
     if (e) e.preventDefault();
     closeNav();
-    window.dispatchEvent(new CustomEvent("open-cost-calculator", { detail: { type } }));
+    window.dispatchEvent(
+      new CustomEvent("open-cost-calculator", { detail: { type, ...(bhk ? { bhk } : {}) } })
+    );
   };
 
   return (
@@ -227,35 +288,47 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
         />
       ) : null}
 
-      <main>
+      <main id="main-content">
         {/* Architectural Hero */}
         <section className="guide-hero">
           <div className="guide-hero-media">
-            <img src={guide.heroImage} alt={guide.heroTitle} loading="eager" />
+            <img src={guide.heroImage} alt={guide.heroTitle} loading="eager" decoding="sync" fetchPriority="high" />
           </div>
           <div className="guide-hero-scrim" aria-hidden="true" />
           <div className="guide-hero-inner">
-            <div className="guide-breadcrumb">
+            <nav className="guide-breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
-              <span>/</span>
-              <span>{guide.category === "location" ? "Bangalore Locations" : "Cost & Design Guides"}</span>
-              <span>/</span>
-              <span>{guide.navTitle}</span>
-            </div>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{guide.navTitle}</span>
+            </nav>
             <p className="guide-hero-eyebrow">{guide.heroEyebrow}</p>
             <h1 className="guide-hero-title">{guide.heroTitle}</h1>
             <p className="guide-hero-subtitle">{guide.heroSubtitle}</p>
 
             <div className="guide-hero-actions">
               <button type="button" className="guide-btn-gold" onClick={openConsultation}>
-                Book Free Design Consultation <i className="fas fa-arrow-right" />
+                {guide.heroCtaLabel ?? "Book Free Design Consultation"}{" "}
+                <i className="fas fa-arrow-right" />
               </button>
+              {guide.whatsappCtaLabel ? (
+                <a
+                  href={buildWhatsAppUrl(guide.whatsappCtaMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="guide-btn-whatsapp"
+                  data-track-location="guide_hero_whatsapp"
+                >
+                  <i className="fab fa-whatsapp" aria-hidden="true" />
+                  <span>{guide.whatsappCtaLabel}</span>
+                </a>
+              ) : null}
               <button
                 type="button"
                 className="guide-btn-outline"
-                onClick={() => openCalculator(guide.calculatorType)}
+                onClick={() => openCalculator(guide.calculatorType, undefined, guide.defaultBhk)}
               >
-                Calculate Your Budget <i className="fas fa-calculator" />
+                {guide.defaultBhk ? `Calculate ${guide.defaultBhk} Budget` : "Calculate Your Budget"}{" "}
+                <i className="fas fa-calculator" />
               </button>
             </div>
 
@@ -276,12 +349,32 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
             <a href="#overview" className="guide-jump-link">
               Overview
             </a>
+            {guide.scopeClarification ? (
+              <a href="#scope-clarity" className="guide-jump-link">
+                Service Scope
+              </a>
+            ) : null}
+            {guide.studioSection ? (
+              <a href="#studio-visit" className="guide-jump-link">
+                Experience Studio
+              </a>
+            ) : null}
+            {guide.consultationSection ? (
+              <a href="#site-consultation" className="guide-jump-link">
+                On-Site Consult
+              </a>
+            ) : null}
             <a href="#projects" className="guide-jump-link">
               Project Examples
             </a>
             <a href="#pricing" className="guide-jump-link">
               Pricing &amp; Breakdown
             </a>
+            {guide.materialComparisonSection ? (
+              <a href="#materials-comparison" className="guide-jump-link">
+                Materials &amp; Tips
+              </a>
+            ) : null}
             <a href="#client-reviews" className="guide-jump-link">
               Customer Experiences
             </a>
@@ -298,6 +391,14 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
               <div className="guide-intro-copy">
                 <p className="guide-kicker">{guide.introLabel}</p>
                 <h2 className="guide-heading">{guide.introTitle}</h2>
+                {guide.directAnswerBox ? (
+                  <div className="guide-answer-box" role="region" aria-label={guide.directAnswerBox.label}>
+                    <div className="guide-answer-label">{guide.directAnswerBox.label}</div>
+                    <h3 className="guide-answer-q">{guide.directAnswerBox.question}</h3>
+                    <p>{guide.directAnswerBox.summary}</p>
+                    <p className="guide-answer-note">{guide.directAnswerBox.calculatorSummary}</p>
+                  </div>
+                ) : null}
                 {guide.introParagraphs.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}
@@ -314,6 +415,217 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
             </div>
           </div>
         </section>
+
+        {guide.scopeClarification ? (
+          <section className="guide-scope-section" id="scope-clarity">
+            <div className="guide-container">
+              <p className="guide-kicker">{guide.scopeClarification.label}</p>
+              <h2 className="guide-heading">{guide.scopeClarification.title}</h2>
+              <p className="guide-lead">{guide.scopeClarification.subtitle}</p>
+
+              <div className="guide-scope-grid">
+                <article className="guide-scope-card is-included">
+                  <div className="guide-scope-badge is-in">
+                    {guide.scopeClarification.inBadge ?? "Included Interior Scope"}
+                  </div>
+                  <h3>{guide.scopeClarification.inScopeTitle}</h3>
+                  <ul className="guide-scope-list">
+                    {guide.scopeClarification.inScopeItems.map((item) => (
+                      <li key={item}>
+                        <i className="fas fa-check-circle" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="guide-scope-card is-excluded">
+                  <div className="guide-scope-badge is-out">
+                    {guide.scopeClarification.outBadge ?? "Outside Our Scope"}
+                  </div>
+                  <h3>{guide.scopeClarification.outOfScopeTitle}</h3>
+                  <ul className="guide-scope-list">
+                    {guide.scopeClarification.outOfScopeItems.map((item) => (
+                      <li key={item}>
+                        <i className="fas fa-minus-circle" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {guide.consultationSection ? (
+          <section className="guide-studio-section" id="site-consultation">
+            <div className="guide-container">
+              <div className="guide-studio-layout">
+                <div className="guide-studio-info">
+                  <p className="guide-kicker">{guide.consultationSection.label}</p>
+                  <h2 className="guide-heading">{guide.consultationSection.title}</h2>
+                  <p className="guide-lead">{guide.consultationSection.subtitle}</p>
+
+                  <div className="guide-studio-details-card">
+                    <h3>{guide.consultationSection.processTitle}</h3>
+                    <ul className="guide-studio-checklist">
+                      {guide.consultationSection.processSteps.map((step) => (
+                        <li key={step}>
+                          <i className="fas fa-check" aria-hidden="true" />
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="guide-studio-cta-row">
+                      <button type="button" className="guide-btn-gold" onClick={openConsultation}>
+                        {guide.consultationSection.bookCtaLabel} <i className="fas fa-arrow-right" />
+                      </button>
+                      <a
+                        href={buildWhatsAppUrl(guide.whatsappCtaMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="guide-btn-whatsapp-dark"
+                        data-track-location="guide_consult_whatsapp"
+                      >
+                        <i className="fab fa-whatsapp" aria-hidden="true" />
+                        <span>{guide.whatsappCtaLabel ?? "WhatsApp Consultation"}</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="guide-consult-right">
+                  <div className="guide-studio-details-card" style={{ marginTop: 0 }}>
+                    <h3>{guide.consultationSection.coverageHeading}</h3>
+                    <div className="guide-coverage-pills">
+                      {guide.consultationSection.coverageAreas.map((area) => (
+                        <span className="guide-coverage-chip" key={area}>
+                          {area}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="guide-consult-divider" />
+
+                    <h3>{guide.consultationSection.studioAccessTitle}</h3>
+                    <p className="guide-studio-address">{guide.consultationSection.studioAccessNote}</p>
+                    <p className="guide-studio-meta">
+                      <strong>Direct Phone:</strong>{" "}
+                      <a href="tel:+919900091907">+91 9900091907</a> /{" "}
+                      <a href="tel:+919900091908">+91 9900091908</a>
+                      <br />
+                      <strong>Email:</strong>{" "}
+                      <a href="mailto:Hello@insignialiving.in">Hello@insignialiving.in</a> · Mon–Sat
+                      10:00 AM – 7:00 PM IST
+                    </p>
+                    <div className="guide-studio-cta-row" style={{ marginTop: 14 }}>
+                      <a
+                        href="https://www.google.com/maps/dir/?api=1&destination=12.9569,77.7454"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="guide-btn-dark-outline"
+                      >
+                        <i className="fas fa-directions" aria-hidden="true" />
+                        <span>Whitefield Showroom Directions</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {guide.studioSection ? (
+          <section className="guide-studio-section" id="studio-visit">
+            <div className="guide-container">
+              <div className="guide-studio-layout">
+                <div className="guide-studio-info">
+                  <p className="guide-kicker">{guide.studioSection.label}</p>
+                  <h2 className="guide-heading">{guide.studioSection.title}</h2>
+                  <p className="guide-lead">{guide.studioSection.subtitle}</p>
+
+                  <div className="guide-studio-details-card">
+                    <h3>{guide.studioSection.studioName}</h3>
+                    <p className="guide-studio-address">
+                      <strong>Address:</strong> {guide.studioSection.address}
+                    </p>
+                    <p className="guide-studio-meta">
+                      <strong>Landmark:</strong> {guide.studioSection.landmark}
+                    </p>
+                    <p className="guide-studio-meta">
+                      <strong>Hours:</strong> {guide.studioSection.hours}
+                    </p>
+                    <p className="guide-studio-meta">
+                      <strong>Direct Phone:</strong>{" "}
+                      <a href="tel:+919900091907">+91 9900091907</a> /{" "}
+                      <a href="tel:+919900091908">+91 9900091908</a> ·{" "}
+                      <a href="mailto:Hello@insignialiving.in">Hello@insignialiving.in</a>
+                    </p>
+
+                    <ul className="guide-studio-checklist">
+                      {guide.studioSection.experienceHighlights.map((item) => (
+                        <li key={item}>
+                          <i className="fas fa-check" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="guide-studio-cta-row">
+                      <button type="button" className="guide-btn-gold" onClick={openConsultation}>
+                        Book a Studio Visit <i className="fas fa-arrow-right" />
+                      </button>
+                      <a
+                        href={buildWhatsAppUrl(guide.whatsappCtaMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="guide-btn-whatsapp-dark"
+                        data-track-location="guide_studio_whatsapp"
+                      >
+                        <i className="fab fa-whatsapp" aria-hidden="true" />
+                        <span>WhatsApp Consultation</span>
+                      </a>
+                      <a
+                        href={guide.studioSection.mapDirectionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="guide-btn-dark-outline"
+                      >
+                        <i className="fas fa-directions" aria-hidden="true" />
+                        <span>Get Google Maps Directions</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="guide-studio-map-card">
+                  <div className="guide-studio-map-frame">
+                    <iframe
+                      title={guide.studioSection.studioName}
+                      src={guide.studioSection.mapEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                  </div>
+                  <div className="guide-studio-map-footer">
+                    <span>Palm Meadows, Ramagondanahalli, Whitefield (12.9569, 77.7454)</span>
+                    <a
+                      href={guide.studioSection.mapDirectionsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open Directions <i className="fas fa-external-link-alt" aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         {/* Original Project Case Studies */}
         <section className="guide-section-alt" id="projects">
@@ -363,10 +675,63 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
                         </span>
                       ))}
                     </div>
+                    {(() => {
+                      const links = getProjectLinks(proj.title, proj.location);
+                      const showLoc =
+                        guide.category === "pricing" &&
+                        links.locationHref &&
+                        links.locationHref !== `/${guide.slug}`;
+                      return (
+                        <div className="guide-project-links">
+                          <Link href={links.portfolioHref} className="guide-project-link">
+                            {links.portfolioLabel} <span aria-hidden="true">&rarr;</span>
+                          </Link>
+                          {showLoc && links.locationHref ? (
+                            <Link href={links.locationHref} className="guide-project-link">
+                              {links.locationLabel} <span aria-hidden="true">&rarr;</span>
+                            </Link>
+                          ) : null}
+                        </div>
+                      );
+                    })()}
                   </div>
                 </article>
               ))}
             </div>
+
+            {guide.serviceLinksSection ? (
+              <div className="guide-services-block" id="services-capabilities">
+                <div className="guide-services-head">
+                  <div>
+                    <p className="guide-kicker">{guide.serviceLinksSection.label}</p>
+                    <h3 className="guide-heading" style={{ fontSize: "clamp(24px, 2.8vw, 32px)" }}>
+                      {guide.serviceLinksSection.title}
+                    </h3>
+                    <p className="guide-lead" style={{ fontSize: 15 }}>
+                      {guide.serviceLinksSection.subtitle}
+                    </p>
+                  </div>
+                  <Link href="/portfolio" className="guide-btn-dark-outline">
+                    View Completed Portfolio <i className="fas fa-arrow-right" />
+                  </Link>
+                </div>
+
+                <div className="guide-services-grid">
+                  {guide.serviceLinksSection.links.map((item) => (
+                    <Link href={item.href} className="guide-service-link-card" key={item.href}>
+                      <div>
+                        <span className="guide-related-cat">{item.category}</span>
+                        <h4 className="guide-service-card-title">{item.title}</h4>
+                        <p className="guide-service-card-desc">{item.description}</p>
+                      </div>
+                      <span className="guide-related-arrow">
+                        Explore <i className="fas fa-arrow-right" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         </section>
 
@@ -426,6 +791,17 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
               })}
             </div>
 
+            {guide.pricingGuideLinks && guide.pricingGuideLinks.length > 0 ? (
+              <div className="guide-pricing-links">
+                <span>Compare dedicated pricing &amp; service guides:</span>
+                {guide.pricingGuideLinks.map((lnk) => (
+                  <Link href={lnk.href} className="guide-pricing-pill" key={lnk.href}>
+                    {lnk.label} <i className="fas fa-arrow-right" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+
             <div className="guide-breakdown-card">
               <h3 className="guide-heading" style={{ fontSize: "clamp(22px, 2.5vw, 30px)" }}>
                 {guide.breakdownTitle}
@@ -436,25 +812,29 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
 
               <div className="guide-table-wrap">
                 <table className="guide-cost-table">
+                  <caption className="guide-table-caption">
+                    {guide.breakdownCaption ??
+                      `${guide.navTitle}: ${guide.breakdownTitle} — ${guide.breakdownSubtitle}`}
+                  </caption>
                   <thead>
                     <tr>
-                      <th>Interior Scope / Room</th>
-                      <th className={activeTier === "essential" ? "col-active" : ""}>Essential</th>
-                      <th className={activeTier === "signature" ? "col-active" : ""}>
+                      <th scope="col">Interior Scope / Room</th>
+                      <th scope="col" className={activeTier === "essential" ? "col-active" : ""}>
+                        Essential
+                      </th>
+                      <th scope="col" className={activeTier === "signature" ? "col-active" : ""}>
                         Signature Luxury
                       </th>
-                      <th className={activeTier === "italian" ? "col-active" : ""}>
+                      <th scope="col" className={activeTier === "italian" ? "col-active" : ""}>
                         Bespoke Italian
                       </th>
-                      <th>Engineering &amp; Scope Notes</th>
+                      <th scope="col">Engineering &amp; Scope Notes</th>
                     </tr>
                   </thead>
                   <tbody>
                     {guide.costBreakdown.map((row) => (
                       <tr key={row.zone}>
-                        <td>
-                          <strong>{row.zone}</strong>
-                        </td>
+                        <th scope="row">{row.zone}</th>
                         <td className={activeTier === "essential" ? "col-active" : ""}>
                           {row.essential}
                         </td>
@@ -468,28 +848,185 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
                       </tr>
                     ))}
                   </tbody>
+                  {guide.breakdownTotals ? (
+                    <tfoot>
+                      <tr>
+                        <th scope="row">{guide.breakdownTotals.zone}</th>
+                        <td className={activeTier === "essential" ? "col-active" : ""}>
+                          {guide.breakdownTotals.essential}
+                        </td>
+                        <td className={activeTier === "signature" ? "col-active" : ""}>
+                          {guide.breakdownTotals.signature}
+                        </td>
+                        <td className={activeTier === "italian" ? "col-active" : ""}>
+                          {guide.breakdownTotals.italian}
+                        </td>
+                        <td>{guide.breakdownTotals.notes}</td>
+                      </tr>
+                    </tfoot>
+                  ) : null}
                 </table>
               </div>
 
               <div className="guide-calc-banner">
-                <div>
-                  <h4>Want an Instant Floorplan Estimate?</h4>
-                  <p>
-                    Pick your BHK layout, area in Bangalore, and preferred material tier inside our
-                    live Cost Calculator.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  className="guide-btn-gold"
-                  onClick={() => openCalculator(guide.calculatorType)}
-                >
-                  Open Interactive Cost Calculator <i className="fas fa-arrow-right" />
-                </button>
+                {guide.calculatorIntegration ? (
+                  <>
+                    <div style={{ width: "100%" }}>
+                      <h4>{guide.calculatorIntegration.heading}</h4>
+                      <p>{guide.calculatorIntegration.description}</p>
+                      <div className="guide-calc-matrix">
+                        {guide.calculatorIntegration.metrics.map((m) => (
+                          <div className="guide-calc-metric" key={m.label}>
+                            <div className="guide-calc-metric-title">{m.label}</div>
+                            <div className="guide-calc-metric-row">
+                              <span>Essential</span>
+                              <strong>{m.essential}</strong>
+                            </div>
+                            <div className="guide-calc-metric-row">
+                              <span>Signature</span>
+                              <strong>{m.signature}</strong>
+                            </div>
+                            <div className="guide-calc-metric-row">
+                              <span>Bespoke Italian</span>
+                              <strong>{m.italian}</strong>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="guide-calc-actions-row">
+                      <button
+                        type="button"
+                        className="guide-btn-gold"
+                        onClick={() => openCalculator(guide.calculatorType, undefined, guide.defaultBhk)}
+                      >
+                        {guide.calculatorIntegration.ctaLabel} <i className="fas fa-arrow-right" />
+                      </button>
+                      <Link
+                        href={guide.calculatorIntegration.standaloneHref}
+                        className="guide-btn-outline"
+                      >
+                        {guide.calculatorIntegration.standaloneLabel}{" "}
+                        <i className="fas fa-external-link-alt" aria-hidden="true" />
+                      </Link>
+                      {guide.whatsappCtaLabel ? (
+                        <a
+                          href={buildWhatsAppUrl(guide.whatsappCtaMessage)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="guide-btn-whatsapp"
+                          data-track-location="guide_calc_whatsapp"
+                        >
+                          <i className="fab fa-whatsapp" aria-hidden="true" />
+                          <span>{guide.whatsappCtaLabel}</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div>
+                      <h4>Want an Instant Floorplan Estimate?</h4>
+                      <p>
+                        Pick your BHK layout, area in Bangalore, and preferred material tier inside our
+                        live Cost Calculator.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      className="guide-btn-gold"
+                      onClick={() => openCalculator(guide.calculatorType, undefined, guide.defaultBhk)}
+                    >
+                      Open Interactive Cost Calculator <i className="fas fa-arrow-right" />
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>
         </section>
+
+        {guide.materialComparisonSection || guide.pricingFactorsSection || guide.budgetTipsSection ? (
+          <section className="guide-section-alt" id="materials-comparison">
+            <div className="guide-container">
+              {guide.materialComparisonSection ? (
+                <div>
+                  <p className="guide-kicker">{guide.materialComparisonSection.label}</p>
+                  <h2 className="guide-heading">{guide.materialComparisonSection.title}</h2>
+                  <p className="guide-lead">{guide.materialComparisonSection.subtitle}</p>
+
+                  <div className="guide-breakdown-card" style={{ marginTop: 28 }}>
+                    <div className="guide-table-wrap" style={{ marginTop: 0 }}>
+                      <table className="guide-cost-table">
+                        <caption className="guide-table-caption">
+                          {guide.materialComparisonSection.caption}
+                        </caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">Specification Element</th>
+                            <th scope="col">Essential Package</th>
+                            <th scope="col">Signature Luxury</th>
+                            <th scope="col">Bespoke Italian</th>
+                            <th scope="col">Budget &amp; Durability Impact</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {guide.materialComparisonSection.rows.map((row) => (
+                            <tr key={row.element}>
+                              <th scope="row">{row.element}</th>
+                              <td>{row.essential}</td>
+                              <td>{row.signature}</td>
+                              <td>{row.italian}</td>
+                              <td>{row.notes}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+
+              {guide.pricingFactorsSection ? (
+                <div style={{ marginTop: guide.materialComparisonSection ? 56 : 0 }} id="pricing-factors">
+                  <p className="guide-kicker">{guide.pricingFactorsSection.label}</p>
+                  <h2 className="guide-heading">{guide.pricingFactorsSection.title}</h2>
+                  <p className="guide-lead">{guide.pricingFactorsSection.subtitle}</p>
+
+                  <div className="guide-factors-grid">
+                    {guide.pricingFactorsSection.factors.map((fac) => (
+                      <article className="guide-factor-card" key={fac.title}>
+                        <span className="guide-factor-impact">{fac.impact}</span>
+                        <h3>{fac.title}</h3>
+                        <p>{fac.description}</p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              {guide.budgetTipsSection ? (
+                <div style={{ marginTop: 56 }} id="budget-planning">
+                  <p className="guide-kicker">{guide.budgetTipsSection.label}</p>
+                  <h2 className="guide-heading">{guide.budgetTipsSection.title}</h2>
+                  <p className="guide-lead">{guide.budgetTipsSection.subtitle}</p>
+
+                  <div className="guide-tips-grid">
+                    {guide.budgetTipsSection.tips.map((tip) => (
+                      <article className="guide-tip-card" key={tip.title}>
+                        <span className="guide-tip-num">{tip.num}</span>
+                        <div>
+                          <h3>{tip.title}</h3>
+                          <p>{tip.description}</p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
 
         {/* Genuine Customer Experiences */}
         <section className="guide-reviews-band" id="client-reviews">
@@ -510,7 +1047,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
                     <span className="guide-review-tag">{rev.tag}</span>
                   </div>
                   <div className="guide-review-body">
-                    <div className="guide-review-stars" aria-label="5 out of 5 stars">
+                    <div className="guide-review-stars" role="img" aria-label="5 out of 5 stars">
                       <i className="fas fa-star" />
                       <i className="fas fa-star" />
                       <i className="fas fa-star" />
@@ -547,7 +1084,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
 
             <div className="guide-studio-bar">
               <div className="guide-studio-item">
-                <strong>Visit Our Whitefield Studio</strong>
+                <strong>{guide.studioBarTitle ?? "Whitefield Experience Studio"}</strong>
                 <p>
                   Sy.no:207, 2nd floor, above ICICI bank, Palm Meadows, Ramagondanahalli,
                   Whitefield, Bengaluru, Karnataka 560066
@@ -604,29 +1141,48 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
         {/* Final Consultation Strip */}
         <section className="final-cta" style={{ background: "#faf7f2" }}>
           <div className="container">
-            <p className="section-label center">Whitefield Experience Centre &amp; Site Visits</p>
+            <p className="section-label center">
+              {guide.finalCtaLabel ?? "Whitefield Experience Centre & Site Visits"}
+            </p>
             <h2 className="section-title center">
-              Let&rsquo;s Plan Your Home&rsquo;s
-              <br />
-              Architecture &amp; Budget
+              {guide.finalCtaTitle ?? (
+                <>
+                  Let&rsquo;s Plan Your Home&rsquo;s
+                  <br />
+                  Architecture &amp; Budget
+                </>
+              )}
             </h2>
             <p className="section-subtitle center">
-              Meet our senior designers at Palm Meadows, Whitefield—or book an on-site floorplan
-              measurement anywhere across Bengaluru.
+              {guide.finalCtaSubtitle ??
+                "Meet our senior designers at Palm Meadows, Whitefield—or book an on-site floorplan measurement anywhere across Bengaluru."}
             </p>
             <div className="btn-group" style={{ justifyContent: "center" }}>
               <button type="button" className="guide-btn-gold" onClick={openConsultation}>
-                Book Consultation <i className="fas fa-arrow-right" />
+                {guide.heroCtaLabel ?? "Book Consultation"} <i className="fas fa-arrow-right" />
               </button>
+              {guide.whatsappCtaLabel ? (
+                <a
+                  href={buildWhatsAppUrl(guide.whatsappCtaMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="guide-btn-whatsapp-dark"
+                  data-track-location="guide_final_whatsapp"
+                >
+                  <i className="fab fa-whatsapp" aria-hidden="true" />
+                  <span>{guide.whatsappCtaLabel}</span>
+                </a>
+              ) : null}
               <Link href="/portfolio" className="btn-secondary">
                 Explore Completed Portfolio <i className="fas fa-arrow-right" />
               </Link>
             </div>
           </div>
         </section>
+      </main>
 
-        {/* Site Footer */}
-        <footer className="footer">
+      {/* Site Footer */}
+      <footer className="footer">
           <div className="footer-content">
             <div className="footer-logo">
               <img
@@ -648,7 +1204,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
             </div>
             <div className="footer-grid">
               <div className="footer-col">
-                <h4 className="footer-col-title">Services</h4>
+                <h2 className="footer-col-title">Services</h2>
                 <Link href="/">Home</Link>
                 <Link href="/about">About</Link>
                 <Link href="/services">Services</Link>
@@ -659,7 +1215,7 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
                 <Link href="/terms-of-service">Terms</Link>
               </div>
               <div className="footer-col">
-                <h4 className="footer-col-title">Collections</h4>
+                <h2 className="footer-col-title">Collections</h2>
                 <Link href="/veracasa">Veracasa</Link>
                 <Link href="/restly">Restly</Link>
                 <Link href="/aristo">Aristo</Link>
@@ -667,15 +1223,16 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
                 <Link href="/wardrobe-collections">Wardrobe Collections</Link>
               </div>
               <div className="footer-col">
-                <h4 className="footer-col-title">Bangalore Locations</h4>
+                <h2 className="footer-col-title">Bangalore Locations</h2>
                 <Link href="/luxury-interiors-bangalore">Luxury Interiors</Link>
                 <Link href="/interior-designers-in-whitefield">Whitefield</Link>
                 <Link href="/interior-designers-in-sarjapur-road">Sarjapur Road</Link>
                 <Link href="/interior-designers-in-electronic-city">Electronic City</Link>
                 <Link href="/interior-designers-in-north-bangalore">North Bangalore</Link>
+                <Link href="/interior-designers-in-banashankari">Banashankari</Link>
               </div>
               <div className="footer-col">
-                <h4 className="footer-col-title">Cost &amp; Design Guides</h4>
+                <h2 className="footer-col-title">Cost &amp; Design Guides</h2>
                 <Link href="/2bhk-interior-design-cost">2BHK Interior Cost</Link>
                 <Link href="/3bhk-interior-design-cost">3BHK Interior Cost</Link>
                 <Link href="/modular-kitchen-design-and-pricing">Kitchen Pricing</Link>
@@ -697,7 +1254,6 @@ export default function GuidePageClient({ guide }: GuidePageClientProps) {
         >
           <i className="fab fa-whatsapp" />
         </a>
-      </main>
 
       {lightboxImg ? (
         <div

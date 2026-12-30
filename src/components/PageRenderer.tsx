@@ -7,7 +7,7 @@ import {
   normalizeIndianPhone,
   type LeadAckData,
 } from "@/lib/leadConfig";
-import { trackLeadSubmission } from "@/lib/analytics";
+import { getAttributedPageUrl, trackLeadSubmission } from "@/lib/analytics";
 
 interface PageRendererProps {
   html: string;
@@ -230,6 +230,18 @@ export default function PageRenderer({
       }
     };
 
+    const handleFormInput = (e: Event) => {
+      const el = e.target as HTMLInputElement | HTMLSelectElement | null;
+      const form = el?.closest<HTMLFormElement>("#consultationForm");
+      if (!form || !el) return;
+      el.removeAttribute("aria-invalid");
+      const feedbackEl = form.querySelector<HTMLElement>("#formFeedback");
+      if (feedbackEl && !feedbackEl.hidden) {
+        feedbackEl.textContent = "";
+        feedbackEl.hidden = true;
+      }
+    };
+
     const handleFormSubmit = async (e: SubmitEvent) => {
       const form = e.target as HTMLFormElement | null;
       if (!form || form.id !== "consultationForm") return;
@@ -237,10 +249,19 @@ export default function PageRenderer({
 
       const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       const feedbackEl = form.querySelector<HTMLElement>("#formFeedback");
-      const setFeedback = (msg: string) => {
+      form.querySelectorAll<HTMLElement>("[aria-invalid]").forEach((node) => {
+        node.removeAttribute("aria-invalid");
+      });
+
+      const showFieldError = (fieldName: string, msg: string) => {
+        const field = form.querySelector<HTMLElement>(`[name="${fieldName}"]`);
+        if (field) {
+          field.setAttribute("aria-invalid", "true");
+          field.focus();
+        }
         if (feedbackEl) {
           feedbackEl.textContent = msg;
-          feedbackEl.hidden = !msg;
+          feedbackEl.hidden = false;
         }
       };
 
@@ -254,34 +275,35 @@ export default function PageRenderer({
       const startDate = String(fd.get("startDate") || "").trim();
       const website = String(fd.get("website") || "").trim();
       const confirmEmail = String(fd.get("_confirm_email") || "").trim();
+      const isHoneypot = Boolean(website || confirmEmail);
 
       if (name.length < 2) {
-        setFeedback("Please enter your full name.");
+        showFieldError("name", "Please enter your full name (minimum 2 characters).");
         return;
       }
       const normalizedPhone = normalizeIndianPhone(rawPhone);
       if (!normalizedPhone) {
-        setFeedback("Please enter a valid 10-digit Indian mobile number.");
+        showFieldError("phone", "Please enter a valid 10-digit Indian mobile number starting with 6–9.");
         return;
       }
       if (location.length < 2) {
-        setFeedback("Please enter your project location.");
+        showFieldError("location", "Please enter your project location in Bengaluru.");
         return;
       }
       if (!propertyType) {
-        setFeedback("Please select your property type.");
+        showFieldError("propertyType", "Please select your property type.");
         return;
       }
       if (!service) {
-        setFeedback("Please select the service required.");
+        showFieldError("service", "Please select the interior service you need.");
         return;
       }
       if (!budget) {
-        setFeedback("Please select your approximate project budget.");
+        showFieldError("budget", "Please select your approximate budget range.");
         return;
       }
       if (!startDate) {
-        setFeedback("Please select your expected project start date.");
+        showFieldError("startDate", "Please select your expected project start timeline.");
         return;
       }
 
@@ -292,7 +314,10 @@ export default function PageRenderer({
         submitBtn.disabled = true;
         submitBtn.textContent = "Submitting...";
       }
-      setFeedback("");
+      if (feedbackEl) {
+        feedbackEl.textContent = "";
+        feedbackEl.hidden = true;
+      }
 
       try {
         const res = await fetch("/api/lead", {
@@ -300,6 +325,7 @@ export default function PageRenderer({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             source: "enquiry_form",
+            formVariant: "standard_7",
             name,
             phone: normalizedPhone,
             location,
@@ -309,7 +335,7 @@ export default function PageRenderer({
             startDate,
             website,
             _confirm_email: confirmEmail,
-            pageUrl: window.location.href,
+            pageUrl: getAttributedPageUrl() || window.location.href,
           }),
         });
         const data = (await res.json().catch(() => null)) as {
@@ -319,7 +345,11 @@ export default function PageRenderer({
         } | null;
 
         if (!res.ok || !data?.ok) {
-          setFeedback(data?.error || "Unable to submit right now. Please try again.");
+          if (feedbackEl) {
+            feedbackEl.textContent =
+              data?.error || "Unable to submit right now. Please try again.";
+            feedbackEl.hidden = false;
+          }
           return;
         }
 
@@ -340,22 +370,27 @@ export default function PageRenderer({
           sessionStorage.setItem(LEAD_ACK_STORAGE_KEY, JSON.stringify(ack));
         } catch {}
 
-        trackLeadSubmission({
-          leadSource: "enquiry_form",
-          leadRef,
-          propertyType,
-          serviceRequired: service,
-          budgetRange: budget,
-          startTimeline: startDate,
-          location,
-        });
+        if (!isHoneypot) {
+          trackLeadSubmission({
+            leadSource: "enquiry_form",
+            formVariant: "standard_7",
+            leadRef,
+            propertyType,
+            serviceRequired: service,
+            budgetRange: budget,
+            startTimeline: startDate,
+            location,
+          });
+        }
 
         form.reset();
         router.push("/thank-you");
       } catch {
-        setFeedback(
-          "Network error while submitting. Please try again or call +91 9900091907."
-        );
+        if (feedbackEl) {
+          feedbackEl.textContent =
+            "Network error while submitting. Please try again or call +91 9900091907.";
+          feedbackEl.hidden = false;
+        }
       } finally {
         if (submitBtn) {
           delete submitBtn.dataset.submitting;
@@ -366,6 +401,8 @@ export default function PageRenderer({
     };
 
     container.addEventListener("click", handleClick);
+    container.addEventListener("input", handleFormInput);
+    container.addEventListener("change", handleFormInput);
     container.addEventListener("submit", handleFormSubmit);
     document.addEventListener("click", handleDocClickOutside);
     document.addEventListener("keydown", handleKeyDown);
@@ -473,22 +510,142 @@ export default function PageRenderer({
       };
     };
 
-    let cancelScrollRaf: (() => void) | undefined;
-    let retryTimer: ReturnType<typeof setTimeout> | null = null;
-    const tryRun = (attempt = 0) => {
-      const w = window as unknown as Record<string, unknown>;
-      if ((w.Swiper && w.GLightbox) || attempt >= 15) {
-        cancelScrollRaf = runScripts();
-      } else {
-        retryTimer = setTimeout(() => tryRun(attempt + 1), 40);
+    const loadAssetOnce = (
+      tag: "link" | "script",
+      attrs: Record<string, string>
+    ): Promise<void> =>
+      new Promise((resolve) => {
+        const keyAttr = tag === "link" ? "href" : "src";
+        const keyVal = attrs[keyAttr];
+        if (document.querySelector(`${tag}[${keyAttr}="${keyVal}"]`)) {
+          resolve();
+          return;
+        }
+        const el = document.createElement(tag);
+        Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+        el.onload = () => resolve();
+        el.onerror = () => resolve();
+        document.head.appendChild(el);
+      });
+
+    const loadSwiperOnDemand = () => {
+      const swiperRoot = container.querySelector<HTMLElement>("#testimonialSwiper, .swiper");
+      if (!swiperRoot) return () => {};
+      let started = false;
+      const boot = async () => {
+        if (started || !swiperRoot.isConnected) return;
+        started = true;
+        await Promise.all([
+          loadAssetOnce("link", {
+            rel: "stylesheet",
+            href: "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css",
+          }),
+          loadAssetOnce("script", {
+            src: "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js",
+            async: "true",
+          }),
+        ]);
+        if (!swiperRoot.isConnected) return;
+        const w = window as unknown as {
+          Swiper?: new (sel: string | HTMLElement, opts: Record<string, unknown>) => unknown;
+        };
+        const hasSwiper = (swiperRoot as unknown as { swiper?: unknown }).swiper;
+        if (w.Swiper && !hasSwiper) {
+          new w.Swiper(swiperRoot, {
+            slidesPerView: 1,
+            centeredSlides: true,
+            loop: true,
+            autoplay: { delay: 5000, disableOnInteraction: false },
+            pagination: { el: ".swiper-pagination", clickable: true },
+            speed: 800,
+          });
+        }
+      };
+
+      let observer: IntersectionObserver | null = null;
+      if ("IntersectionObserver" in window) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              observer?.disconnect();
+              void boot();
+            }
+          },
+          { rootMargin: "500px 0px" }
+        );
+        observer.observe(swiperRoot);
       }
+      const fallbackTimer = setTimeout(() => {
+        observer?.disconnect();
+        void boot();
+      }, 3800);
+
+      return () => {
+        observer?.disconnect();
+        clearTimeout(fallbackTimer);
+      };
     };
-    tryRun();
+
+    const loadGlightboxOnDemand = () => {
+      const ZOOMABLE_SEL =
+        ".gallery-item img, .gallery-card img, .material-item .material-img, .service-detail-image img, .project-card img, .about-image img, .about-story-image img, .collection-card img, .glightbox";
+      if (!container.querySelector(ZOOMABLE_SEL)) return () => {};
+      let glLoaded = false;
+      let loadingPromise: Promise<void> | null = null;
+
+      const ensureLoaded = () => {
+        if (glLoaded) return Promise.resolve();
+        if (loadingPromise) return loadingPromise;
+        loadingPromise = Promise.all([
+          loadAssetOnce("link", {
+            rel: "stylesheet",
+            href: "https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css",
+          }),
+          loadAssetOnce("script", {
+            src: "https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js",
+            async: "true",
+          }),
+        ]).then(() => {
+          glLoaded = true;
+        });
+        return loadingPromise;
+      };
+
+      const onCaptureClick = (ev: MouseEvent) => {
+        const w = window as unknown as { GLightbox?: unknown };
+        if (w.GLightbox) return;
+        const target = ev.target as HTMLElement | null;
+        const img = target?.closest(ZOOMABLE_SEL) as HTMLElement | null;
+        if (!img) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        void ensureLoaded().then(() => {
+          if (img.isConnected) img.click();
+        });
+      };
+
+      container.addEventListener("click", onCaptureClick, true);
+      const idleTimer = setTimeout(() => {
+        void ensureLoaded();
+      }, 3600);
+
+      return () => {
+        container.removeEventListener("click", onCaptureClick, true);
+        clearTimeout(idleTimer);
+      };
+    };
+
+    const cancelScrollRaf = runScripts();
+    const cancelSwiperLazy = loadSwiperOnDemand();
+    const cancelGlightboxLazy = loadGlightboxOnDemand();
 
     return () => {
       cancelScrollRaf?.();
-      if (retryTimer) clearTimeout(retryTimer);
+      cancelSwiperLazy();
+      cancelGlightboxLazy();
       container.removeEventListener("click", handleClick);
+      container.removeEventListener("input", handleFormInput);
+      container.removeEventListener("change", handleFormInput);
       container.removeEventListener("submit", handleFormSubmit);
       document.removeEventListener("click", handleDocClickOutside);
       document.removeEventListener("keydown", handleKeyDown);

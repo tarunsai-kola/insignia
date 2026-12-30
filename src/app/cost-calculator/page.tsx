@@ -1,34 +1,23 @@
-"use client";
-
-import React, { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import React from "react";
 import Link from "next/link";
-import { CostCalculatorForm, type CalcType } from "@/components/CostCalculatorModal";
+import { CostCalculatorForm } from "@/components/CostCalculatorModal";
 
-function CostCalculatorPageInner() {
-  const searchParams = useSearchParams();
-  const rawType = searchParams.get("type");
-  const initialType: CalcType =
-    rawType === "kitchen" || rawType === "wardrobe" ? rawType : "home";
-
+export default function CostCalculatorPage() {
   return (
-    <main className="cc-standalone-page">
+    <main id="main-content" className="cc-standalone-page">
       <div className="cc-standalone-top">
+        <nav className="seo-breadcrumb" aria-label="Breadcrumb" style={{ marginBottom: "8px" }}>
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Cost Calculator</span>
+        </nav>
         <Link href="/" className="cc-back-home">
           &larr; Back to Insignia Living
         </Link>
       </div>
       <div className="cc-standalone-card">
-        <CostCalculatorForm initialType={initialType} />
+        <CostCalculatorForm initialType="home" syncTypeFromUrl headingAs="h1" />
       </div>
     </main>
-  );
-}
-
-export default function CostCalculatorPage() {
-  return (
-    <Suspense fallback={<div style={{ minHeight: "100vh", background: "#f5efe6" }} />}>
-      <CostCalculatorPageInner />
-    </Suspense>
   );
 }

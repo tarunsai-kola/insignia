@@ -3,6 +3,7 @@ export type GuideSlug =
   | "interior-designers-in-sarjapur-road"
   | "interior-designers-in-electronic-city"
   | "interior-designers-in-north-bangalore"
+  | "interior-designers-in-banashankari"
   | "2bhk-interior-design-cost"
   | "3bhk-interior-design-cost"
   | "modular-kitchen-design-and-pricing"
@@ -89,6 +90,118 @@ export interface GuidePageData {
   reviews: ClientReviewItem[];
   faqs: FaqItem[];
   relatedSlugs: GuideSlug[];
+  heroCtaLabel?: string;
+  whatsappCtaLabel?: string;
+  whatsappCtaMessage?: string;
+  studioSection?: {
+    label: string;
+    title: string;
+    subtitle: string;
+    studioName: string;
+    address: string;
+    landmark: string;
+    hours: string;
+    mapEmbedUrl: string;
+    mapDirectionsUrl: string;
+    experienceHighlights: string[];
+  };
+  serviceLinksSection?: {
+    label: string;
+    title: string;
+    subtitle: string;
+    links: Array<{
+      category: string;
+      title: string;
+      description: string;
+      href: string;
+    }>;
+  };
+  pricingGuideLinks?: Array<{
+    label: string;
+    href: string;
+  }>;
+  scopeClarification?: {
+    label: string;
+    title: string;
+    subtitle: string;
+    inBadge?: string;
+    outBadge?: string;
+    inScopeTitle: string;
+    inScopeItems: string[];
+    outOfScopeTitle: string;
+    outOfScopeItems: string[];
+  };
+  defaultBhk?: "1 BHK" | "2 BHK" | "3 BHK" | "4 BHK" | "4+ BHK / Villa";
+  directAnswerBox?: {
+    label: string;
+    question: string;
+    summary: string;
+    calculatorSummary: string;
+  };
+  breakdownCaption?: string;
+  breakdownTotals?: CostBreakdownRow;
+  calculatorIntegration?: {
+    heading: string;
+    description: string;
+    ctaLabel: string;
+    standaloneLabel: string;
+    standaloneHref: string;
+    metrics: Array<{
+      label: string;
+      essential: string;
+      signature: string;
+      italian: string;
+    }>;
+  };
+  materialComparisonSection?: {
+    label: string;
+    title: string;
+    subtitle: string;
+    caption: string;
+    rows: Array<{
+      element: string;
+      essential: string;
+      signature: string;
+      italian: string;
+      notes: string;
+    }>;
+  };
+  pricingFactorsSection?: {
+    label: string;
+    title: string;
+    subtitle: string;
+    factors: Array<{
+      title: string;
+      impact: string;
+      description: string;
+    }>;
+  };
+  budgetTipsSection?: {
+    label: string;
+    title: string;
+    subtitle: string;
+    tips: Array<{
+      num: string;
+      title: string;
+      description: string;
+    }>;
+  };
+  consultationSection?: {
+    label: string;
+    title: string;
+    subtitle: string;
+    coverageHeading: string;
+    coverageAreas: string[];
+    processTitle: string;
+    processSteps: string[];
+    studioAccessTitle: string;
+    studioAccessNote: string;
+    bookCtaLabel: string;
+  };
+  studioBarTitle?: string;
+  finalCtaLabel?: string;
+  finalCtaTitle?: string;
+  finalCtaSubtitle?: string;
 }
 
 export const GUIDE_SLUGS: GuideSlug[] = [
@@ -96,6 +209,7 @@ export const GUIDE_SLUGS: GuideSlug[] = [
   "interior-designers-in-sarjapur-road",
   "interior-designers-in-electronic-city",
   "interior-designers-in-north-bangalore",
+  "interior-designers-in-banashankari",
   "2bhk-interior-design-cost",
   "3bhk-interior-design-cost",
   "modular-kitchen-design-and-pricing",
@@ -107,55 +221,114 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "interior-designers-in-whitefield",
     category: "location",
     navTitle: "Interior Designers in Whitefield",
-    metaTitle: "Luxury Home Interiors Whitefield | Interior Designers | Insignia Living",
+    metaTitle: "Interior Designers in Whitefield, Bangalore | Insignia Living",
     metaDescription:
-      "Bespoke luxury interior designers in Whitefield, Bangalore. Visit our Palm Meadows Experience Centre for luxury villa interiors, premium apartment interiors, Italian modular kitchens, and custom wardrobes.",
-    heroEyebrow: "Whitefield Experience Studio · East Bangalore",
-    heroTitle: "Interior Designers in Whitefield",
+      "Explore home interiors, modular kitchens and custom wardrobes in Whitefield, Bangalore. View completed projects and visit our experience studio.",
+    heroEyebrow: "Whitefield Experience Studio · Palm Meadows, Ramagondanahalli",
+    heroTitle: "Interior Designers in Whitefield, Bangalore",
     heroSubtitle:
-      "Architectural turnkey interiors, Italian-inspired modular kitchens, and custom wardrobe systems engineered steps from Palm Meadows, Varthur, and ITPL.",
+      "Turnkey home interiors in Whitefield, custom wardrobes, and modular kitchen design engineered for apartments and villas near ITPL, Varthur, and Brookefield—from our Palm Meadows experience studio.",
     heroImage: "/hero/hero-1.webp",
+    heroCtaLabel: "Book a Studio Visit",
+    whatsappCtaLabel: "WhatsApp Consultation",
+    whatsappCtaMessage:
+      "Hi Insignia Living, I would like to book a Whitefield studio visit and discuss home interiors in Whitefield, Bangalore.",
     calculatorType: "home",
     quickStats: [
-      { value: "5 mins", label: "From Varthur & ITPL" },
-      { value: "45 Days*", label: "Modular Turnkey Target" },
-      { value: "₹1,850+", label: "Avg. Rate / Sq.Ft." },
-      { value: "15+ Yrs", label: "Industry Exposure" },
+      { value: "₹9.5L+", label: "2BHK Turnkey From" },
+      { value: "₹14.0L+", label: "3BHK Turnkey From" },
+      { value: "45 Days*", label: "Factory Turnkey Target" },
+      { value: "10AM–7PM", label: "Palm Meadows Studio" },
     ],
     introLabel: "Whitefield Architectural Practice",
-    introTitle: "Tailored for Whitefield Residences, Sky Decks & Courtyard Villas",
+    introTitle: "Home Interiors in Whitefield Built Around Local Apartments & Villas",
     introParagraphs: [
-      "Anchored directly at Palm Meadows along Ramagondanahalli Main Road, our Whitefield design studio serves homeowners looking for luxury interior designers in Whitefield across Prestige Lakeside Habitat, Prestige Shantiniketan, Sobha Windsor, Brigade Cosmopolis, and Adarsh Palm Meadows. Because our senior designers and project engineers work minutes from your site, measurements, civil electrical checks, and material sign-offs happen without commuting friction.",
-      "From premium apartment interiors and luxury villa interiors in Whitefield to Italian modular kitchens and custom wardrobe systems, cabinetry is precision-machined inside our in-house Bangalore factory using calibrated edge-banding, boiling-water-proof (BWP 710) ply in wet zones, Aristo slimline aluminum profiles, and Blum soft-close hardware—resulting in millimeter alignment even against uneven builder walls.",
+      "Anchored at Palm Meadows along Ramagondanahalli Main Road, our Whitefield design studio serves homeowners looking for interior designers in Whitefield as well as nearby Varthur, Kadugodi, Brookefield, Hope Farm, and neighbourhoods around ITPL. Working directly with interior designers near ITPL means laser floorplan measurements, electrical routing reviews, and material sign-offs stay quick and stress-free across societies such as Prestige Lakeside Habitat, Brigade Cosmopolis, Prestige Shantiniketan, Sobha Windsor, and Adarsh Palm Meadows.",
+      "Every high-rise flat and gated villa along East Bangalore's corridor brings specific site demands—from strict society work permits and service-lift sizing to lake-belt humidity around sinks and utility balconies. As modular kitchen designers in Whitefield and custom wardrobe specialists, we manufacture cabinetry in-house using BWP IS:710 marine ply in wet zones, calibrated HDHMR shutters, Aristo slimline aluminium profiles, and Blum or Hettich hardware to deliver lasting luxury interiors in Whitefield.",
     ],
     highlights: [
       {
+        icon: "fa-building",
+        title: "Apartment Interiors in Whitefield",
+        description:
+          "Space-efficient layouts for 2BHK and 3BHK towers—handling gated society permits, noise schedules, wet-utility kitchen zoning, and concealed ceiling electricals.",
+      },
+      {
+        icon: "fa-utensils",
+        title: "Modular Kitchens & Wardrobes",
+        description:
+          "Custom L-shaped, parallel, and island kitchens paired with full-height hinged or Aristo sliding glass wardrobes engineered for East Bangalore lake-belt humidity.",
+      },
+      {
+        icon: "fa-home",
+        title: "Gated Villa Planning",
+        description:
+          "Double-height living media walls, dry/wet kitchen segregation, master walk-in closets, and natural veneer suites tailored for independent and courtyard villas.",
+      },
+      {
         icon: "fa-map-marker-alt",
-        title: "Palm Meadows Studio Access",
+        title: "Palm Meadows Experience Studio",
         description:
-          "Inspect live fluted oak veneers, Veracasa modular islands, Pietra Grey quartz, and Aristo glass partitions right at our Whitefield showroom before finalizing a rupee.",
-      },
-      {
-        icon: "fa-industry",
-        title: "Controlled Factory Execution",
-        description:
-          "Precision cutting, pressing, and lacquering finish inside our controlled Bengaluru facility—minimizing society noise and supporting predictable 45-day* apartment installations.",
-      },
-      {
-        icon: "fa-layer-group",
-        title: "Apartment Society Compliance",
-        description:
-          "Dedicated site supervisors handle gated community work permits, service elevator scheduling, acoustic insulation, and zero-damage lobby protection across Whitefield.",
-      },
-      {
-        icon: "fa-shield-alt",
-        title: "Documented Warranty Support",
-        description:
-          "Built with moisture-resistant core boards suited to East Bangalore lake-belt humidity, documented BOQ specs, and manufacturer-backed hardware warranty support.",
+          "Compare full Veracasa modular units, Aristo aluminium wardrobe sections, quartz surfaces, and Blum hardware firsthand above ICICI Bank in Ramagondanahalli.",
       },
     ],
+    studioSection: {
+      label: "Whitefield Experience Studio",
+      title: "Visit Our Showroom at Palm Meadows, Ramagondanahalli",
+      subtitle:
+        "Review real shutter finishes, edge-banding profiles, and space layouts in person before finalising your quotation—easy access from ITPL, Varthur, Hope Farm, Brookefield, and Kadugodi.",
+      studioName: "Insignia Living Whitefield Experience Studio",
+      address:
+        "Sy.no:207, 2nd floor, above ICICI bank, Palm Meadows, Ramagondanahalli, Whitefield, Bengaluru, Karnataka 560066",
+      landmark: "Above ICICI Bank on Ramagondanahalli Main Road, Palm Meadows",
+      hours: "Monday – Saturday: 10:00 AM – 7:00 PM IST",
+      mapEmbedUrl: "https://maps.google.com/maps?q=12.9569,77.7454&z=16&output=embed",
+      mapDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=12.9569,77.7454",
+      experienceHighlights: [
+        "Live Veracasa modular kitchen assemblies & corner hardware demonstrations",
+        "Aristo slimline aluminium, fluted glass & tinted wardrobe door systems",
+        "Calibrated BWP IS:710 plywood, HDHMR, matte PU & veneer swatch library",
+        "One-on-one floorplan review and itemised BOQ estimate session",
+      ],
+    },
+    serviceLinksSection: {
+      label: "Local Services & Collections",
+      title: "Modular Kitchen, Wardrobe & Villa Interior Capabilities",
+      subtitle:
+        "Explore dedicated pages for custom cabinetry, complete villa execution, and verified Bangalore project photography.",
+      links: [
+        {
+          category: "Modular Kitchens",
+          title: "Modular Kitchens in Bangalore",
+          description:
+            "L-shaped, parallel, and island kitchens with BWP 710 wet-zone carcasses, quartz tops, and German soft-close channels.",
+          href: "/modular-kitchens-bangalore",
+        },
+        {
+          category: "Custom Storage",
+          title: "Wardrobes & Walk-In Closets",
+          description:
+            "Floor-to-ceiling hinged shutters, Aristo aluminium glass sliders, and sensor-lit dressing consoles.",
+          href: "/wardrobes-bangalore",
+        },
+        {
+          category: "Villa Turnkey",
+          title: "Luxury Villa Interiors",
+          description:
+            "Architectural living rooms, dry/wet kitchen separation, and custom veneer bedrooms for gated villas.",
+          href: "/luxury-villa-interiors-bangalore",
+        },
+        {
+          category: "Full Scope & Work",
+          title: "All Services & Portfolio",
+          description:
+            "Inspect completed Whitefield and Bangalore residences alongside civil, lighting, and turnkey scope details.",
+          href: "/portfolio",
+        },
+      ],
+    },
     projectsLabel: "Executed Nearby",
-    projectsTitle: "Recent Whitefield Project Case Studies",
+    projectsTitle: "Completed Residences in Whitefield & Varthur",
     projectsSubtitle:
       "Actual floorplan briefs, material palettes, and turnkey execution timelines delivered for East Bangalore homeowners.",
     projects: [
@@ -193,57 +366,63 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
         materials: ["BWP 710 Marine Ply", "Charcoal Matte Acrylic", "Soft-Close Tandem Drawers", "Warm 3000K LED Strips"],
       },
     ],
-    pricingLabel: "Transparent Estimates",
-    pricingTitle: "Interior Design Pricing in Whitefield",
+    pricingLabel: "Verified 2BHK & 3BHK Benchmarks",
+    pricingTitle: "2BHK & 3BHK Interior Design Pricing in Whitefield",
     pricingSubtitle:
-      "Honest itemised packages calibrated to Whitefield apartment and villa layouts—with zero hidden carpentry markups.",
+      "Consistent with our published Bangalore 2BHK (₹9.5L–₹26.8L) and 3BHK (₹14.0L–₹40.7L) pricing guides—with clear BOQ specifications and zero hidden charges.",
+    pricingGuideLinks: [
+      { label: "Detailed 2BHK Interior Cost Guide", href: "/2bhk-interior-design-cost" },
+      { label: "Detailed 3BHK Interior Cost Guide", href: "/3bhk-interior-design-cost" },
+      { label: "Modular Kitchen Pricing Guide", href: "/modular-kitchen-design-and-pricing" },
+      { label: "Explore Turnkey Services", href: "/services" },
+    ],
     pricingTiers: [
       {
         id: "essential",
         name: "Essential Whitefield",
-        priceRange: "₹9.5L – ₹16.5L",
-        rateNote: "Typical 2BHK–3BHK Essential Scope",
-        idealFor: "2BHK & compact 3BHK investment or first-time residences across Whitefield & Varthur.",
+        priceRange: "₹9.5L – ₹22.0L",
+        rateNote: "2BHK: ₹9.5L–₹14.5L · 3BHK: ₹14.0L–₹22.0L",
+        idealFor: "2BHK & 3BHK apartments across Whitefield, Varthur & Kadugodi needing durable factory finishes.",
         inclusions: [
-          "HDHMR & BWP 710 ply kitchen + basic cabinetry",
-          "Rehau & Merino high-pressure textured laminates",
-          "Hettich soft-close hinges & cutlery tandem drawers",
-          "Master & guest bedroom wardrobes + foyer shoe unit",
-          "Standard false ceiling in living & dining + basic painting",
+          "HDHMR & BWP 710 marine ply kitchen + full-height wardrobes with lofts",
+          "Textured high-pressure laminates (Rehau / Merino) with PUR edge-banding",
+          "Hettich soft-close hinges, cutlery tray & tandem drawer hardware",
+          "Living TV console, entryway foyer shoe cabinet & LED lighting setup",
+          "Living & dining perimeter POP ceiling, 2-coat painting & warranty support",
         ],
       },
       {
         id: "signature",
         name: "Signature Luxury",
         badge: "Most Chosen in Whitefield",
-        priceRange: "₹18.5L – ₹30.8L",
-        rateNote: "Full-Home 3BHK Signature Turnkey",
-        idealFor: "End-user families in Prestige Lakeside, Shantiniketan, Sobha Windsor & Cosmopolis.",
+        priceRange: "₹13.3L – ₹30.8L",
+        rateNote: "2BHK: ₹13.3L–₹20.3L · 3BHK: ₹19.6L–₹30.8L",
+        idealFor: "End-user families in Prestige Lakeside Habitat, Shantiniketan, Sobha Windsor & Brookefield.",
         inclusions: [
-          "Veracasa fluted laminate/acrylic kitchen with quartz island",
-          "Full-height Aristo aluminium sliding/glass wardrobes",
-          "CNC fluted walnut TV unit, foyer console & pooja enclosure",
-          "Architectural profile lighting, cove dimming & Royal Play textures",
-          "Blum Legrabox drawers + dedicated Whitefield site engineer",
+          "Veracasa fluted laminate / matte acrylic kitchen with quartz island or tall unit",
+          "Aristo slimline aluminium & fluted glass master wardrobe doors",
+          "CNC fluted walnut TV wall, backlit pooja enclosure & study desk joinery",
+          "Architectural profile strips, cove dimming & decorative wall finishes",
+          "Blum / Hettich soft-close hardware across kitchen and bedrooms",
         ],
       },
       {
         id: "italian",
         name: "Bespoke Italian",
-        priceRange: "₹32.0L – ₹68.0L+",
-        rateNote: "4BHK Penthouses & Gated Villas",
-        idealFor: "Palm Meadows villas & penthouses seeking European millwork and natural stone slabs.",
+        priceRange: "₹17.6L – ₹40.7L+",
+        rateNote: "2BHK: ₹17.6L–₹26.8L · 3BHK: ₹25.9L–₹40.7L+",
+        idealFor: "Large 3BHKs, penthouses & villas in Palm Meadows or Hope Farm seeking veneer and monolithic stone.",
         inclusions: [
-          "Hand-matched natural walnut veneers & multi-coat Italian PU lacquer",
-          "Bookmatched marble TV monoliths & monolithic kitchen islands",
-          "Walk-in closets with leather accessory drawers & tinted bronze glass",
-          "Integrated automation dimmers, veneer ceilings & concealed doors",
-          "Dedicated principal architect & single-point white-glove handover",
+          "Bookmatched natural veneers, G-profile handleless doors & multi-coat matte PU",
+          "Stone-clad living TV monoliths & island kitchen architecture",
+          "Custom walk-in wardrobes with tinted glass & organised accessory drawers",
+          "Concealed lighting scenes, bespoke dining joinery & upholstered headboards",
+          "Senior design lead & coordinated white-glove turnkey handover",
         ],
       },
     ],
-    breakdownTitle: "Typical Whitefield Cost Breakdown by Zone",
-    breakdownSubtitle: "Indicative room allocation for a 1,800 sq.ft. 3BHK residence in Whitefield.",
+    breakdownTitle: "Room-by-Room Whitefield Allocation Guide",
+    breakdownSubtitle: "Indicative room split for a typical 1,800 sq.ft. 3BHK home in Whitefield (2BHK packages scale proportionally from ₹9.5L).",
     costBreakdown: [
       {
         zone: "Modular Kitchen + Utility Tall Unit",
@@ -282,8 +461,8 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
       },
     ],
     reviewsLabel: "Verified Client Feedback",
-    reviewsTitle: "What Whitefield & East Bangalore Families Say",
-    reviewsSubtitle: "Unedited feedback paired with real Insignia Living by FDC handover photographs.",
+    reviewsTitle: "What Homeowners Across Bengaluru Say",
+    reviewsSubtitle: "Genuine client testimonials paired with real Insignia Living by FDC handover photography.",
     reviews: [
       {
         author: "Nikhil Naik",
@@ -312,30 +491,50 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     ],
     faqs: [
       {
-        question: "Can we visit an Insignia Living studio in Whitefield before booking?",
+        question: "Where is the Insignia Living Whitefield Experience Studio located and when is it open?",
         answer:
-          "Yes. Our Whitefield Experience Studio is located at Sy.No: 207, 2nd Floor, above ICICI Bank, Palm Meadows, Ramagondanahalli, Whitefield. You can inspect full kitchen modules, Aristo glass shutters, wood veneers, and hardware finishes in person.",
+          "Our Whitefield Experience Studio is located at Sy.no:207, 2nd floor, above ICICI bank, Palm Meadows, Ramagondanahalli, Whitefield, Bengaluru 560066. It is open Monday to Saturday from 10:00 AM to 7:00 PM IST, within easy reach of ITPL, Varthur, Hope Farm Junction, Brookefield, and Kadugodi.",
       },
       {
-        question: "How long does a complete 3BHK interior project take in Whitefield?",
+        question: "How much do 2BHK and 3BHK home interiors in Whitefield typically cost?",
         answer:
-          "Design & 3D material freeze typically takes 2–3 weeks, followed by 45 days for precision factory production and site installation inside gated societies like Prestige Lakeside Habitat or Brigade Cosmopolis.",
+          "Verified full-home turnkey budgets for 2BHK flats in Whitefield start around ₹9.5L–₹14.5L (Essential) and ₹13.3L–₹20.3L (Signature Luxury). Typical 3BHK apartment interiors range from ₹14.0L–₹22.0L (Essential) to ₹19.6L–₹30.8L (Signature Luxury), depending on kitchen size, wardrobe count, veneers, and ceiling work.",
       },
       {
-        question: "Do your quotes include society painting, electrical modifications, and deep cleaning?",
+        question: "What should homeowners compare when choosing the best interior designers in Whitefield?",
         answer:
-          "Yes. Our turnkey estimates cover electrical point shifting, architectural false ceiling, wall panelling, lighting installation, appliance integration, and final deep cleaning prior to key handover.",
+          "Look past 3D renders and compare completed Whitefield project photographs, line-by-line BOQ board grades (such as IS:710 BWP marine ply in wet kitchen zones vs HDHMR), edge-banding quality, branded Blum or Hettich hardware specs, and whether cabinetry is factory-finished with clear handover schedules.",
       },
       {
-        question: "What plywood grade is best for Whitefield kitchen wet areas?",
+        question: "Which areas around Whitefield and ITPL does your team serve?",
         answer:
-          "We specify BWP IS:710 calibrated marine plywood around sinks, dishwashers, and wet utility balconies combined with HDHMR high-density boards for crisp routed shutter profiles in dry zones.",
+          "From our Ramagondanahalli studio near Palm Meadows, our design and site-engineering teams serve residences across Whitefield, ITPL, Varthur, Kadugodi, Brookefield, and Hope Farm—making on-site laser measurements and weekly progress checks convenient.",
+      },
+      {
+        question: "What plywood and finishes work best for Whitefield apartments and lake-belt humidity?",
+        answer:
+          "We pair BWP IS:710 boiling-water-proof marine plywood around kitchen sinks, dishwashers, and wet utility balconies with calibrated HDHMR boards for crisp, warp-resistant wardrobe and tall-unit shutters, sealed cleanly via automated edge-banding.",
+      },
+      {
+        question: "Do you handle custom modular kitchens and Aristo sliding wardrobes?",
+        answer:
+          "Yes. As dedicated modular kitchen designers in Whitefield and Aristo wardrobe partners, we design L-shaped, parallel, U-shaped, and island kitchens alongside hinged, sliding, and tinted fluted-glass wardrobe systems tailored to each room's dimensions.",
+      },
+      {
+        question: "How long does apartment or villa interior execution take in Whitefield?",
+        answer:
+          "Design development and material freeze typically take 2–3 weeks. Once drawings are approved, factory production and on-site installation generally target around 45 days for standard apartment scopes inside gated societies, with extended schedules clearly outlined upfront for large villas.",
+      },
+      {
+        question: "Are gated society approvals, false ceilings, electrical shifting, and deep cleaning included?",
+        answer:
+          "Yes. Our turnkey project team coordinates gated society work permits and service-lift guidelines, alongside gypsum false ceilings, lighting installation, minor electrical point shifting, painting, and final handover cleaning as specified in your signed BOQ.",
       },
     ],
     relatedSlugs: [
+      "2bhk-interior-design-cost",
       "3bhk-interior-design-cost",
       "modular-kitchen-design-and-pricing",
-      "luxury-villa-interior-design",
       "interior-designers-in-sarjapur-road",
     ],
   },
@@ -346,7 +545,7 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     navTitle: "Interior Designers in Sarjapur Road",
     metaTitle: "Premium Interior Designers Sarjapur Road | Insignia Living",
     metaDescription:
-      "Turnkey residential interior designers in Sarjapur Road, Harlur, and Dommasandra. Bespoke villa & apartment case studies, transparent budget ranges, and verified client testimonials.",
+      "Turnkey residential interior designers in Sarjapur Road, Harlur & Dommasandra. Explore villa & apartment projects, transparent costs & book studio visits.",
     heroEyebrow: "Sarjapur Road · Harlur · Dommasandra Corridor",
     heroTitle: "Interior Designers in Sarjapur Road",
     heroSubtitle:
@@ -434,6 +633,12 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     pricingTitle: "Sarjapur Road Interior Design Packages",
     pricingSubtitle:
       "Clear turnkey pricing aligned with Sarjapur Road 2BHK, 3BHK, and gated villa carpet areas.",
+    pricingGuideLinks: [
+      { label: "Luxury Villa Interiors", href: "/luxury-villa-interiors-bangalore" },
+      { label: "Villa Cost Guide", href: "/luxury-villa-interior-design" },
+      { label: "3BHK Interior Cost", href: "/3bhk-interior-design-cost" },
+      { label: "Sarjapur Cost Calculator", href: "/cost-calculator?type=home" },
+    ],
     pricingTiers: [
       {
         id: "essential",
@@ -569,9 +774,9 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "interior-designers-in-electronic-city",
     category: "location",
     navTitle: "Interior Designers in Electronic City",
-    metaTitle: "Interior Designers in Electronic City Bangalore | Insignia Living",
+    metaTitle: "Interior Designers in Electronic City | Insignia Living",
     metaDescription:
-      "Trusted interior designers in Electronic City Phase 1 & Phase 2. Ergonomic tech-home layouts, compact smart kitchens, transparent 2BHK/3BHK cost guides, and genuine homeowner reviews.",
+      "Residential interior designers in Electronic City Phase 1 & 2. Custom smart kitchens, wardrobes, 2BHK & 3BHK interior packages and turnkey handover support.",
     heroEyebrow: "Electronic City Phase 1 · Phase 2 · Neeladri",
     heroTitle: "Interior Designers in Electronic City",
     heroSubtitle:
@@ -659,6 +864,12 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     pricingTitle: "Interior Design Costs in Electronic City",
     pricingSubtitle:
       "Clear turnkey packages calibrated to 2BHK and 3BHK carpet areas in South Bengaluru.",
+    pricingGuideLinks: [
+      { label: "2BHK Cost Guide", href: "/2bhk-interior-design-cost" },
+      { label: "3BHK Cost Guide", href: "/3bhk-interior-design-cost" },
+      { label: "Kitchen Design & Pricing", href: "/modular-kitchen-design-and-pricing" },
+      { label: "Electronic City Calculator", href: "/cost-calculator?type=home" },
+    ],
     pricingTiers: [
       {
         id: "essential",
@@ -794,176 +1005,268 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "interior-designers-in-north-bangalore",
     category: "location",
     navTitle: "Interior Designers in North Bangalore",
-    metaTitle: "Interior Designers in North Bangalore | Hebbal, Yelahanka & Devanahalli",
+    metaTitle: "Interior Designers in North Bangalore | Insignia Living",
     metaDescription:
-      "Bespoke interior design in North Bangalore across Hebbal, Jakkur, Yelahanka, and Devanahalli. Architectural villas, lake-view apartments, transparent costing, and client stories.",
-    heroEyebrow: "Hebbal · Jakkur · Yelahanka · Devanahalli",
+      "Residential interior designers in North Bangalore for Hebbal, Jakkur and Yelahanka homes and villas. Explore SNN Clermont interiors, kitchens & wardrobes.",
+    heroEyebrow: "Hebbal · Jakkur · Yelahanka · Sahakar Nagar",
     heroTitle: "Interior Designers in North Bangalore",
     heroSubtitle:
-      "Monolithic kitchens, double-height wood ceilings, and calm architectural residences for L&T Raintree Boulevard, Century Ethos, and Airport Corridor villas.",
-    heroImage: "/images/eu.webp",
+      "Turnkey residential home interiors in North Bangalore, custom modular kitchens, wardrobes, and villa interior fit-outs delivered after builder handover across Hebbal, Jakkur, and Yelahanka.",
+    heroImage: "/portfolio-galleries/snn-clermont/thumb/01.webp",
+    heroCtaLabel: "Book Home Consultation",
+    whatsappCtaLabel: "WhatsApp Consultation",
+    whatsappCtaMessage:
+      "Hi Insignia Living, I am looking for residential interior designers in North Bangalore for my apartment or villa after handover.",
     calculatorType: "home",
     quickStats: [
-      { value: "2,200–6K+", label: "Typical North Blr Sizes" },
-      { value: "Italian PU", label: "Signature Millwork Standard" },
-      { value: "50–65d", label: "Full Residence Timeline" },
-      { value: "15+ Yrs", label: "Industry Exposure" },
+      { value: "SNN Clermont", label: "Completed Hebbal Project" },
+      { value: "₹14.0L+", label: "3BHK Interior Turnkey" },
+      { value: "45–60d", label: "Factory Execution Target" },
+      { value: "BWP 710", label: "Wet-Zone Core Standard" },
     ],
-    introLabel: "North Bengaluru Architecture",
-    introTitle: "Proportioned Luxury for Hebbal Sky Apartments & Yelahanka Estates",
+    introLabel: "Residential Interior Fit-Out Practice",
+    introTitle: "Home & Villa Interiors in North Bangalore After Builder Handover",
     introParagraphs: [
-      "North Bangalore residences along Hebbal Lake, Jakkur, Yelahanka, and Devanahalli stand out for generous ceiling heights, expansive balconies, and lower urban density—from Century Ethos and L&T Raintree Boulevard to Embassy Edge and gated courtyard villas around Nandi Hills outskirts.",
-      "Designing these larger footprints calls for calm architectural restraint rather than decorative clutter: floor-to-ceiling fluted timber cladding, concealed pivot doors, natural Pietra Grey and travertine stone planes, and cohesive lighting layers tuned for open daylight.",
+      "Homeowners searching for interior designers in North Bangalore across Hebbal, Jakkur, Yelahanka, Sahakar Nagar, Hennur, and Thanisandra typically want a turnkey team ready to step in once developer construction is complete. Our apartment interior designers in North Bangalore and villa fit-out specialists transform bare plastered residences into cohesive living spaces—executing modular kitchens, custom wardrobes, wall panelling, false ceilings, decorative lighting, and bespoke furniture.",
+      "To avoid confusion with structural building contractors or plot architects, we work exclusively on completed residential interior fit-outs rather than bare-plot house construction. High-rise sky residences such as our completed SNN Clermont project in Hebbal and multi-level villas north of Outer Ring Road receive moisture-safe BWP IS:710 kitchen carcasses, calibrated HDHMR shutters, Aristo slimline aluminium partitions, and layered lighting calibrated for lasting luxury interiors in North Bangalore.",
     ],
     highlights: [
       {
-        icon: "fa-archway",
-        title: "Architectural Veneer Ceilings",
+        icon: "fa-building",
+        title: "Apartment Interior Designers",
         description:
-          "Warm planked smoked oak ceiling soffits and recessed magnetic track lights anchor double-height foyers and expansive living–dining volumes.",
+          "Turnkey 2BHK, 3BHK and 4BHK flat interiors across Hebbal, Jakkur, and Yelahanka—coordinating society approvals, ceiling lighting, painting, and dust-free factory assembly.",
       },
       {
-        icon: "fa-gem",
-        title: "Show + Heavy Prep Kitchens",
+        icon: "fa-home",
+        title: "Villa Interiors in North Bangalore",
         description:
-          "Twin monolithic kitchen islands for entertaining alongside a fully fitted wet service kitchen concealed behind flush pocket doors.",
+          "Dedicated dry show islands paired with heavy wet prep kitchens, walk-in closets, foyer stone consoles, and double-height living millwork for finished villa shells.",
       },
       {
-        icon: "fa-door-closed",
-        title: "Concealed Pivot Doorways",
+        icon: "fa-utensils",
+        title: "Veracasa Kitchens & Aristo Closets",
         description:
-          "Continuous grooved timber panelling blends bedroom and powder room entrances cleanly into sculptural feature walls.",
+          "Custom modular kitchens in BWP marine ply and German hardware alongside ceiling-flush wardrobes, tinted glass Aristo doors, and organised dressing islands.",
       },
       {
-        icon: "fa-sun",
-        title: "Daylight-Tuned Palettes",
+        icon: "fa-clipboard-check",
+        title: "Transparent Interior BOQ",
         description:
-          "Anti-UV satin finishes and warm lime-wash plasters resist fading across bright north and east lake-facing floor-to-ceiling glazing.",
+          "Itemised room-by-room residential interior estimates separated cleanly by board grade, shutter finish, hardware make, and fixed milestone schedule.",
       },
     ],
-    projectsLabel: "North Bangalore Case Studies",
-    projectsTitle: "Landmark North Bengaluru Interior Projects",
+    scopeClarification: {
+      label: "Service Scope Clarity",
+      title: "Dedicated Interior Fit-Out Team — Not Civil Builders or Structural Contractors",
+      subtitle:
+        "If you are comparing home interiors in North Bangalore versus civil construction companies, here is exactly where Insignia Living operates once your builder or contractor completes the structure.",
+      inScopeTitle: "Residential Interior Design Scope (What We Execute)",
+      inScopeItems: [
+        "Turnkey apartment interiors for 2BHK, 3BHK, 4BHK & sky residences after developer handover",
+        "Villa interiors in North Bangalore for finished shells: dry/wet modular kitchens, bar counters & living suites",
+        "Custom hinged, Aristo slimline sliding glass & walk-in closet systems across all bedrooms",
+        "Gypsum false ceilings, architectural linear/cove lighting, feature wall cladding & royal emulsion painting",
+        "Minor internal electrical/switchboard shifting, appliance tower fitment & bespoke Veracasa/Restly seating",
+      ],
+      outOfScopeTitle: "Unrelated Services (Outside Our Interior Scope)",
+      outOfScopeItems: [
+        "Bare-plot residential house construction, RCC column framing, foundation excavation or grey-structure contracting",
+        "Statutory building plan sanctions (BBMP / BDA / BIAAPA) or structural load-bearing alterations",
+        "External compound walls, staircase structural casting or civil turnkey villa building from empty land",
+        "Commercial factory sheds, industrial construction or raw land architectural contracting",
+      ],
+    },
+    consultationSection: {
+      label: "North Bangalore Site Consultations",
+      title: "On-Site Floorplan Measurements in Hebbal, Jakkur & Yelahanka",
+      subtitle:
+        "Book a post-handover site measurement at your North Bangalore residence, followed by sample verification at our central Whitefield studio or digital 3D walk-through.",
+      coverageHeading: "North Bangalore Localities Covered",
+      coverageAreas: [
+        "Hebbal & Nagawara",
+        "Jakkur & Sahakar Nagar",
+        "Yelahanka & Kogilu",
+        "Hennur & Thanisandra Main Rd",
+        "Completed Villa Enclaves toward Devanahalli (Interiors Only)",
+      ],
+      processTitle: "How Our North Bangalore Interior Consultation Works",
+      processSteps: [
+        "Share your builder floorplan or schedule an on-site laser measurement across Hebbal, Jakkur, or Yelahanka",
+        "Review apartment or villa interior packages mapped line-by-line to room sizes and board specs",
+        "Compare BWP 710 ply, HDHMR, veneers, Veracasa kitchen modules & Aristo glass at our Whitefield studio",
+        "Track factory production and coordinated site installation under one residential design lead",
+      ],
+      studioAccessTitle: "Central Experience Studio (By Appointment)",
+      studioAccessNote:
+        "Insignia Living operates one central Experience Studio in Whitefield (Sy.no:207, 2nd floor, above ICICI bank, Palm Meadows, Ramagondanahalli, Bengaluru 560066, Mon–Sat 10:00 AM–7:00 PM IST). We do not maintain a branch office in North Bangalore; our site team travels directly to Hebbal, Yelahanka, and surrounding neighbourhoods.",
+      bookCtaLabel: "Book Home Consultation",
+    },
+    serviceLinksSection: {
+      label: "Residential Capabilities",
+      title: "Modular Kitchens, Wardrobes & Turnkey Villa Systems",
+      subtitle:
+        "Inspect dedicated interior collections and view full handover photography from completed Bengaluru homes.",
+      links: [
+        {
+          category: "Modular Kitchens",
+          title: "Modular Kitchens in Bangalore",
+          description:
+            "Custom dry island + wet utility kitchen layouts built on BWP IS:710 cores with Blum and Hettich channels.",
+          href: "/modular-kitchens-bangalore",
+        },
+        {
+          category: "Custom Closets",
+          title: "Wardrobes & Walk-In Closets",
+          description:
+            "Aristo aluminium glass sliders, hinged wardrobes, and modular open dressing towers seen at SNN Clermont.",
+          href: "/wardrobes-bangalore",
+        },
+        {
+          category: "Villa Interiors",
+          title: "Luxury Villa Interiors",
+          description:
+            "Full-home post-handover interior planning for gated villas, duplexes, and sky residences.",
+          href: "/luxury-villa-interiors-bangalore",
+        },
+        {
+          category: "Completed Gallery",
+          title: "SNN Clermont & Portfolio",
+          description:
+            "Browse all 45 verified handover photographs from SNN Clermont in Hebbal and across Bengaluru.",
+          href: "/portfolio",
+        },
+      ],
+    },
+    projectsLabel: "Verified North Bangalore Portfolio",
+    projectsTitle: "Completed SNN Clermont Residence — Hebbal, Bengaluru",
     projectsSubtitle:
-      "Bespoke architectural commissions delivered across Hebbal, Yelahanka, and Nandi Hills outskirts.",
+      "Real room photographs from our completed 45-photo residential commission at SNN Clermont by SNN Estates in Hebbal, North Bengaluru.",
     projects: [
       {
-        title: "Century Ethos Monolithic Kitchen & Dining Atelier",
-        location: "Hebbal · 2,950 sq.ft. Residence",
-        scope: "Dual Island Kitchen + Vitrine Wine/Glass Wall + Formal Lounge",
-        budget: "₹41.0 Lakhs",
-        timeline: "55 Days",
-        image: "/hero/hero-1.webp",
+        title: "SNN Clermont — High-Rise Living & Dining Pavilion",
+        location: "Hebbal, North Bengaluru",
+        scope: "Living & Dining Fit-Out · Fluted Wall Panelling & Swing",
+        budget: "Completed Project",
+        timeline: "45-Photo Gallery",
+        image: "/portfolio-galleries/snn-clermont/thumb/03.webp",
         summary:
-          "Crafted twin monolithic dark smoked-oak islands capped in honed Pietra Grey marble, mirrored by a floor-to-ceiling backlit bronze vitrine showcase and translucent daylight grid screens.",
-        materials: ["Thermo-Smoked Oak", "Pietra Grey Honed Stone", "Bronze Glass Vitrines", "Linear Ceiling Tracks"],
+          "Transformed an expansive high-rise apartment overlooking Hebbal using pastel-slate wainscot panelling lined in brass trim, a sculptural slatted-timber archway, linear recessed ceiling illumination, and custom sofa & indoor teak swing integration.",
+        materials: ["Fluted Wall Moulding", "Brass Profile Inlays", "Linear Ceiling LEDs", "Stone Bar Credenza"],
       },
       {
-        title: "Jakkur–Yelahanka Timber & Marble Duplex",
-        location: "Yelahanka · 3,800 sq.ft. Duplex Villa",
-        scope: "Full Turnkey Interiors + Timber Ceiling + Staircase Millwork",
-        budget: "₹54.0 Lakhs",
-        timeline: "62 Days",
-        image: "/images/eu.webp",
+        title: "SNN Clermont — Master Bedroom & Fluted Glass Partition",
+        location: "Hebbal, North Bengaluru",
+        scope: "Master Suite · Backlit Accent Wall, Study Desk & Aristo Slider",
+        budget: "Verified Handover",
+        timeline: "Hebbal Residence",
+        image: "/portfolio-galleries/snn-clermont/thumb/32.webp",
         summary:
-          "Anchored the open staircase gallery with a sweeping smoked-walnut ceiling soffit, floor-to-ceiling vertical timber door reveals, and grey bookmatched marble slab wall cladding.",
-        materials: ["Planked Walnut Ceiling", "Flush Pivot Doors", "Bookmatched Grey Marble", "Blackened Steel Rail"],
+          "Integrated geometric indirect lighting behind the upholstered headboard paired with an Aristo bronze-framed fluted-glass sliding partition opening smoothly into the dressing sanctuary.",
+        materials: ["Aristo Fluted Slider", "Indirect Wall Cove", "Compact Walnut Desk", "Patterned Ceiling Strip"],
       },
       {
-        title: "L&T Raintree Boulevard Living & Mezzanine Kitchen",
-        location: "Hebbal · 2,150 sq.ft. 3BHK",
-        scope: "Living Panelling + Modular Kitchen + Backlit Bookcase",
-        budget: "₹26.2 Lakhs",
-        timeline: "48 Days",
-        image: "/images/p1.webp",
+        title: "SNN Clermont — Modular Open Walk-In Wardrobe",
+        location: "Hebbal, North Bengaluru",
+        scope: "Walk-In Closet · Floor-to-Ceiling Post Shelving & Organisers",
+        budget: "Custom Wardrobe",
+        timeline: "Full Home Scope",
+        image: "/portfolio-galleries/snn-clermont/thumb/40.webp",
         summary:
-          "Replaced builder plaster living walls with alternating matte off-white and fluted natural oak bands balanced by an illuminated full-height bookcase niche and brushed bronze spotlights.",
-        materials: ["White Fluted PU Panels", "Natural Ash/Oak Ribs", "Warm Strip Shelving", "Grey Porcelain Flooring"],
+          "Engineered an U-shaped open walk-in closet featuring structural bronze posts, open fold bays, soft-close trouser & accessory drawers with brass hardware, and directional ceiling track spots.",
+        materials: ["Modular Column System", "Soft-Close Drawers", "Brushed Brass Pulls", "Track Lighting"],
       },
     ],
-    pricingLabel: "Investment Guide",
-    pricingTitle: "North Bangalore Residential Cost Guide",
+    pricingLabel: "Transparent Benchmarks",
+    pricingTitle: "Home & Villa Interior Design Pricing in North Bangalore",
     pricingSubtitle:
-      "Tailored to spacious 3BHK, 4BHK sky apartments, and gated villa compounds around Hebbal & Yelahanka.",
+      "Consistent with Insignia Living's published 2BHK (₹9.5L–₹26.8L), 3BHK (₹14.0L–₹40.7L), and luxury villa interior guidelines.",
+    pricingGuideLinks: [
+      { label: "2BHK Interior Cost Guide", href: "/2bhk-interior-design-cost" },
+      { label: "3BHK Interior Cost Guide", href: "/3bhk-interior-design-cost" },
+      { label: "Luxury Villa Interior Design Guide", href: "/luxury-villa-interior-design" },
+      { label: "View All Turnkey Services", href: "/services" },
+    ],
     pricingTiers: [
       {
         id: "essential",
-        name: "Classic 3BHK Foundation",
-        priceRange: "₹14.0L – ₹22.0L",
-        rateNote: "Essential Complete Residence",
-        idealFor: "3BHK flats in Jakkur, Hennur & Yelahanka prioritizing durable modern craft.",
+        name: "Essential North Bangalore",
+        priceRange: "₹9.5L – ₹22.0L",
+        rateNote: "2BHK: ₹9.5L–₹14.5L · 3BHK: ₹14.0L–₹22.0L",
+        idealFor: "Apartments in Jakkur, Yelahanka, Hennur & Thanisandra prioritising durable factory finish.",
         inclusions: [
-          "Laminate modular kitchen + full-height utility tall unit",
-          "Sliding/hinged wardrobes across 3 bedrooms",
-          "Minimal TV wall paneling & entryway shoe console",
-          "Living/dining perimeter false ceiling + LED points",
-          "10-year warranty on factory modular cabinetry",
+          "Laminate modular kitchen (BWP 710 wet zones) + utility tall unit",
+          "Floor-to-ceiling sliding or hinged wardrobes with overhead lofts",
+          "Minimal living TV wall panelling & foyer shoe console",
+          "Living/dining perimeter gypsum ceiling, LED spots & painting",
+          "Hettich soft-close hardware & documented BOQ warranty",
         ],
       },
       {
         id: "signature",
         name: "Signature North Luxury",
-        badge: "Most Popular in Hebbal",
-        priceRange: "₹22.5L – ₹36.0L",
-        rateNote: "Large 3BHK & 4BHK Turnkey",
-        idealFor: "L&T Raintree Boulevard, Phoenix One / North, and large 2,000+ sq.ft. units.",
+        badge: "Popular in Hebbal",
+        priceRange: "₹19.6L – ₹30.8L+",
+        rateNote: "Full 3BHK–4BHK High-Rise Turnkey",
+        idealFor: "Large Hebbal sky residences & 2,000+ sq.ft. flats seeking custom fluting, glass & stone.",
         inclusions: [
-          "Fluted oak veneers mixed with satin PU cabinet fronts",
-          "Quartz kitchen island + Aristo glass wardrobe systems",
-          "Backlit bookcase/crockery towers & upholstered bed backs",
-          "Track lighting, concealed curtain pelmets & wall textures",
-          "Dedicated architectural supervisor across execution",
+          "Fluted oak veneers mixed with satin PU or acrylic shutters",
+          "Quartz breakfast island + Aristo glass wardrobe systems",
+          "Backlit dining vitrine/crockery wall & upholstered bed backs",
+          "Profile strip ceilings, concealed curtain pelmets & wall textures",
+          "Blum / Hettich hardware + dedicated North Bangalore site supervisor",
         ],
       },
       {
         id: "italian",
-        name: "Villa & Bespoke Estate",
-        priceRange: "₹45.0L – ₹95.0L+",
-        rateNote: "Independent Villas & Penthouses",
-        idealFor: "Devanahalli estates, Embassy / Century 4BHK suites & Nandi Hills retreats.",
+        name: "Villa & Estate Interiors",
+        priceRange: "₹45.0L+",
+        rateNote: "Gated Villas & Duplexes (Interiors Only)",
+        idealFor: "Completed villa shells in North Bangalore & Yelahanka–Devanahalli belt.",
         inclusions: [
-          "Natural smoked timber ceilings & concealed flush doors",
-          "Dual show/prep kitchens with European Blum hardware",
-          "Custom walk-in dressing sanctuaries & stone bar counters",
-          "Curated furniture sourcing via Veracasa & Restly ateliers",
-          "White-glove lighting scene tuning before handover",
+          "Dual gourmet show kitchen + heavy-duty closed wet prep kitchen",
+          "Bespoke walk-in dressing sanctuaries & backlit bar counters",
+          "Bookmatched stone TV monoliths, brass trims & timber ceilings",
+          "Curated furniture & dining tables via Veracasa & Restly ateliers",
+          "Single-point principal design oversight through final handover",
         ],
       },
     ],
-    breakdownTitle: "North Bangalore Cost Allocation",
-    breakdownSubtitle: "Indicative scope split for a 2,400 sq.ft. 3BHK/4BHK home in Hebbal or Jakkur.",
+    breakdownTitle: "North Bangalore Residential Interior Cost Allocation",
+    breakdownSubtitle: "Indicative interior fit-out split for a spacious 3BHK/4BHK residence in Hebbal or Jakkur.",
     costBreakdown: [
       {
-        zone: "Architectural Kitchen + Wet Service Zone",
+        zone: "Modular Kitchen + Wet Utility Zone",
         essential: "₹4.2L – ₹5.5L",
         signature: "₹6.5L – ₹9.2L",
         italian: "₹10.5L – ₹16.0L",
-        notes: "Includes island breakfast counter, tall appliances tower & nano quartz.",
+        notes: "Covers bottom/wall cabinets, appliance tower, tall pantry & quartz countertop.",
       },
       {
-        zone: "3–4 Bedroom Wardrobes & Dressing Alcoves",
+        zone: "3–4 Bedroom Wardrobes & Dressing",
         essential: "₹4.5L – ₹6.0L",
         signature: "₹6.8L – ₹9.8L",
         italian: "₹11.0L – ₹17.5L",
-        notes: "Aristo tinted glass shutters, pull-down lifts & custom leather drawers.",
+        notes: "Aristo tinted glass shutters or open walk-in racks with leather/drawer organisers.",
       },
       {
-        zone: "Grand Living Wall, Library & Formal Dining",
+        zone: "Living Feature Wall, Dining & Foyer",
         essential: "₹2.8L – ₹3.8L",
         signature: "₹4.8L – ₹7.2L",
         italian: "₹8.5L – ₹14.0L",
-        notes: "Bookmatched stone cladding, concealed doors & backlit bar vitrines.",
+        notes: "Fluted panelling, backlit bar or crockery vitrine, foyer console & pooja unit.",
       },
       {
-        zone: "Timber Ceiling Accents, Lighting & Automation",
+        zone: "False Ceiling, Lighting & Wall Paint",
         essential: "₹2.5L – ₹3.4L",
         signature: "₹4.2L – ₹6.5L",
         italian: "₹7.5L – ₹13.0L",
-        notes: "Deep-recessed glare-free spots, magnetic tracks & dimmable scene wiring.",
+        notes: "Linear recessed profiles, dimmable COB spotlights & two-coat emulsion finishes.",
       },
     ],
-    reviewsLabel: "Client Voices",
+    reviewsLabel: "Verified Client Experiences",
     reviewsTitle: "Homeowner Experiences Across Bengaluru",
-    reviewsSubtitle: "Verified feedback paired with actual completed Insignia Living projects.",
+    reviewsSubtitle: "Genuine Google reviews backed by completed Insignia Living handovers.",
     reviews: [
       {
         author: "Ankush Sharma",
@@ -987,26 +1290,56 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
         quote:
           "Thoughtful design and the final executed output came out exactly as shown in the 3D design renders.",
         photo: "/review/image%20copy%203.webp",
-        projectNote: "100% fidelity from approved 3D renders to key handover",
+        projectNote: "Full fidelity from approved 3D renders to key handover",
       },
     ],
     faqs: [
       {
-        question: "Do you handle full villa interiors up near Devanahalli & Nandi Hills?",
+        question: "Do you handle structural house construction, plot architecture, or civil builders work in North Bangalore?",
         answer:
-          "Yes—we regularly execute full villa commissions across Yelahanka, Jakkur, Devanahalli, and Nandi Hills outskirts with dedicated residential site engineers and coordinated factory dispatches.",
+          "No. Insignia Living focuses strictly on residential interior design and turnkey modular fit-outs after your home reaches builder handover. We do not undertake bare-plot house construction, RCC civil contracting, exterior structural design, or building plan sanctions.",
       },
       {
-        question: "How do you maintain consistency between 3D renders and final site work?",
+        question: "Which areas in North Bangalore do your residential interior designers serve?",
         answer:
-          "Because every laminate, veneer lot, PU swatch, stone slab, and lighting Kelvin temp is physically verified with you in our studio before cutting begins inside our own Bengaluru factory, what you approve in 3D is exactly what installs on site.",
+          "Our interior design and installation teams cover Hebbal, Nagawara, Jakkur, Yelahanka, Sahakar Nagar, Hennur, Thanisandra, and completed gated villa enclaves stretching toward the airport corridor.",
       },
       {
-        question: "Can loose luxury furniture and sofas be ordered with the interior package?",
+        question: "Can we inspect a genuine completed residential project in North Bangalore?",
         answer:
-          "Yes. Through our Veracasa and Restly collections, we craft made-to-measure Italian-inspired sofas, walnut credenzas, travertine dining tables, and upholstered beds calibrated directly to your room plan.",
+          "Yes. Our completed 45-photo commission at SNN Clermont by SNN Estates in Hebbal is featured on our portfolio page—showcasing the living–dining wainscoting, indoor swing, master bedroom backlit wall, Aristo glass partition, and open walk-in closet.",
+      },
+      {
+        question: "What does a complete apartment or villa interior package typically cost in North Bangalore?",
+        answer:
+          "Consistent with our published Bengaluru guides, complete 2BHK interiors start around ₹9.5L–₹14.5L, 3BHK homes range from ₹14.0L–₹22.0L (Essential) to ₹19.6L–₹30.8L (Signature Luxury), and multi-level gated villa interior fit-outs start around ₹45.0L+ depending on veneer, natural stone, and wardrobe volume.",
+      },
+      {
+        question: "Do you have a showroom in Hebbal or Yelahanka, or how do studio visits work?",
+        answer:
+          "Our only Experience Studio is located at Palm Meadows, Ramagondanahalli, Whitefield (Mon–Sat, 10 AM–7 PM). For North Bangalore homeowners, our design lead visits your Hebbal or Yelahanka residence for site measurements and coordinates a focused material sign-off visit at our Whitefield studio.",
+      },
+      {
+        question: "How do you plan dry kitchens and heavy prep kitchens for North Bangalore villas and 4BHK flats?",
+        answer:
+          "We design sleek open or glass-partitioned show kitchens with quartz islands for entertaining, connected cleanly to heavy-duty wet utility zones using IS:710 BWP marine ply, tall appliance towers, and high-suction chimney ducting.",
+      },
+      {
+        question: "What core materials ensure humidity durability inside Hebbal Lake-belt residences?",
+        answer:
+          "We use calibrated IS:710 boiling-water-proof (BWP) marine plywood around sinks, dishwashers, and utility balconies, paired with high-density HDHMR boards on wardrobe and tall shutters sealed cleanly via industrial edge-banding.",
+      },
+      {
+        question: "How long does post-handover residential interior execution take?",
+        answer:
+          "Design & 3D material freeze normally take 2–3 weeks. Once drawings are approved, factory production and site installation target 45–50 days for apartments and roughly 55–65 days for large multi-floor villa interior scopes.",
       },
     ],
+    studioBarTitle: "Central Experience Studio (Whitefield)",
+    finalCtaLabel: "North Bangalore Site Visits & Central Studio",
+    finalCtaTitle: "Plan Your North Bangalore Apartment or Villa Interiors",
+    finalCtaSubtitle:
+      "Book a post-handover measurement anywhere in Hebbal, Jakkur, or Yelahanka—paired with full material sign-off at our Whitefield Experience Studio.",
     relatedSlugs: [
       "luxury-villa-interior-design",
       "3bhk-interior-design-cost",
@@ -1015,187 +1348,750 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     ],
   },
 
+  "interior-designers-in-banashankari": {
+    slug: "interior-designers-in-banashankari",
+    category: "location",
+    navTitle: "Interior Designers in Banashankari",
+    metaTitle: "Interior Designers in Banashankari, Bangalore | Insignia Living",
+    metaDescription:
+      "Home interiors, modular kitchens & wardrobes in Banashankari, South Bangalore. Explore completed Mahesh & Priya Banashankari home & book an on-site visit.",
+    heroEyebrow: "Banashankari · Jayanagar · JP Nagar · South Bangalore",
+    heroTitle: "Interior Designers in Banashankari, Bangalore",
+    heroSubtitle:
+      "Custom modular kitchens, sliding or hinged wardrobes, and practical home interiors in Banashankari crafted for South Bangalore independent residences and modern family apartments.",
+    heroImage: "/portfolio-galleries/bengaluru/thumb/04.webp",
+    heroCtaLabel: "Book On-Site Consultation",
+    whatsappCtaLabel: "WhatsApp Consultation",
+    whatsappCtaMessage:
+      "Hi Insignia Living, I would like to schedule an on-site home interior consultation in Banashankari / South Bangalore.",
+    calculatorType: "home",
+    quickStats: [
+      { value: "Banashankari", label: "Completed Client Home" },
+      { value: "14 Photos", label: "Local Project Gallery" },
+      { value: "₹9.5L+", label: "2BHK Turnkey From" },
+      { value: "BWP 710", label: "Wet-Zone Marine Ply" },
+    ],
+    introLabel: "South Bangalore Interior Practice",
+    introTitle: "Practical Indian Family Kitchens & Home Interiors in Banashankari",
+    introParagraphs: [
+      "Homeowners looking for experienced interior designers in Banashankari as well as Padmanabhanagar, Kathriguppe, Jayanagar, and JP Nagar balance two distinct residential realities: independent multi-floor family houses built on classic South Bangalore plots and newly handed-over 2BHK or 3BHK apartments across South Bengaluru. Both require durable cabinetry engineered around active daily Indian cooking, dedicated dining washbasins, Vastu-considerate pooja alcoves, and generous overhead storage lofts.",
+      "Our completed residence for Mahesh & Priya in Banashankari showcases this approach firsthand—combining a sage-green and warm-oak modular kitchen with tall appliance towers, ventilated wicker pull-outs, slanted chimney extraction, backlit onyx/stone bedroom feature walls, and an Aristo asymmetric lacquered-glass wardrobe built to exact room dimensions.",
+    ],
+    highlights: [
+      {
+        icon: "fa-utensils",
+        title: "Modular Kitchen Designers in Banashankari",
+        description:
+          "Indian-cooking kitchens built with BWP IS:710 waterproof plywood, Gola handleless profiles, fluted glass upper lofts, corner carousel storage, and nano-quartz countertops.",
+      },
+      {
+        icon: "fa-home",
+        title: "Independent Homes & Multi-Floor Fit-Outs",
+        description:
+          "Tailored turnkey home interiors in Banashankari covering main halls, pooja niches, breakfast peninsulas, vanity basin ledges, and false ceiling cove lighting.",
+      },
+      {
+        icon: "fa-door-open",
+        title: "Custom & Aristo Glass Wardrobes",
+        description:
+          "Full-height hinged shutters sealed to slab height alongside space-saving Aristo aluminium sliding glass wardrobes for compact and master bedrooms.",
+      },
+      {
+        icon: "fa-shield-alt",
+        title: "Factory Precision & Honest Pricing",
+        description:
+          "In-house cutting and edge-banding in Bengaluru ensures crisp shutter alignments—backed by itemised 2BHK/3BHK quotes and branded Blum/Hettich hardware.",
+      },
+    ],
+    consultationSection: {
+      label: "On-Site Measurements · South Bangalore",
+      title: "Book a Site Visit in Banashankari, Jayanagar or JP Nagar",
+      subtitle:
+        "Our design team conducts scheduled residential measurements across South Bangalore and coordinates full-size kitchen & wardrobe sample reviews by appointment.",
+      coverageHeading: "South Bangalore Areas Served",
+      coverageAreas: [
+        "Banashankari Stages 1–6",
+        "Kathriguppe & Padmanabhanagar",
+        "Uttarahalli & Girinagar",
+        "Jayanagar & Basavanagudi",
+        "JP Nagar & Kanakapura Rd Corridor",
+      ],
+      processTitle: "Your Banashankari Consultation Step by Step",
+      processSteps: [
+        "Call or WhatsApp to share your Banashankari residence layout or renovation goals",
+        "Schedule a designer site visit for exact laser wall, plumbing & electrical measurements",
+        "Compare transparent room-wise BOQ options aligned with 2BHK/3BHK cost benchmarks",
+        "Inspect Veracasa kitchen units & Aristo shutters by appointment at our Whitefield showroom",
+      ],
+      studioAccessTitle: "Central Showroom Disclosure & Direct Contacts",
+      studioAccessNote:
+        "Insignia Living does not operate a local branch office inside Banashankari; all South Bangalore homes are measured on site by our team, while live showroom displays are hosted at our central Whitefield studio (Sy.no:207, 2nd floor, above ICICI bank, Palm Meadows, Ramagondanahalli, Bengaluru 560066, Mon–Sat 10 AM–7 PM IST).",
+      bookCtaLabel: "Book On-Site Consultation",
+    },
+    serviceLinksSection: {
+      label: "Core Interior Services",
+      title: "Kitchens, Wardrobes & Full-Home Turnkey Execution",
+      subtitle:
+        "Explore dedicated solution pages and inspect full photographic galleries from Banashankari and Jayanagar.",
+      links: [
+        {
+          category: "Modular Kitchens",
+          title: "Modular Kitchens in Bangalore",
+          description:
+            "Heavy-cooking L-shaped, parallel, and peninsula layouts using BWP 710 marine plywood and soft-close channels.",
+          href: "/modular-kitchens-bangalore",
+        },
+        {
+          category: "Custom Wardrobes",
+          title: "Wardrobes & Dressing Systems",
+          description:
+            "Ceiling-height hinged wardrobes, sealed overhead lofts, and Aristo fluted/lacquered glass sliders.",
+          href: "/wardrobes-bangalore",
+        },
+        {
+          category: "End-to-End Scope",
+          title: "All Turnkey Services",
+          description:
+            "False ceiling POP/gypsum, ambient lighting, wall panelling, painting, and custom living room consoles.",
+          href: "/services",
+        },
+        {
+          category: "Completed Homes",
+          title: "Explore Portfolio Galleries",
+          description:
+            "View all 14 Banashankari residence photos (Mahesh & Priya) plus Jayanagar & Koramangala handovers.",
+          href: "/portfolio",
+        },
+      ],
+    },
+    projectsLabel: "Real South Bangalore Handovers",
+    projectsTitle: "Completed Projects in Banashankari & Jayanagar",
+    projectsSubtitle:
+      "Unfiltered residential photography from our Banashankari commission (Mahesh & Priya) and nearby Jayanagar full-home delivery.",
+    projects: [
+      {
+        title: "Mahesh & Priya — Modular Kitchen & Utility Vanity",
+        location: "Banashankari, Bengaluru",
+        scope: "L-Shape Kitchen + Tall Appliance Tower + Washbasin Niche",
+        budget: "Completed Home",
+        timeline: "14 Gallery Photos",
+        image: "/portfolio-galleries/bengaluru/thumb/04.webp",
+        summary:
+          "Executed a warm sage-green Gola-profile modular kitchen topped in engineered white quartz, paired with fluted oak overhead cabinets, black-framed fluted glass shutters, tall built-in oven & wicker pantry baskets, and an adjoining wood dining vanity.",
+        materials: ["BWP 710 Wet Carcass", "Fluted Glass Lofts", "Engineered Quartz Top", "Wicker Vegetable Baskets"],
+      },
+      {
+        title: "Mahesh & Priya — Master Suite & Aristo Glass Wardrobe",
+        location: "Banashankari, Bengaluru",
+        scope: "Custom Headboard Wall + Asymmetric Sliding Wardrobe",
+        budget: "Verified Handover",
+        timeline: "Banashankari Residence",
+        image: "/portfolio-galleries/bengaluru/thumb/10.webp",
+        summary:
+          "Crafted a calm grey master bedroom featuring a backlit stone-texture center niche, upholstered side panels with dual floating nightstands, and an Aristo asymmetric lacquered-glass sliding wardrobe framed cleanly in warm oak.",
+        materials: ["Aristo Lacquered Slider", "Backlit Stone Recess", "Panelled Accent Wall", "Oak Framing Trim"],
+      },
+      {
+        title: "Mr. John Residence — South Bangalore Living Millwork",
+        location: "Jayanagar, Bengaluru",
+        scope: "Full-Home Living Wall + Floating Console + Display Vitrine",
+        budget: "Verified Handover",
+        timeline: "33-Photo Gallery",
+        image: "/portfolio-galleries/whitefield/thumb/03.webp",
+        summary:
+          "Nearby South Bangalore full-home completion combining large-format marble-veined TV panels with vertical mirror accents, floating two-tone drawers, and a dark aluminum tinted-glass crockery tall cabinet.",
+        materials: ["Marble-Look Wall Panels", "Tinted Glass Vitrine", "Concealed Wire Ducts", "Minimal Floating Console"],
+      },
+    ],
+    pricingLabel: "Verified Budget Benchmarks",
+    pricingTitle: "2BHK & 3BHK Interior Design Costs in Banashankari",
+    pricingSubtitle:
+      "Consistent with Insignia Living's published Bengaluru 2BHK (₹9.5L–₹26.8L) and 3BHK (₹14.0L–₹40.7L) turnkey packages—transparently itemised for apartments and independent floors.",
+    pricingGuideLinks: [
+      { label: "2BHK Interior Cost Guide", href: "/2bhk-interior-design-cost" },
+      { label: "3BHK Interior Cost Guide", href: "/3bhk-interior-design-cost" },
+      { label: "Modular Kitchen Pricing Guide", href: "/modular-kitchen-design-and-pricing" },
+      { label: "Compare Cost Calculator", href: "/cost-calculator" },
+    ],
+    pricingTiers: [
+      {
+        id: "essential",
+        name: "Essential South Bangalore",
+        priceRange: "₹9.5L – ₹22.0L",
+        rateNote: "2BHK: ₹9.5L–₹14.5L · 3BHK: ₹14.0L–₹22.0L",
+        idealFor: "2BHK & 3BHK apartments or family floors prioritising practical storage and long-term durability.",
+        inclusions: [
+          "L / Parallel kitchen in BWP IS:710 ply + textured laminates & lofts",
+          "2 to 3 bedroom ceiling-height wardrobes with soft-close hinges",
+          "Floating TV unit, entry shoe console & practical study ledge",
+          "Perimeter living/dining gypsum false ceiling & LED downlights",
+          "Two-coat royal emulsion painting & documented BOQ warranty",
+        ],
+      },
+      {
+        id: "signature",
+        name: "Signature Turnkey",
+        badge: "Most Chosen in South Bangalore",
+        priceRange: "₹13.3L – ₹30.8L",
+        rateNote: "2BHK: ₹13.3L–₹20.3L · 3BHK: ₹19.6L–₹30.8L",
+        idealFor: "Homeowners in Banashankari, Jayanagar & JP Nagar upgrading kitchens, glass sliders & panelling.",
+        inclusions: [
+          "Sage/charcoal Gola-profile kitchen + fluted glass overhead units & quartz",
+          "Aristo lacquered or fluted glass sliding wardrobe in Master Suite",
+          "Backlit stone or onyx bed headboard niche + dining crockery console",
+          "Architectural profile lighting, pooja mandir joinery & washbasin vanity",
+          "Blum / Hettich hardware across every kitchen and wardrobe drawer",
+        ],
+      },
+      {
+        id: "italian",
+        name: "Bespoke Residence",
+        priceRange: "₹17.6L – ₹40.7L+",
+        rateNote: "Large Floors & Independent Residences",
+        idealFor: "Multi-level plot homes & spacious 3BHK/4BHK residences desiring veneer and matte PU craft.",
+        inclusions: [
+          "Multi-coat matte PU lacquer cabinetry & bookmatched natural veneers",
+          "Built-in appliance ovens, pantry tall pull-outs & monolithic islands",
+          "Custom timber ceilings, acoustic glass partitions & walk-in wardrobes",
+          "Upholstered beds, dining cabinetry & integrated ambient dimming scenes",
+          "Dedicated project lead overseeing coordinated site finish to handover",
+        ],
+      },
+    ],
+    breakdownTitle: "Typical Banashankari 2BHK / 3BHK Room Allocation",
+    breakdownSubtitle: "Indicative room-by-room split mapped to our published 1,150 sq.ft. 2BHK and 3BHK Bengaluru guides.",
+    costBreakdown: [
+      {
+        zone: "Modular Kitchen + Tall Appliance / Pantry Unit",
+        essential: "₹2.8L – ₹4.2L",
+        signature: "₹4.2L – ₹6.8L",
+        italian: "₹6.0L – ₹11.5L",
+        notes: "BWP 710 wet carcass, quartz top, chimney hood zoning, corner pull-out & tall OTG tower.",
+      },
+      {
+        zone: "Master Bedroom Wardrobe + Headboard Niche",
+        essential: "₹1.7L – ₹2.4L",
+        signature: "₹2.6L – ₹4.1L",
+        italian: "₹4.0L – ₹7.2L",
+        notes: "Hinged or Aristo glass sliding wardrobe to loft height + dressing mirror console.",
+      },
+      {
+        zone: "Additional Bedrooms + Study Storage",
+        essential: "₹1.5L – ₹3.2L",
+        signature: "₹2.3L – ₹5.0L",
+        italian: "₹3.6L – ₹8.2L",
+        notes: "Loft storage sealed cleanly to ceiling + compact study table & bookshelves.",
+      },
+      {
+        zone: "Living TV Feature Wall, Dining Vanity & Pooja",
+        essential: "₹1.8L – ₹2.6L",
+        signature: "₹2.8L – ₹4.8L",
+        italian: "₹4.4L – ₹8.5L",
+        notes: "Wall panelling, breakfast counter, foyer shoe bench & backlit mandir enclosure.",
+      },
+      {
+        zone: "Gypsum Ceiling, Electrical & Wall Painting",
+        essential: "₹1.7L – ₹2.4L",
+        signature: "₹2.6L – ₹4.2L",
+        italian: "₹3.8L – ₹7.5L",
+        notes: "Cove lighting, recessed spotlights, switch point alignment & matte paint.",
+      },
+    ],
+    reviewsLabel: "Verified Client Feedback",
+    reviewsTitle: "What Bengaluru Homeowners Say",
+    reviewsSubtitle: "Real reviews from families who completed full-home interiors and modular kitchens with Insignia Living.",
+    reviews: [
+      {
+        author: "Raj Kumar Sarode",
+        tag: "2BHK APARTMENT INTERIORS",
+        quote:
+          "We done 2BHK interiors and it came good and wardrobes also perfect sizes and good quality.",
+        photo: "/review/image%20copy%203.webp",
+        projectNote: "Custom-measured 2BHK wardrobes, TV unit & bath mirrors",
+      },
+      {
+        author: "Someswar Rao Gara",
+        tag: "WITHIN PLANNED BUDGET",
+        quote:
+          "I was worried about staying within my budget, yet they suggested beautiful design ideas and finishes without compromising on quality.",
+        photo: "/review/image%20copy%205.webp",
+        projectNote: "Balanced material pairing locking turnkey budget cleanly",
+      },
+      {
+        author: "Akshata Kalburgi",
+        tag: "FULL HOME PRACTICALITY",
+        quote:
+          "We liked the balance between modern design and everyday practicality. Their suggestions were not just about appearance—they thoughtfully considered how we would use every space.",
+        photo: "/review/image%20copy%202.webp",
+        projectNote: "Practical room planning & recessed ceiling lighting",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do interior designers from Insignia Living visit Banashankari even though your studio is in Whitefield?",
+        answer:
+          "Yes. While our Experience Studio is located in Palm Meadows, Whitefield (Mon–Sat, 10 AM–7 PM), our senior designers and engineers schedule dedicated on-site measurements directly across Banashankari, Jayanagar, JP Nagar, Padmanabhanagar, and South Bangalore.",
+      },
+      {
+        question: "Can we see a real project you completed in Banashankari?",
+        answer:
+          "Yes—you can explore 14 genuine photographs from the completed Mahesh & Priya residence in Banashankari right in our showcase above and inside our full portfolio page, including their sage-green modular kitchen, breakfast vanity counter, onyx-backlit bedroom, and Aristo glass wardrobe.",
+      },
+      {
+        question: "How much do 2BHK and 3BHK home interiors in Banashankari typically cost?",
+        answer:
+          "Verified turnkey budgets start around ₹9.5L–₹14.5L (Essential) and ₹13.3L–₹20.3L (Signature) for 2BHK apartments, while 3BHK apartments and independent floors range from ₹14.0L–₹22.0L (Essential) to ₹19.6L–₹30.8L (Signature) depending on kitchen layout, wardrobe finish, and ceiling scope.",
+      },
+      {
+        question: "Do you design modular kitchens suited for heavy daily South Indian cooking?",
+        answer:
+          "Yes. Our modular kitchens in Banashankari prioritise easy-to-clean Gola profiles or smooth matte/acrylic fronts, BWP IS:710 waterproof plywood around wet sinks, high-suction slanted chimneys, tall appliance housings for ovens/mixers, ventilated wicker vegetable trays, and durable quartz tops.",
+      },
+      {
+        question: "Do you undertake interiors for independent houses and newly built floors in Banashankari?",
+        answer:
+          "Yes. Unlike many providers limited to small builder apartments, we regularly design interiors for independent multi-floor family houses across South Bangalore—incorporating custom pooja mandirs, utility dining washbasins, ceiling-height lofts, and durable staircase lobby panelling.",
+      },
+      {
+        question: "Should I pick hinged or Aristo sliding wardrobes for a Banashankari apartment bedroom?",
+        answer:
+          "Hinged wardrobes give full simultaneous access and classic budget value where bed-to-wardrobe clearance exceeds 30 inches. Where side-passage space is tighter or you want sleek fluted/lacquered glass aesthetics, Aristo aluminium sliding systems save door-swing clearance.",
+      },
+      {
+        question: "What plywood and board grades do you use across wet and dry rooms?",
+        answer:
+          "All kitchen base cabinets, under-sink units, and bathroom vanities use BWP IS:710 boiling-water-proof marine plywood, paired with calibrated HDHMR boards for crisp, warp-resistant wardrobe and upper shutters finished with automated PUR edge-banding.",
+      },
+      {
+        question: "How long does execution take once designs are approved in Banashankari?",
+        answer:
+          "Design & 3D material freeze typically take 2–3 weeks. Once measurements and laminates/PU shades are locked, factory fabrication and on-site installation target 38–45 days for standard 2BHK/3BHK residences.",
+      },
+    ],
+    studioBarTitle: "Central Experience Studio (Whitefield)",
+    finalCtaLabel: "Banashankari On-Site Visits & Central Studio",
+    finalCtaTitle: "Plan Your Banashankari Kitchen & Full-Home Interiors",
+    finalCtaSubtitle:
+      "Book a free on-site measurement in Banashankari, Jayanagar, or JP Nagar—and view our real Mahesh & Priya Banashankari completion across South Bangalore.",
+    relatedSlugs: [
+      "2bhk-interior-design-cost",
+      "3bhk-interior-design-cost",
+      "modular-kitchen-design-and-pricing",
+      "interior-designers-in-electronic-city",
+    ],
+  },
+
   "2bhk-interior-design-cost": {
     slug: "2bhk-interior-design-cost",
     category: "pricing",
     navTitle: "2BHK Interior Design Cost",
-    metaTitle: "2BHK Interior Design Cost in Bangalore (2026 Price Breakdown) | Insignia Living",
+    metaTitle: "2BHK Interior Design Cost in Bangalore | Packages & Breakdown",
     metaDescription:
-      "Transparent 2BHK interior design cost guide in Bangalore (₹9.5L to ₹26.8L). Room-by-room cost table, real 2BHK project budgets, smart splurge-vs-save tips, and real homeowner stories.",
-    heroEyebrow: "2026 Transparent Pricing Guide · Bangalore",
-    heroTitle: "2BHK Interior Design Cost",
+      "How much does a 2BHK interior design cost in Bangalore? Compare turnkey 2BHK interior packages (₹9.5L–₹26.8L), kitchen & wardrobe breakdown and cost calculator.",
+    heroEyebrow: "Transparent Apartment Cost Guide · Bangalore",
+    heroTitle: "2BHK Interior Design Cost in Bangalore",
     heroSubtitle:
-      "Exact room-by-room budgets from ₹9.5 Lakhs to ₹26.8 Lakhs—real material comparisons, real 2BHK Bangalore case studies, and zero hidden extras.",
+      "Indicative full home interior cost Bangalore ranges from ₹9.5L to ₹26.8L across Essential, Signature Luxury, and Bespoke Italian 2BHK packages—matching our interactive apartment interior cost calculator.",
     heroImage: "/images/p1.webp",
+    heroCtaLabel: "Book Free 2BHK Consultation",
+    whatsappCtaLabel: "WhatsApp 2BHK Estimate",
+    whatsappCtaMessage:
+      "Hi Insignia Living, I would like a room-by-room 2BHK interior design cost estimate for my apartment in Bangalore.",
     calculatorType: "home",
+    defaultBhk: "2 BHK",
     quickStats: [
       { value: "₹9.5L–14.5L", label: "Essential 2BHK Package" },
       { value: "₹13.3L–20.3L", label: "Signature Luxury 2BHK" },
       { value: "₹17.6L–26.8L", label: "Bespoke Italian 2BHK" },
-      { value: "38–45d", label: "Typical Turnkey Timeline" },
+      { value: "38–45d", label: "Factory Turnkey SLA" },
     ],
-    introLabel: "Budget Intelligence",
-    introTitle: "What Really Drives a 2BHK Interior Budget in Bangalore?",
+    introLabel: "2BHK Cost Intelligence",
+    introTitle: "2BHK Interior Design Cost in Bangalore Explained Room by Room",
+    directAnswerBox: {
+      label: "Direct Cost Answer",
+      question: "How much does full-home 2BHK interior design cost in Bangalore?",
+      summary:
+        "Across typical 950–1,350 sq.ft. Bengaluru apartments, indicative turnkey 2BHK interior packages start at ₹9.5L–₹14.5L (Essential), move to ₹13.3L–₹20.3L (Signature Luxury), and reach ₹17.6L–₹26.8L (Bespoke Italian). Standalone 2BHK modular kitchens calculate at ₹3.2L–₹9.6L, while standalone 2BHK wardrobes span ₹2.6L–₹7.8L.",
+      calculatorSummary:
+        "All ranges match Insignia Living's live Cost Calculator; final formal quotations depend on laser site measurements and signed BOQ specifications.",
+    },
     introParagraphs: [
-      "Most 2BHK apartments in Bengaluru range between 950 and 1,350 sq.ft. When online quotes advertise unrealistically low '₹4.5 Lakh full home' numbers, they almost always strip out lofts, quartz countertops, electrical shifting, false ceilings, soft-close hardware, and waterproofing.",
-      "At Insignia Living, our three transparent tiers match our interactive Cost Calculator rupee-for-rupee—reflecting genuine IS:710 marine plywood in wet zones, German PUR edge-banding, branded Blum or Hettich hardware, and complete electrical & ceiling finishing.",
+      "Comparing 2BHK interior design cost in Bangalore requires checking exactly what is hidden or omitted in low initial quotes. Entry teasers frequently leave out loft shutters over wardrobes, quartz counters, BWP wet-zone core boards, electrical shifting for recessed lights, false ceilings, and soft-close German hardware.",
+      "Every tier below mirrors our interactive apartment interior cost calculator rule-for-rule—built with boiling-water-proof (IS:710 BWP) marine plywood around sinks, calibrated HDHMR shutters elsewhere, clean automated edge-banding, and transparent room allocations covering your kitchen, two bedrooms, living hall, foyer, ceiling, and painting.",
     ],
     highlights: [
       {
-        icon: "fa-calculator",
-        title: "Core Board Quality Choice",
+        icon: "fa-utensils",
+        title: "2BHK Kitchen Cost Allocation",
         description:
-          "Combining BWP 710 marine ply around sinks/bathrooms with calibrated HDHMR elsewhere saves ~12% cost while increasing shutter flatness and longevity.",
+          "Bundled inside full-home packages at ₹3.0L–₹4.2L (Essential) to ₹5.5L–₹7.8L (Italian), or ₹3.2L–₹9.6L via standalone Kitchen Calculator for isolated upgrades.",
       },
       {
-        icon: "fa-layer-group",
-        title: "Laminate vs Acrylic vs PU",
+        icon: "fa-door-open",
+        title: "2BHK Wardrobe & Bedroom Storage",
         description:
-          "Satin matte laminate wardrobes + high-gloss/acrylic kitchen lowers keep your 2BHK airy and scratch-resistant without jumping immediately to full-home PU pricing.",
+          "Master and guest/kids suites span ₹3.4L–₹9.7L combined including vanity and study ledges, or ₹2.6L–₹7.8L for standalone two-bedroom wardrobe woodwork.",
+      },
+      {
+        icon: "fa-couch",
+        title: "Living Room, Dining & Foyer",
+        description:
+          "TV feature wall, floating low console, entryway shoe cabinet, and dining/pooja woodwork typically allocate ₹1.6L–₹4.8L depending on laminate vs veneer/stone.",
       },
       {
         icon: "fa-lightbulb",
-        title: "Targeted Architectural Lighting",
+        title: "Ceilings, Electrical & Paint",
         description:
-          "Spending strategically on living perimeter coves and profile shelf lights elevates the entire 2BHK mood far more than costly over-layered bedroom POP drops.",
-      },
-      {
-        icon: "fa-sliders-h",
-        title: "Engineered European Hardware",
-        description:
-          "Never compromise on kitchen tandem boxes or heavy sliding tracks—Blum & Hettich runners are engineered for smooth, reliable daily motion over long-term use.",
+          "Living/dining perimeter gypsum coves, recessed LED downlights, switchboard shifting, and two-coat washable emulsion account for ₹1.5L–₹4.5L in turnkey plans.",
       },
     ],
-    projectsLabel: "Real 2BHK Budgets",
-    projectsTitle: "3 Real 2BHK Bangalore Projects & Exact Scopes",
+    scopeClarification: {
+      label: "Scope Transparency",
+      title: "What Full-Home 2BHK Packages Include vs Separate Quotation Items",
+      subtitle:
+        "Clear package boundaries keep Bengaluru homeowners protected from unexpected mid-project add-on bills.",
+      inBadge: "Included in 2BHK Turnkey Range",
+      outBadge: "Separate / Requires Formal Quote",
+      inScopeTitle: "Core Woodwork, Finishes & Site Prep",
+      inScopeItems: [
+        "L-shaped or parallel modular kitchen woodwork in BWP 710 wet carcass + quartz countertop",
+        "2 ceiling-height bedroom wardrobes with overhead lofts and branded Hettich or Blum soft-close channels",
+        "Living TV media unit, compact foyer shoe/mirror console & standard pooja recess joinery",
+        "Living and dining perimeter gypsum false ceiling with LED strip/spot points and internal looping",
+        "Interior wall putty touch-ups, two-coat royal emulsion painting & deep handover cleaning",
+      ],
+      outOfScopeTitle: "Exclusions Outside Base Indicative Ranges",
+      outOfScopeItems: [
+        "Kitchen appliances (built-in ovens, hobs, chimneys, dishwashers & refrigerators) quoted by brand selection",
+        "Loose movable furniture (sofas, dining tables, mattresses & accent chairs—optional via Restly/Veracasa)",
+        "Civil wall demolition, balcony enclosed glazing, tile replacement or builder bathroom waterproofing",
+        "Decorative chandeliers, loose curtain drapery fabric & applicable statutory GST charges",
+      ],
+    },
+    serviceLinksSection: {
+      label: "Explore 2BHK Capabilities",
+      title: "Compare Kitchen, Wardrobe & Completed 2BHK Solutions",
+      subtitle:
+        "Dive deeper into dedicated modular specifications and completed Bengaluru homes in our portfolio.",
+      links: [
+        {
+          category: "Kitchen Breakdown",
+          title: "Modular Kitchen Pricing Guide",
+          description:
+            "Compare L-shape vs parallel 2BHK kitchen layouts, tall larders, and BWP 710 vs HDHMR pricing.",
+          href: "/modular-kitchen-design-and-pricing",
+        },
+        {
+          category: "Wardrobe Systems",
+          title: "Wardrobes in Bangalore",
+          description:
+            "Explore ceiling-flush hinged wardrobes vs Aristo sliding glass systems for compact 2BHK rooms.",
+          href: "/wardrobes-bangalore",
+        },
+        {
+          category: "Turnkey Process",
+          title: "End-to-End Services",
+          description:
+            "Review how our single-point design, factory production, and 45-day installation flow works.",
+          href: "/services",
+        },
+        {
+          category: "Completed Work",
+          title: "View Completed Portfolio",
+          description:
+            "Browse unfiltered handover photography from apartments and residences executed across Bengaluru.",
+          href: "/portfolio",
+        },
+      ],
+    },
+    projectsLabel: "Completed Apartment Reference",
+    projectsTitle: "Completed Bengaluru Residences & 2BHK Finish Standards",
     projectsSubtitle:
-      "See what different 2BHK budgets actually delivered inside real Bangalore apartments.",
+      "Verified handover photography illustrating how Essential laminates, custom color cabinetry, and Signature BWP kitchens execute on site (no fabricated flat invoices).",
     projects: [
       {
-        title: "Whitefield 1,180 sq.ft. Smart Minimalist 2BHK",
-        location: "Prestige Lakeside, Whitefield · 1,180 sq.ft.",
-        scope: "Essential Package · Modular Kitchen + 2 Wardrobes + TV Wall + Ceiling",
-        budget: "₹11.8 Lakhs",
-        timeline: "38 Days",
-        image: "/images/expk4.webp",
+        title: "Pashmina Waterfront — Bedroom, Wardrobe & Study Niche",
+        location: "Old Madras Rd, Battarahalli · Completed Residence",
+        scope: "Full Bedroom Suite · Hinged Wardrobe, Integrated Study & Wall Moulding",
+        budget: "Completed Handover",
+        timeline: "16-Photo Gallery",
+        image: "/portfolio-galleries/pashmina/thumb/01.webp",
         summary:
-          "Delivered full ceiling-height frosted laminate wardrobes, warm walnut kitchen cabinetry topped in Carrara quartz, a minimal TV media ledge with wire concealment, and crisp warm LED coves across the living lounge.",
-        materials: ["BWP 710 + HDHMR", "Hettich Tandem Kitchen", "Textured Walnut Laminates", "White Nano-Quartz"],
+          "Demonstrates clean space allocation ideal for 2BHK second bedrooms: slim open-book shelving integrated beside a matte neutral hinged wardrobe, compact desk workstation, and upholstered headboard against subtle wainscoted wall trim.",
+        materials: ["Matte Neutral Laminates", "Built-in Study Desk", "Open Display Shelving", "Soft-Close Hinges"],
       },
       {
-        title: "Sarjapur Road 1,280 sq.ft. Signature Fluted 2BHK",
-        location: "Assetz 63° East, Sarjapur · 1,280 sq.ft.",
-        scope: "Signature Luxury · Fluted Island/Breakfast + Aristo Slider + WFH Desk",
-        budget: "₹16.4 Lakhs",
-        timeline: "44 Days",
-        image: "/images/ver3.jpg",
+        title: "DNR Casablanca — Expressive Living & Fluted Vitrine",
+        location: "Bengaluru Residential · Completed Residence",
+        scope: "Living Room Millwork · Arched TV Backdrop & Fluted Glass Crockery",
+        budget: "Completed Handover",
+        timeline: "14-Photo Gallery",
+        image: "/portfolio-galleries/dnr/thumb/01.webp",
         summary:
-          "Elevated a classic 2BHK floorplan using vertical fluted walnut TV cladding, an Aristo aluminum–tinted glass master wardrobe, cantilevered study niche in Bedroom 2, and dimmable profile lights.",
-        materials: ["Aristo Smoked Slider", "Fluted Walnut Wall", "Blum Legrabox Kitchen", "Velvet Wall Paint"],
+          "Showcases how smart living-room focal detailing transforms apartment footprints—custom curved dual-tone TV wall cladding with indirect warm cove strips paired beside a rounded fluted-glass tall crockery cabinet.",
+        materials: ["Custom PU / Laminate Pair", "Fluted Glass Cabinet", "Concealed TV Conduit", "Warm Cove LED Strip"],
       },
       {
-        title: "Indiranagar Executive Atelier 2BHK",
-        location: "HAL 2nd Stage · 1,320 sq.ft.",
-        scope: "Bespoke Italian · Matte PU Kitchen + Veneer Walls + Island Seating",
-        budget: "₹21.5 Lakhs",
-        timeline: "45 Days",
-        image: "/hero/hero-4.webp",
+        title: "Mahesh & Priya — BWP Modular Kitchen & Breakfast Utility",
+        location: "Banashankari · Completed Residence",
+        scope: "Modular Kitchen · Sage Lower Gola Run, Loft & Oven Tower",
+        budget: "Verified Portfolio",
+        timeline: "14-Photo Gallery",
+        image: "/portfolio-galleries/bengaluru/thumb/04.webp",
         summary:
-          "Crafted for a young couple seeking Boffi-inspired calm—featuring zero-handle matte charcoal PU kitchen drawers, backlit walnut niches, concealed pooja joinery, and boutique master dressing lighting.",
-        materials: ["Charcoal Matte PU", "Backlit Lit Vitrine", "Natural Walnut Veneer", "Micro-Track Lighting"],
+          "Highlights everyday Indian durability: BWP 710 wet base cabinetry in handleless Gola profiles, engineered quartz countertop, slanted black hood chimney, tall oven column with woven pantry drawers, and black-framed fluted glass overhead lofts.",
+        materials: ["BWP 710 Marine Ply", "Engineered Quartz Top", "Fluted Glass Lofts", "Tall Oven & Pantry Column"],
       },
     ],
-    pricingLabel: "Package Comparison",
-    pricingTitle: "2BHK Interior Design Packages (2026 Rates)",
+    pricingLabel: "Verified 2BHK Package Pricing",
+    pricingTitle: "2BHK Interior Packages in Bangalore (Calculator Parity)",
     pricingSubtitle:
-      "Consistent with Insignia Living's Interactive Cost Calculator estimates for Bengaluru 2BHK flats.",
+      "Exact indicative tier bands powered by Insignia Living's Interactive Cost Calculator (2 BHK selection).",
+    pricingGuideLinks: [
+      { label: "3BHK Interior Cost Guide", href: "/3bhk-interior-design-cost" },
+      { label: "Modular Kitchen Pricing Guide", href: "/modular-kitchen-design-and-pricing" },
+      { label: "Launch Standalone Calculator", href: "/cost-calculator?type=home&bhk=2BHK" },
+      { label: "Whitefield Experience Studio", href: "/interior-designers-in-whitefield" },
+    ],
     pricingTiers: [
       {
         id: "essential",
         name: "Essential 2BHK",
         priceRange: "₹9.5L – ₹14.5L",
-        rateNote: "Most Practical Complete Setup",
-        idealFor: "2BHK flats (950–1,200 sq.ft.) needing durable factory finish & core storage.",
+        rateNote: "Matches Essential 2BHK Calculator Tier (1.0x)",
+        idealFor: "950–1,200 sq.ft. 2BHK flats prioritising BWP 710 wet-zone strength & sealed loft storage.",
         inclusions: [
-          "L / Parallel Kitchen (BWP Ply + laminate shutters + baskets)",
+          "L / Parallel kitchen (BWP IS:710 wet boxes + laminate shutters + quartz counter)",
           "2 Floor-to-ceiling wardrobes with sealed overhead lofts",
-          "Living TV unit + Entryway foyer shoe & mirror console",
-          "Living & dining perimeter POP ceiling with LED spots",
-          "2-coat royal emulsion painting & hardware warranty",
+          "Living TV media console + entry foyer shoe & mirror unit",
+          "Living & dining perimeter gypsum false ceiling with LED spots",
+          "Two-coat royal emulsion painting & Hettich soft-close hardware",
         ],
       },
       {
         id: "signature",
         name: "Signature Luxury 2BHK",
-        badge: "Best Balance of Craft & Value",
+        badge: "Most Balanced 2BHK Upgrade",
         priceRange: "₹13.3L – ₹20.3L",
-        rateNote: "Upgrade Finishes + Glass Profiles",
-        idealFor: "Homeowners living long-term wanting warm veneers, acrylics & designer lighting.",
+        rateNote: "Matches Signature Luxury 2BHK Tier (1.4x)",
+        idealFor: "1,150–1,350 sq.ft. homeowner-occupied apartments adding acrylic/PU, glass & profile light.",
         inclusions: [
-          "Acrylic / matte PU kitchen with quartz backsplash & tall unit",
-          "Aristo fluted/tinted glass wardrobe in Master Bedroom",
-          "Fluted wall cladding, backlit pooja cabinet & study nook",
-          "Architectural profile strips, chandelier points & curtain pelmets",
-          "Soft-close Blum / Hettich hardware across every drawer",
+          "Acrylic or matte PU kitchen with quartz backsplash & tall pantry tower",
+          "Aristo fluted or tinted aluminium-glass wardrobe in Master Bedroom",
+          "Fluted wall cladding, backlit pooja cabinet & integrated WFH study nook",
+          "Architectural profile strips, concealed curtain pelmets & bathroom vanities",
+          "Blum / Hettich soft-close drawers & dedicated site supervision",
         ],
       },
       {
         id: "italian",
         name: "Bespoke Italian 2BHK",
         priceRange: "₹17.6L – ₹26.8L",
-        rateNote: "European Veneers & Monolithic Stone",
-        idealFor: "Compact penthouses or bespoke residences curated around European aesthetics.",
+        rateNote: "Matches Bespoke Italian 2BHK Tier (1.85x)",
+        idealFor: "Executive 2BHK residences seeking European timber veneers, stone slabs & matte PU.",
         inclusions: [
-          "Imported bookmatched veneers & multi-coat Italian lacquer",
-          "Seamless G-profile handleless cabinetry & corner magic racks",
-          "Stone-clad feature TV wall & custom leather headboard joinery",
-          "Integrated smart dimming scenes & Veracasa dining piece styling",
-          "Dedicated senior design partner + 10-year structural cover",
+          "Bookmatched natural veneers & multi-coat Italian satin/matte PU lacquer",
+          "Seamless G-profile handleless cabinetry & corner magic cargo systems",
+          "Stone-clad feature TV wall & bespoke upholstered headboard joinery",
+          "Integrated dimmable scene drivers & curated Veracasa/Restly pieces option",
+          "Senior design oversight through final handover cleaning",
         ],
       },
     ],
-    breakdownTitle: "Room-by-Room 2BHK Cost Breakdown",
-    breakdownSubtitle: "Where every rupee goes inside a standard 1,150 sq.ft. Bangalore 2BHK.",
+    breakdownTitle: "Room-by-Room 2BHK Interior Cost Breakdown",
+    breakdownSubtitle:
+      "Indicative allocation across a standard 1,150 sq.ft. Bangalore 2BHK—summing cleanly to our three full-home package tiers.",
+    breakdownCaption:
+      "2BHK Room-by-Room Cost Breakdown (Essential ₹9.5L–₹14.5L, Signature ₹13.3L–₹20.3L, Italian ₹17.6L–₹26.8L).",
     costBreakdown: [
       {
-        zone: "Modular Kitchen (Counter, Lower & Overhead)",
-        essential: "₹2.8L – ₹3.8L",
+        zone: "Modular Kitchen (Base, Wall, Lofts & Quartz)",
+        essential: "₹3.0L – ₹4.2L",
         signature: "₹4.2L – ₹5.8L",
-        italian: "₹6.0L – ₹8.5L",
-        notes: "Covers bottom cabinets, wall units, oil pull-out, cutlery tray & quartz top.",
+        italian: "₹5.5L – ₹7.8L",
+        notes: "Bundled full-home kitchen rate; standalone 2BHK Kitchen Calculator starts ₹3.2L–₹9.6L including isolated mobilization.",
       },
       {
-        zone: "Master Bedroom (Wardrobe, Loft & Vanity)",
-        essential: "₹1.7L – ₹2.4L",
-        signature: "₹2.6L – ₹3.8L",
-        italian: "₹4.0L – ₹6.0L",
-        notes: "Approx. 8–10 ft width full-height wardrobe + integrated dressing mirror unit.",
+        zone: "Master Bedroom (Wardrobe, Dressing & Headboard)",
+        essential: "₹1.9L – ₹2.8L",
+        signature: "₹2.6L – ₹3.9L",
+        italian: "₹3.5L – ₹5.2L",
+        notes: "Full-height ~8–10 ft wardrobe + loft shutters + compact dressing mirror console.",
       },
       {
-        zone: "Guest / Kids Bedroom (Wardrobe + Study)",
-        essential: "₹1.5L – ₹2.1L",
-        signature: "₹2.3L – ₹3.4L",
-        italian: "₹3.6L – ₹5.2L",
-        notes: "Includes sliding/hinged shutter loft + compact study ledge & wall shelves.",
+        zone: "Guest / Kids Bedroom (Wardrobe & Study Ledge)",
+        essential: "₹1.5L – ₹2.4L",
+        signature: "₹2.1L – ₹3.4L",
+        italian: "₹2.8L – ₹4.5L",
+        notes: "Hinged or slider wardrobe with loft + wall-mounted WFH or kids study counter.",
       },
       {
-        zone: "Living TV Feature Wall, Dining & Foyer",
-        essential: "₹1.8L – ₹2.5L",
-        signature: "₹2.8L – ₹4.2L",
-        italian: "₹4.4L – ₹6.5L",
-        notes: "TV backdrop panelling, hanging console, entry foyer shoe seat & pooja niche.",
+        zone: "Living Room TV Wall, Dining & Entry Foyer",
+        essential: "₹1.6L – ₹2.6L",
+        signature: "₹2.3L – ₹3.7L",
+        italian: "₹3.1L – ₹4.8L",
+        notes: "TV feature backing, floating console, foyer shoe bench & compact pooja niche.",
       },
       {
-        zone: "False Ceiling, Lighting, Electrical & Painting",
-        essential: "₹1.7L – ₹2.4L",
-        signature: "₹2.6L – ₹3.6L",
-        italian: "₹3.8L – ₹5.5L",
-        notes: "Gypsum coves, dimmable COB spotlights, electrical looping & wall painting.",
+        zone: "False Ceiling, Lighting, Electrical & Wall Paint",
+        essential: "₹1.5L – ₹2.5L",
+        signature: "₹2.1L – ₹3.5L",
+        italian: "₹2.7L – ₹4.5L",
+        notes: "Perimeter gypsum coves, COB spotlights, switchboard shifting & two-coat emulsion.",
       },
     ],
+    breakdownTotals: {
+      zone: "Total Indicative 2BHK Full-Home Budget",
+      essential: "₹9.5L – ₹14.5L",
+      signature: "₹13.3L – ₹20.3L",
+      italian: "₹17.6L – ₹26.8L",
+      notes: "Exact match to Interactive Home Cost Calculator (2 BHK). Excludes loose furniture, appliances & GST.",
+    },
+    calculatorIntegration: {
+      heading: "Live Cost Calculator Comparison for 2 BHK Residences",
+      description:
+        "All figures below come straight from Insignia Living's Interactive Cost Calculator (2 BHK)—letting you compare bundled turnkey packages vs standalone kitchen or wardrobe scopes.",
+      ctaLabel: "Launch 2BHK Cost Calculator",
+      standaloneLabel: "Open Full Calculator Page",
+      standaloneHref: "/cost-calculator?type=home&bhk=2BHK",
+      metrics: [
+        {
+          label: "2BHK Full Home",
+          essential: "₹9.5L – ₹14.5L",
+          signature: "₹13.3L – ₹20.3L",
+          italian: "₹17.6L – ₹26.8L",
+        },
+        {
+          label: "Standalone Kitchen",
+          essential: "₹3.2L – ₹5.2L",
+          signature: "₹4.5L – ₹7.3L",
+          italian: "₹5.9L – ₹9.6L",
+        },
+        {
+          label: "Standalone Wardrobes",
+          essential: "₹2.6L – ₹4.2L",
+          signature: "₹3.6L – ₹5.9L",
+          italian: "₹4.8L – ₹7.8L",
+        },
+      ],
+    },
+    materialComparisonSection: {
+      label: "Materials & Hardware",
+      title: "Material & Finish Comparison Across 2BHK Tiers",
+      subtitle:
+        "Understand which board core, shutter surface, and hardware drives longevity and price changes inside a 2BHK home.",
+      caption:
+        "2BHK Core Board, Shutter Finish, Hardware & Countertop Comparison.",
+      rows: [
+        {
+          element: "Carcass Core Board",
+          essential: "BWP IS:710 wet zones + MR/HDHMR dry",
+          signature: "BWP IS:710 wet zones + calibrated HDHMR",
+          italian: "Full BWP IS:710 / calibrated HDHMR spec",
+          notes: "BWP prevents sink-area swelling during Bengaluru monsoons while HDHMR holds screws cleanly on wardrobe tall doors.",
+        },
+        {
+          element: "Shutter Surface Finish",
+          essential: "High-pressure matte/textured laminates",
+          signature: "Acrylic / satin PU kitchen + fluted glass",
+          italian: "Multi-coat matte PU lacquer & timber veneers",
+          notes: "Single biggest visible cost lever—pairing acrylic in kitchen with matte laminate in Bedroom 2 preserves budget.",
+        },
+        {
+          element: "Hardware & Wardrobe Tracks",
+          essential: "Hettich German soft-close channels",
+          signature: "Blum / Hettich + Aristo aluminium sliders",
+          italian: "Blum Legrabox + custom concealed lighting rails",
+          notes: "Upgraded channels carry heavy cookware smoothly; Aristo slimline aluminium prevents warping on tall 8-ft sliders.",
+        },
+        {
+          element: "Countertops & Backsplash",
+          essential: "Granite or entry Nano-White quartz",
+          signature: "Engineered Calacatta / Nano quartz",
+          italian: "Full-slab veined quartz & monolithic stone",
+          notes: "Engineered non-porous quartz resists turmeric and oil stains better than porous soft marble in daily cooking.",
+        },
+      ],
+    },
+    pricingFactorsSection: {
+      label: "What Moves Your Quote",
+      title: "5 Key Factors Affecting Final 2BHK Interior Pricing",
+      subtitle:
+        "Two identical 1,150 sq.ft. 2BHK apartments can still vary by ₹3L–₹6L based on these practical measurements and finish choices.",
+      factors: [
+        {
+          impact: "Primary Lever",
+          title: "Woodwork Surface Area & Loft Coverage",
+          description:
+            "Adding full ceiling-flush lofts up to 9–10 ft slab height, utility overhead boxes, and tall kitchen larders increases square-footage compared to open shelves.",
+        },
+        {
+          impact: "Finish Choice",
+          title: "Laminate vs Acrylic vs Matte PU Lacquer",
+          description:
+            "High-pressure laminates offer maximum abrasion durability in Essential packages; acrylic and multi-layer spray PU finishes add depth and reflect Signature/Italian budgets.",
+        },
+        {
+          impact: "Space Engineering",
+          title: "Hinged vs Aristo Sliding Glass Wardrobes",
+          description:
+            "Where bed-to-wall clearance exceeds 30 inches, hinged shutters keep costs controlled. Tight passages benefit from Aristo aluminium sliders, which add track and framed glass cost.",
+        },
+        {
+          impact: "Site Modifications",
+          title: "False Ceiling Area & Electrical Shifting",
+          description:
+            "Confining gypsum drops to living/dining perimeter coves keeps ceilings compact, whereas full-bedroom POP drops, recessed tracks, and chasing switchboards raise electrical budgets.",
+        },
+        {
+          impact: "Bundling Efficiency",
+          title: "Full-Home Turnkey vs Room-by-Room Work",
+          description:
+            "Bundling kitchen, 2 bedrooms, and living unit lowers per-room transport, supervision, and batch factory cutting overhead compared to standalone kitchen-only upgrades.",
+        },
+        {
+          impact: "Utility Upgrades",
+          title: "Tall Pantry Units & Corner Carousels",
+          description:
+            "Mechanised corner magic units, oil pull-outs, built-in OTG/dishwasher housings, and concealed tall pantry hardware add meaningful daily ergonomics above basic shelf carcasses.",
+        },
+      ],
+    },
+    budgetTipsSection: {
+      label: "Smart Allocation",
+      title: "4 Practical Budget Planning Tips for Bangalore 2BHK Owners",
+      subtitle:
+        "Stretch every rupee toward durability and visual impact without cutting corners on core boards.",
+      tips: [
+        {
+          num: "01",
+          title: "Apply the 70/30 Finish Split",
+          description:
+            "Allocate acrylic, fluted glass sliders, or PU finishes to your kitchen and living hero wall/master bedroom—and keep Bedroom 2 and sealed lofts in crisp matte laminates matching the exact colour palette.",
+        },
+        {
+          num: "02",
+          title: "Lock Hinged Doors Where Clearance Permits",
+          description:
+            "Use hinged shutters in bedrooms with generous side aisles instead of paying extra for sliding aluminum tracks in both bedrooms; invest those savings into kitchen Blum drawers and quartz counters.",
+        },
+        {
+          num: "03",
+          title: "Keep Ceilings Clean & Architectural",
+          description:
+            "Choose neat perimeter gypsum coves and glare-free spotlights in living and dining halls while retaining flat slab paint plus directional sconces in bedrooms to avoid unnecessary ceiling spends.",
+        },
+        {
+          num: "04",
+          title: "Finalise Appliance Cut-Outs Before Factory Cut",
+          description:
+            "Share exact chimney hood widths, microwave/oven depths, and RO filter placement during 3D freeze so wet-zone wiring and BWP ply cut-outs happen once with zero mid-site rework charges.",
+        },
+      ],
+    },
     reviewsLabel: "Real 2BHK Homeowners",
     reviewsTitle: "2BHK Customer Stories Across Bangalore",
-    reviewsSubtitle: "Real reviews from families who completed 2BHK apartments with Insignia Living.",
+    reviewsSubtitle: "Genuine verified reviews from families who completed 2BHK apartments with Insignia Living.",
     reviews: [
       {
         author: "Raj Kumar Sarode",
@@ -1224,21 +2120,51 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     ],
     faqs: [
       {
-        question: "What is a realistic starting budget for a good-quality 2BHK in Bangalore?",
+        question: "What is the realistic 2BHK interior design cost in Bangalore?",
         answer:
-          "For genuine factory-made BWP/HDHMR modular woodwork, branded Hettich/Blum hardware, quartz counter, basic ceiling lighting, and painting across 1,050–1,250 sq.ft., plan for ₹9.5 Lakhs – ₹13.5 Lakhs.",
+          "For genuine factory-machined cabinetry in Bengaluru (950–1,350 sq.ft.), verified packages span ₹9.5L–₹14.5L (Essential), ₹13.3L–₹20.3L (Signature Luxury), and ₹17.6L–₹26.8L (Bespoke Italian), matching our Cost Calculator tiers across kitchen, 2 wardrobes, living wall, ceiling, and painting.",
       },
       {
-        question: "How can I make my 2BHK look architectural without stretching to ₹22L+?",
+        question: "How much does just the modular kitchen cost in a 2BHK flat?",
         answer:
-          "Spend on one sculptural hero wall (fluted walnut + hidden TV strip in living), Aristo tinted glass wardrobe shutters on the Master Bedroom, and keep Guest Room and utility areas in clean matte textured laminates.",
+          "Inside a full-home 2BHK package, the modular kitchen typically accounts for ₹3.0L–₹4.2L (Essential) up to ₹5.5L–₹7.8L (Italian). If booked purely standalone via our Kitchen Cost Calculator, 2BHK modular kitchens estimate ₹3.2L–₹5.2L (Essential) to ₹5.9L–₹9.6L (Italian).",
       },
       {
-        question: "Does the Insignia Cost Calculator give the same numbers for 2BHK?",
+        question: "What do 2BHK bedroom wardrobes cost in Bangalore?",
         answer:
-          "Yes! Launch our Home Interior Cost Calculator below and select '2 BHK' plus your locality to test Essential (₹9.5L–₹14.5L), Signature (₹13.3L–₹20.3L), and Bespoke Italian (₹17.6L–₹26.8L) tiers instantly.",
+          "Across a Master plus Guest/Kids bedroom within full-home execution, complete bedroom scopes (wardrobes, lofts, dresser mirror & study shelf) typically span ₹3.4L–₹5.2L (Essential) up to ₹6.3L–₹9.7L (Italian). Standalone 2BHK wardrobe woodwork estimates ₹2.6L–₹7.8L via our Wardrobe Cost Calculator.",
+      },
+      {
+        question: "Does the Insignia Cost Calculator match the package numbers on this page?",
+        answer:
+          "Yes—clicking 'Calculate 2 BHK Budget' or visiting /cost-calculator?type=home&bhk=2BHK uses the exact same Essential (₹9.5L–₹14.5L), Signature (₹13.3L–₹20.3L), and Bespoke Italian (₹17.6L–₹26.8L) formula and matches the sum of all 5 zones in our room breakdown table.",
+      },
+      {
+        question: "Why do some quotes advertise ₹4.5L–₹5L for 2BHK interiors?",
+        answer:
+          "Ultra-low teaser quotes almost always omit loft shutters, wet-zone IS:710 BWP marine ply, quartz counters, soft-close channels, false ceilings, electrical shifting, deep cleaning, and wall painting—leading to sharp escalation once on-site measurements happen.",
+      },
+      {
+        question: "What is excluded from indicative 2BHK full-home package budgets?",
+        answer:
+          "Built-in kitchen appliances (chimney, hob, OTG, fridge, dishwasher), loose furniture (sofa, beds, mattresses, dining table), major civil demolition/tiling, chandeliers, and statutory GST are excluded from indicative modular packages and require separate line-item selection.",
+      },
+      {
+        question: "Can we customise materials between rooms inside the same 2BHK package?",
+        answer:
+          "Yes. Many Bengaluru homeowners choose Signature acrylic/quartz finishes in the kitchen and an Aristo glass slider in the Master Suite while keeping Bedroom 2 in textured Essential laminate—reflected transparently in your signed itemised BOQ.",
+      },
+      {
+        question: "How long does a full turnkey 2BHK apartment execution take?",
+        answer:
+          "Design & 3D material freeze typically take 2–3 weeks. Once drawings and laminates/PU shades are signed off, factory production and apartment installation generally target 38–45 days depending on gated society work rules and ceiling work.",
       },
     ],
+    studioBarTitle: "Experience Studio & Cost Consultations (Whitefield)",
+    finalCtaLabel: "Free 2BHK Floorplan Estimate & Studio Walkthrough",
+    finalCtaTitle: "Plan Your 2BHK Bangalore Budget With Zero Hidden Costs",
+    finalCtaSubtitle:
+      "Share your 2BHK floorplan on WhatsApp or visit our Palm Meadows studio in Whitefield to inspect BWP cores, shutters, and hardware before signing a rupee.",
     relatedSlugs: [
       "3bhk-interior-design-cost",
       "modular-kitchen-design-and-pricing",
@@ -1251,109 +2177,187 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "3bhk-interior-design-cost",
     category: "pricing",
     navTitle: "3BHK Interior Design Cost",
-    metaTitle: "3BHK Interior Design Cost in Bangalore (2026 Room Breakdown) | Insignia Living",
+    metaTitle: "3BHK Interior Design Cost in Bangalore | Packages & Breakdown",
     metaDescription:
-      "Detailed 3BHK interior design cost breakdown in Bangalore (₹14L to ₹40.7L). Itemized room pricing table, completed 3BHK project case studies, hardware comparison, and client reviews.",
-    heroEyebrow: "2026 Comprehensive Cost Guide · Bangalore",
-    heroTitle: "3BHK Interior Design Cost",
+      "How much does a 3BHK interior design cost in Bangalore? Compare turnkey 3BHK packages (₹14.0L–₹40.7L), room-by-room breakdown and apartment cost calculator.",
+    heroEyebrow: "Transparent 3BHK Cost Guide · Bangalore",
+    heroTitle: "3BHK Interior Design Cost in Bangalore",
     heroSubtitle:
-      "From ₹14.0 Lakhs turnkey Essential to ₹40.7 Lakhs Bespoke Italian—room-by-room clarity for 1,450–2,250 sq.ft. Bangalore residences.",
+      "Clear room-by-room 3BHK interior design cost in Bangalore from ₹14.0L Essential to ₹40.7L Bespoke Italian across kitchens, three bedrooms, living/dining, foyers, vanities, and ceilings.",
     heroImage: "/hero/hero-2.webp",
+    heroCtaLabel: "Book Free 3BHK Consultation",
+    whatsappCtaLabel: "WhatsApp 3BHK Estimate",
+    whatsappCtaMessage:
+      "Hi Insignia Living, I would like an itemised 3BHK interior design cost estimate for my Bangalore apartment.",
     calculatorType: "home",
+    defaultBhk: "3 BHK",
     quickStats: [
       { value: "₹14.0L–22.0L", label: "Essential 3BHK Package" },
       { value: "₹19.6L–30.8L", label: "Signature Luxury 3BHK" },
       { value: "₹25.9L–40.7L", label: "Bespoke Italian 3BHK" },
-      { value: "45–50d", label: "Factory Turnkey Completion" },
+      { value: "45–50d", label: "Factory Turnkey SLA" },
     ],
-    introLabel: "Full-Home Budgeting",
-    introTitle: "Planning Your Bangalore 3BHK Without Mid-Project Cost Overruns",
+    introLabel: "Full-Home 3BHK Budgeting",
+    introTitle: "3BHK Interior Design Cost & Room-Wise Planning Across Bangalore",
+    directAnswerBox: {
+      label: "Direct Cost Answer",
+      question: "What is the full-home 3BHK interior design cost in Bangalore?",
+      summary:
+        "For standard 1,450–2,250 sq.ft. Bangalore 3BHK apartments, indicative turnkey packages range from ₹14.0L–₹22.0L (Essential) and ₹19.6L–₹30.8L (Signature Luxury) up to ₹25.9L–₹40.7L (Bespoke Italian). Standalone 3BHK kitchen estimates run ₹4.5L–₹13.9L, and standalone 3BHK wardrobe woodwork estimates ₹4.0L–₹12.6L.",
+      calculatorSummary:
+        "All tiers align exactly with Insignia Living's Apartment Interior Cost Calculator; formal binding quotations follow on-site measurement and signed BOQ approval.",
+    },
     introParagraphs: [
-      "Across Bengaluru's prime residential projects (1,450–2,250 sq.ft.), a 3BHK home typically combines a larger kitchen with utility balcony, dedicated dining–crockery zone, foyer privacy partition, 3 bedroom wardrobes, a work-from-home desk, and full living lighting.",
-      "Unexpected price hikes usually happen when initial vendor estimates skip stone thickness upgrades, tall loft depth, electrical re-wiring for false ceilings, or glass wardrobe hardware. Our line-by-line BOQ locks every inch and fixture before manufacturing begins.",
+      "Across East, North, and South Bengaluru residential towers (1,450–2,250 sq.ft.), a 3BHK interior package covers substantially more linear footage than a 2BHK: a utility-adjoining L or U kitchen, dedicated crockery or breakfast bar counter, entry privacy foyer partition, three full-height wardrobes, WFH study desks, three bathroom vanities, and living–dining ceiling electricals.",
+      "Unexpected budget creep in 3BHK flats usually happens when quotes exclude third-bedroom storage, tall utility cabinets, extra electrical looping across larger ceiling bays, or glass-shutter track hardware upgrades. Every room row below totals transparently to our published package and Cost Calculator ranges.",
     ],
     highlights: [
       {
-        icon: "fa-ruler-combined",
-        title: "Area vs Scope Transparency",
+        icon: "fa-utensils",
+        title: "3BHK Kitchen & Wet Utility",
         description:
-          "Pricing scales accurately across standard 1,500 sq.ft. apartments versus sprawling 2,100+ sq.ft. corner 3BHKs with oversized kitchens and dressing alcoves.",
+          "Bundled 3BHK kitchen woodwork runs ₹3.8L–₹5.5L (Essential) up to ₹6.8L–₹10.2L (Italian), or ₹4.5L–₹13.9L when executed standalone via Kitchen Calculator.",
       },
       {
-        icon: "fa-shield-alt",
-        title: "Fixed BOQ Guarantee",
+        icon: "fa-bed",
+        title: "Three Bedrooms + Vanities",
         description:
-          "Once 3D renders and laminate/PU finishes are signed off, your quoted price remains locked unless you consciously request layout additions.",
+          "Combined Master, Kids & Guest suites plus up to 3 bath vanities allocate ₹5.5L–₹8.8L (Essential) up to ₹10.3L–₹16.2L (Italian); standalone 3BHK wardrobes estimate ₹4.0L–₹12.6L.",
+      },
+      {
+        icon: "fa-layer-group",
+        title: "Living Wall, Pooja & Foyer",
+        description:
+          "Architectural TV wall, pooja unit, foyer screen partition & dining crockery console span ₹2.9L–₹4.7L (Essential) up to ₹5.4L–₹8.7L (Italian).",
       },
       {
         icon: "fa-cog",
-        title: "Blum vs Hettich Hardware",
+        title: "Blum vs Hettich Calibration",
         description:
-          "Essential packages run rugged Hettich German hardware cleanly; Signature & Italian tiers deploy heavy-duty Blum Legrabox drawers & Aristo soft-track glass systems.",
-      },
-      {
-        icon: "fa-clock",
-        title: "Parallel Manufacturing",
-        description:
-          "Modular factory units are cut and edge-banded concurrently while site civil electrical & false ceiling teams complete prep in Bengaluru.",
+          "Essential packages pair BWP 710 wet boxes with Hettich German hardware; Signature & Italian upgrades move into Blum Legrabox drawers & Aristo tinted glass profiles.",
       },
     ],
-    projectsLabel: "3BHK Project Proof",
-    projectsTitle: "3 Completed Bangalore 3BHK Residences & Real Costs",
+    scopeClarification: {
+      label: "Scope Transparency",
+      title: "Included 3BHK Package Work vs Items Requiring Separate Approval",
+      subtitle:
+        "Understanding the exact split between included turnkey woodwork and separate civil, appliance, or loose-furniture items prevents mid-project quote shocks.",
+      inBadge: "Included in 3BHK Turnkey Range",
+      outBadge: "Separate / Management-Approved Quotes",
+      inScopeTitle: "7-Zone Modular & Finishing Scope Included",
+      inScopeItems: [
+        "Modular kitchen + utility cabinets with BWP IS:710 waterproof lower carcass & engineered quartz top",
+        "Floor-to-ceiling wardrobes with sealed lofts across all 3 bedrooms plus up to 2 compact study desks",
+        "Living TV feature console, dedicated foyer shoe/partition unit, dining crockery shelf & pooja enclosure",
+        "Floating marine-ply bathroom vanities with mirrors across 2–3 bathrooms",
+        "Living & dining gypsum false ceiling with recessed LED spots/strips, switch shifting & two-coat emulsion paint",
+      ],
+      outOfScopeTitle: "Items Not Bundled in Base Indicative Packages",
+      outOfScopeItems: [
+        "Kitchen white goods (hob, chimney hood, built-in OTG/microwave, dishwasher & RO units)",
+        "Movable upholstered furniture (sofas, dining chairs/tables, beds & mattresses—customisable via Restly/Veracasa)",
+        "Structural wall knocking, masonry plumbing rerouting, floor tiling or shower glass partitions",
+        "Decorative chandelier drops, motorized blind motors & statutory GST invoices",
+      ],
+    },
+    serviceLinksSection: {
+      label: "Compare 3BHK Services",
+      title: "Explore Dedicated 3BHK Solutions, Kitchens & Wardrobes",
+      subtitle:
+        "Inspect room-level specifications, partner hardware brands, and completed multi-room handovers across Bengaluru.",
+      links: [
+        {
+          category: "3BHK Design Page",
+          title: "3BHK Interior Designers",
+          description:
+            "How our studio unifies kitchens, 3 bedroom suites, lighting, and turnkey timelines under one lead.",
+          href: "/3bhk-interior-designers-bangalore",
+        },
+        {
+          category: "Kitchen Systems",
+          title: "Modular Kitchen Pricing Guide",
+          description:
+            "Explore U-shape, L+tall unit, and dry/wet peninsula kitchen specs suited to 3BHK floorplans.",
+          href: "/modular-kitchen-design-and-pricing",
+        },
+        {
+          category: "Wardrobe Systems",
+          title: "Wardrobes & Walk-In Closets",
+          description:
+            "Compare Aristo fluted glass sliders, column walk-ins, and hinged storage across 3 bedrooms.",
+          href: "/wardrobes-bangalore",
+        },
+        {
+          category: "Completed Work",
+          title: "Completed 3BHK+ Portfolio",
+          description:
+            "Browse real apartment and residence handovers from Hebbal, Jayanagar, Whitefield, and Sarjapur.",
+          href: "/portfolio",
+        },
+      ],
+    },
+    projectsLabel: "Completed 3BHK+ Handovers",
+    projectsTitle: "Completed Bengaluru Residences & 3BHK Finish Examples",
     projectsSubtitle:
-      "Actual executed specifications showcasing how Essential, Signature, and Italian budgets translate inside real homes.",
+      "Verified handover photography from executed Insignia Living homes illustrating how modular kitchens, living millwork, and walk-in systems look in person.",
     projects: [
       {
-        title: "North Bengaluru 1,640 sq.ft. Essential 3BHK",
-        location: "Jakkur · 1,640 sq.ft. 3BHK",
-        scope: "Essential Package · Parallel Kitchen + 3 Wardrobes + Living & Study",
-        budget: "₹16.5 Lakhs",
-        timeline: "43 Days",
-        image: "/images/p6.jpg",
+        title: "Lake Riviera — Glossy Acoustic Modular Kitchen",
+        location: "Bengaluru Residential · Completed Home",
+        scope: "Modular Kitchen · G-Profile Acrylic Fronts, Tall Storage & Quartz Top",
+        budget: "Completed Handover",
+        timeline: "8-Photo Gallery",
+        image: "/portfolio-galleries/embassy-ltd/thumb/02.webp",
         summary:
-          "Maximized serene natural light with clean matte putty grey cabinetry, backlit smoked glass vitrine shelves beside an oak TV wall, seamless study nook, and soft false-ceiling grazing.",
-        materials: ["BWP 710 Marine Core", "Matte Textured Laminates", "Bronze Display Vitrine", "Hettich Tandem Systems"],
+          "Showcases Signature-tier kitchen craftsmanship suited to large 3BHK flats—taupe high-gloss handleless lowers, frosted glass upper display units, illuminated open timber shelves, and under-cabinet LED task lighting.",
+        materials: ["BWP 710 Carcass", "High-Gloss Acrylic", "Frosted Glass Lofts", "Under-Cabinet Task LEDs"],
       },
       {
-        title: "Whitefield 1,920 sq.ft. Signature Luxury 3BHK",
-        location: "Whitefield · 1,920 sq.ft. 3BHK",
-        scope: "Signature Luxury · Fluted Island Kitchen + Aristo Suite + Pooja",
-        budget: "₹24.5 Lakhs",
-        timeline: "45 Days",
-        image: "/images/veracasa-experience-hq.webp",
+        title: "Mr. John Residence — Living Feature Wall & Display Vitrine",
+        location: "Jayanagar, Bengaluru · Completed Home",
+        scope: "Living Room · Full-Height Marble Wall Panels & Smoked Vitrine",
+        budget: "Verified Handover",
+        timeline: "33-Photo Gallery",
+        image: "/portfolio-galleries/whitefield/thumb/03.webp",
         summary:
-          "Anchored the heart of the home with a Calacatta marble waterfall island against fluted floor-to-ceiling walnut tall units, Aristo bronze-framed bedroom slider closets, and warm strip-lit bathroom vanities.",
-        materials: ["Natural Walnut + PU", "Calacatta Quartz", "Aristo Slider Closets", "Blum Hardware"],
+          "Demonstrates architectural living-room balance in full-home Bengaluru handovers: slab marble-look cladding framed in warm wood beading, vertical mirror slit accent, floating drawers, and tinted-glass bar/crockery tower.",
+        materials: ["Marble-Vein Cladding", "Tinted Glass Vitrine", "Concealed Cable Trunk", "Dual-Tone Low Console"],
       },
       {
-        title: "Sarjapur Corner Penthouse 2,200 sq.ft. 3BHK",
-        location: "Sarjapur–ORR · 2,200 sq.ft. 3BHK",
-        scope: "Bespoke Italian · Bookmatched Stone TV + Master Dressing Suite",
-        budget: "₹35.2 Lakhs",
-        timeline: "52 Days",
-        image: "/hero/hero-3.webp",
+        title: "SNN Clermont — Master Suite & Aristo Closet Partition",
+        location: "Hebbal, North Bengaluru · Completed Home",
+        scope: "Master Suite · Indirect Light Wall, Desk & Fluted Closet Divider",
+        budget: "Flagship Handover",
+        timeline: "45-Photo Gallery",
+        image: "/portfolio-galleries/snn-clermont/thumb/32.webp",
         summary:
-          "Boffi-inspired monolithic luxury featuring floor-to-ceiling travertine and fluted oak headboard walls, a dedicated smoked-glass walk-in closet suite, magnetic track lights, and custom Veracasa upholstery.",
-        materials: ["Imported Smoked Veneer", "Bookmatched Travertine", "Backlit Glass Walk-In", "Track Dimming Scenes"],
+          "Illustrates Italian-inspired master-suite detailing—geometric indirect backlighting behind a custom bed wall, sleek desk extension, and full-height Aristo bronze-framed fluted-glass partition leading into a walk-in closet.",
+        materials: ["Aristo Fluted Divider", "Geometric Wall Cove", "Walk-In Closet Tower", "Custom Upholstered Bed"],
       },
     ],
-    pricingLabel: "Transparent Tiers",
-    pricingTitle: "3BHK Interior Design Packages (2026 Rates)",
+    pricingLabel: "Transparent 3BHK Packages",
+    pricingTitle: "3BHK Interior Packages in Bangalore (Calculator Parity)",
     pricingSubtitle:
-      "Exact tier parity with Insignia Living's Interactive Cost Calculator (`3 BHK` option).",
+      "Exact tier alignment with Insignia Living's Interactive Cost Calculator (3 BHK selection across 1,450–2,250 sq.ft. flats).",
+    pricingGuideLinks: [
+      { label: "2BHK Interior Cost Guide", href: "/2bhk-interior-design-cost" },
+      { label: "3BHK Interior Designers", href: "/3bhk-interior-designers-bangalore" },
+      { label: "Launch Standalone 3BHK Calculator", href: "/cost-calculator?type=home&bhk=3BHK" },
+      { label: "Modular Kitchen Pricing Guide", href: "/modular-kitchen-design-and-pricing" },
+    ],
     pricingTiers: [
       {
         id: "essential",
         name: "Essential 3BHK",
         priceRange: "₹14.0L – ₹22.0L",
-        rateNote: "Clean Turnkey Everyday Luxury",
-        idealFor: "Standard 1,450–1,750 sq.ft. 3BHK apartments seeking refined finish and complete functionality.",
+        rateNote: "Matches Essential 3BHK Calculator Tier (1.0x)",
+        idealFor: "1,450–1,750 sq.ft. 3BHK apartments seeking BWP 710/HDHMR durability and full 7-zone functionality.",
         inclusions: [
-          "L / U / Parallel kitchen + utility tall storage + quartz counter",
-          "3 Full-height wardrobes + loft boxes + 2 floating study tables",
-          "Living TV unit, dining crockery shelf & partitioned foyer unit",
-          "Gypsum false ceiling across living & dining + basic wall painting",
-          "Hettich German soft-close channels & 10-year warranty",
+          "L / U / Parallel kitchen (BWP IS:710 wet carcass) + utility tall unit + quartz top",
+          "3 Full-height wardrobes + sealed lofts + up to 2 compact study desks",
+          "Living TV wall, foyer partition shoe cabinet, pooja unit & crockery shelf",
+          "Living & dining perimeter gypsum false ceiling + up to 3 bath vanities",
+          "Hettich soft-close hardware, royal emulsion painting & turnkey supervision",
         ],
       },
       {
@@ -1361,87 +2365,239 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
         name: "Signature Luxury 3BHK",
         badge: "Most Chosen 3BHK Tier",
         priceRange: "₹19.6L – ₹30.8L",
-        rateNote: "Fluted Millwork + Glass Closets",
-        idealFor: "1,700–2,150 sq.ft. family residences upgrading kitchen, master suite & living aesthetics.",
+        rateNote: "Matches Signature Luxury 3BHK Tier (1.4x)",
+        idealFor: "1,700–2,150 sq.ft. family residences upgrading to acrylic/PU kitchens, Aristo sliders & fluting.",
         inclusions: [
-          "High-craft Veracasa acrylic or matte PU kitchen + breakfast peninsula",
-          "Aristo ultra-slim aluminum glass doors in Master Bedroom",
-          "CNC fluted walnut TV monolith + lit brass/marble pooja mandir",
-          "Multi-zone LED profile lighting + bathroom floating vanities",
-          "Blum Legrabox drawers & dedicated senior design supervision",
+          "Veracasa acrylic or matte PU kitchen + breakfast peninsula & tall oven unit",
+          "Aristo slimline aluminium tinted/fluted glass wardrobe in Master Bedroom",
+          "CNC fluted walnut TV monolith + lit glass/marble pooja & dining vitrine",
+          "Profile LED cove dimming + 3 floating BWP bathroom vanities & backlit mirrors",
+          "Blum Legrabox drawers & dedicated Bangalore project supervision",
         ],
       },
       {
         id: "italian",
         name: "Bespoke Italian 3BHK",
         priceRange: "₹25.9L – ₹40.7L",
-        rateNote: "Flagship Architectural Craft",
-        idealFor: "2,000+ sq.ft. luxury sky homes seeking gallery textures, stone slabs & walk-in rooms.",
+        rateNote: "Matches Bespoke Italian 3BHK Tier (1.85x)",
+        idealFor: "2,000+ sq.ft. large 3BHKs seeking natural timber veneers, monolithic stone & glass walk-ins.",
         inclusions: [
-          "Hand-selected European timber veneers & velvet satin Italian PU",
-          "Walk-in glass closet with leather-lined accessory center island",
-          "Monolithic marble cladding on TV wall + blackened steel room dividers",
-          "Smart dimming drivers + custom Restly/Veracasa loose furniture option",
-          "White-glove handover ahead of your Gruhapravesha date",
+          "Bookmatched European veneers & multi-coat velvet satin Italian PU",
+          "Walk-in glass dressing sanctuary with island drawers & leather trays",
+          "Monolithic stone cladding on TV wall + Aristo black steel room dividers",
+          "Multi-zone dimmable track scenes + custom Restly/Veracasa loose furniture option",
+          "Senior design oversight through final handover cleaning",
         ],
       },
     ],
-    breakdownTitle: "Complete 7-Zone 3BHK Cost Table",
-    breakdownSubtitle: "Line-item budgeting reference for a 1,750 sq.ft. 3BHK apartment in Bengaluru.",
+    breakdownTitle: "Complete 7-Zone 3BHK Interior Cost Breakdown",
+    breakdownSubtitle:
+      "Line-item room allocation for a standard ~1,750 sq.ft. Bangalore 3BHK—calibrated so all 7 rooms sum cleanly to our published full-home Cost Calculator tiers.",
+    breakdownCaption:
+      "3BHK 7-Zone Cost Breakdown (Essential ₹14.0L–₹22.0L, Signature ₹19.6L–₹30.8L, Italian ₹25.9L–₹40.7L).",
     costBreakdown: [
       {
         zone: "Modular Kitchen + Wet Utility Cabinets",
-        essential: "₹3.8L – ₹4.8L",
-        signature: "₹5.5L – ₹7.5L",
-        italian: "₹8.2L – ₹12.0L",
-        notes: "Includes tall pantry/OVEN tower, corner mechanism & quartz backsplash.",
+        essential: "₹3.8L – ₹5.5L",
+        signature: "₹5.2L – ₹7.8L",
+        italian: "₹6.8L – ₹10.2L",
+        notes: "Includes BWP wet boxes, tall pantry/oven tower, corner carousel & engineered quartz top (standalone Kitchen Calculator starts ₹4.5L–₹13.9L).",
       },
       {
-        zone: "Master Bedroom (Wardrobe, Bed Wall & Vanity)",
-        essential: "₹2.4L – ₹3.2L",
-        signature: "₹3.6L – ₹5.0L",
-        italian: "₹5.5L – ₹8.5L",
-        notes: "Floor-to-ceiling wardrobe, cushioned headboard wall & dressing unit.",
+        zone: "Master Bedroom (Wardrobe, Headboard & Vanity)",
+        essential: "₹2.2L – ₹3.4L",
+        signature: "₹3.1L – ₹4.8L",
+        italian: "₹4.1L – ₹6.4L",
+        notes: "Full-height sliding or hinged wardrobe, cushioned/panelled headboard wall & dresser unit.",
       },
       {
         zone: "Kids & Guest Bedrooms (2 Wardrobes + Studies)",
-        essential: "₹2.8L – ₹3.8L",
-        signature: "₹4.2L – ₹5.8L",
-        italian: "₹6.0L – ₹8.8L",
-        notes: "Sliding or hinged wardrobes with study tables & open book shelves.",
+        essential: "₹2.6L – ₹4.2L",
+        signature: "₹3.7L – ₹5.8L",
+        italian: "₹4.9L – ₹7.6L",
+        notes: "Two full-height bedroom wardrobes with sealed lofts, study counters & book shelves.",
       },
       {
-        zone: "Living TV Feature Wall & Pooja Unit",
-        essential: "₹1.8L – ₹2.5L",
-        signature: "₹2.8L – ₹4.2L",
-        italian: "₹4.6L – ₹7.0L",
-        notes: "Stone/fluted backdrop, floating low console & backlit carved pooja door.",
+        zone: "Living Room TV Feature Wall & Pooja Unit",
+        essential: "₹1.7L – ₹2.7L",
+        signature: "₹2.4L – ₹3.8L",
+        italian: "₹3.2L – ₹5.0L",
+        notes: "Fluted or stone TV backdrop panelling, floating console & backlit pooja door unit.",
       },
       {
-        zone: "Foyer Partition & Dining Crockery Bar",
-        essential: "₹1.4L – ₹1.9L",
-        signature: "₹2.2L – ₹3.2L",
-        italian: "₹3.5L – ₹5.2L",
-        notes: "Shoe seating bench, glass crockery/wine vitrine & fluted accent mirror.",
+        zone: "Entry Foyer Partition & Dining Crockery Console",
+        essential: "₹1.2L – ₹2.0L",
+        signature: "₹1.7L – ₹2.8L",
+        italian: "₹2.2L – ₹3.7L",
+        notes: "Foyer privacy screen with shoe bench + glass-front dining crockery or bar vitrine.",
       },
       {
-        zone: "3 Bathroom Floating Vanities & Mirrors",
-        essential: "₹0.8L – ₹1.1L",
-        signature: "₹1.2L – ₹1.8L",
-        italian: "₹2.0L – ₹3.0L",
-        notes: "BWP waterproof marine ply cabinets + backlit touch mirrors.",
+        zone: "Bathroom Floating Vanities & Mirrors (Up to 3)",
+        essential: "₹0.7L – ₹1.2L",
+        signature: "₹1.0L – ₹1.7L",
+        italian: "₹1.3L – ₹2.2L",
+        notes: "BWP IS:710 waterproof under-counter vanities paired with LED mirrors.",
       },
       {
-        zone: "False Ceiling, Lighting, Electrical & Paint",
-        essential: "₹2.0L – ₹2.7L",
-        signature: "₹3.0L – ₹4.3L",
-        italian: "₹4.8L – ₹6.8L",
-        notes: "Magnetic/recessed lights, ceiling coves, curtain pelmets & washable paint.",
+        zone: "False Ceiling, Lighting, Electrical & Wall Paint",
+        essential: "₹1.8L – ₹3.0L",
+        signature: "₹2.5L – ₹4.1L",
+        italian: "₹3.4L – ₹5.6L",
+        notes: "Gypsum ceiling coves, magnetic/recessed spots, switch looping & two-coat emulsion.",
       },
     ],
+    breakdownTotals: {
+      zone: "Total Indicative 3BHK Full-Home Budget",
+      essential: "₹14.0L – ₹22.0L",
+      signature: "₹19.6L – ₹30.8L",
+      italian: "₹25.9L – ₹40.7L",
+      notes: "Exact parity with Interactive Home Cost Calculator (3 BHK). Excludes loose furniture, appliances & GST.",
+    },
+    calculatorIntegration: {
+      heading: "Live Cost Calculator Comparison for 3 BHK Apartments",
+      description:
+        "All benchmarks below match Insignia Living's Interactive Cost Calculator (3 BHK)—allowing instant side-by-side comparison of complete turnkey homes against standalone kitchen or wardrobe scopes.",
+      ctaLabel: "Launch 3BHK Cost Calculator",
+      standaloneLabel: "Open Full Calculator Page",
+      standaloneHref: "/cost-calculator?type=home&bhk=3BHK",
+      metrics: [
+        {
+          label: "3BHK Full Home",
+          essential: "₹14.0L – ₹22.0L",
+          signature: "₹19.6L – ₹30.8L",
+          italian: "₹25.9L – ₹40.7L",
+        },
+        {
+          label: "Standalone Kitchen",
+          essential: "₹4.5L – ₹7.5L",
+          signature: "₹6.3L – ₹10.5L",
+          italian: "₹8.3L – ₹13.9L",
+        },
+        {
+          label: "Standalone Wardrobes",
+          essential: "₹4.0L – ₹6.8L",
+          signature: "₹5.6L – ₹9.5L",
+          italian: "₹7.4L – ₹12.6L",
+        },
+      ],
+    },
+    materialComparisonSection: {
+      label: "Specifications Compared",
+      title: "3BHK Material, Shutter & Hardware Tier Comparison",
+      subtitle:
+        "Because 3BHK apartments amplify linear wardrobe and ceiling volume, smart specification pairing matters even more than in smaller flats.",
+      caption:
+        "3BHK Core Board, Shutter Finish, Hardware & Feature Wall Comparison.",
+      rows: [
+        {
+          element: "Structural Core Mix",
+          essential: "BWP IS:710 wet zones + HDHMR dry",
+          signature: "BWP IS:710 wet + calibrated HDHMR",
+          italian: "Full BWP IS:710 & dense veneer substrate",
+          notes: "Wet carcasses around kitchen sinks, dishwashers & all 3 baths require BWP marine ply regardless of tier.",
+        },
+        {
+          element: "Kitchen & Bedroom Shutters",
+          essential: "Textured / suede HPL laminates",
+          signature: "Acrylic or satin PU kitchen + fluted glass",
+          italian: "Multi-coat matte Italian PU & veneers",
+          notes: "Combining acrylic kitchen + Aristo master slider with matte laminate guest bedrooms controls 3BHK escalations cleanly.",
+        },
+        {
+          element: "Hardware & Tall Systems",
+          essential: "Hettich soft-close hinges & tandem boxes",
+          signature: "Blum tandem + tall pantry + Aristo sliders",
+          italian: "Blum Legrabox + steel/glass room partitions",
+          notes: "Heavy 3BHK pantries and 8-ft wide wardrobe shutters demand higher load-rated German runners and slimline frames.",
+        },
+        {
+          element: "Countertops & Feature Walls",
+          essential: "Granite / Nano quartz + laminate TV panel",
+          signature: "Calacatta quartz + CNC fluted walnut wall",
+          italian: "Waterfall stone slabs + bookmatched TV wall",
+          notes: "Selecting one sculptural living feature wall delivers stronger spatial depth than over-cladding every bedroom.",
+        },
+      ],
+    },
+    pricingFactorsSection: {
+      label: "Cost Drivers",
+      title: "Why Two Bangalore 3BHK Quotes Can Differ by ₹8L–₹15L",
+      subtitle:
+        "Understanding these six engineering variables prevents misleading per-sq.ft. comparisons across Bengaluru 3BHK layouts.",
+      factors: [
+        {
+          impact: "Floorplan Scale",
+          title: "1,500 sq.ft. Compact vs 2,200+ sq.ft. Corner 3BHK",
+          description:
+            "Corner sky residences add longer kitchen L/island runs, wider dressing alcoves, foyer length, and extra bathroom vanities that scale linear square-footage directly.",
+        },
+        {
+          impact: "Kitchen Architecture",
+          title: "Utility Enclosure, Island Counters & Tall Larders",
+          description:
+            "Moving from an open L-kitchen to an island/peninsula layout plus tall OTG tower and corner magic racks changes both quartz stone consumption and hardware counts.",
+        },
+        {
+          impact: "3-Room Wardrobe Spec",
+          title: "Walk-In Dressing vs Hinged vs Slider Doors",
+          description:
+            "Across 3 bedrooms, converting all three closets to tinted glass sliders instead of hinged doors adds significant Aristo profile, safety glass, and soft-close track cost.",
+        },
+        {
+          impact: "Ceiling & Electrical Volume",
+          title: "Perimeter Coves vs Full-Flat Profile Ceilings",
+          description:
+            "Gypsum coverage across wide 3BHK living–dining corridors, concealed magnetic track profiles, and builder switchboard relocations vary ceiling & wiring line items noticeably.",
+        },
+        {
+          impact: "Wet-Area Quantity",
+          title: "2-Bathroom vs 3-Bathroom Vanity Additions",
+          description:
+            "Three separate waterproof BWP floating vanities, counter cutouts, and LED mirror drops add incremental joinery and electrical work inside 3BHK handovers.",
+        },
+        {
+          impact: "Factory vs Site Carpentry",
+          title: "Automated Edge-Banding vs On-Site Stick-On Work",
+          description:
+            "In-house factory pressing and PUR sealing protect humid kitchen/bath edges and eliminate month-long apartment dust/noise penalties under strict builder society rules.",
+        },
+      ],
+    },
+    budgetTipsSection: {
+      label: "3BHK Planning Playbook",
+      title: "4 Proven Tips to Optimise Your 3BHK Bangalore Budget",
+      subtitle:
+        "Prioritise daily wear zones while keeping architectural continuity from main foyer to all three bedrooms.",
+      tips: [
+        {
+          num: "01",
+          title: "Reserve Premium Finishes for Kitchen, Living & Master Suite",
+          description:
+            "Invest in Signature PU/acrylic, quartz, and Aristo glass in the shared living–kitchen hub and Master Bedroom, while finishing Kid/Guest wardrobes in coordinated matte textured laminates.",
+        },
+        {
+          num: "02",
+          title: "Keep Guest Room Hinged & Phased Study Simple",
+          description:
+            "Avoid cramming heavy wall-to-wall panelling inside a spare guest room; a ceiling-height hinged wardrobe paired with a floating desk ledge keeps the room open and controls budgets.",
+        },
+        {
+          num: "03",
+          title: "Synchronise Civil Prep With Parallel Factory Cutting",
+          description:
+            "Approve 3D views and laminate codes before civil ceiling/electrical work starts so factory module production runs concurrently—trimming project duration toward 45–50 days.",
+        },
+        {
+          num: "04",
+          title: "Compare Line-by-Line BOQs—Not Headline Per-Sq.Ft. Teasers",
+          description:
+            "Ask every vendor whether BWP IS:710 wet cores, loft shutters, soft-close channels, false ceilings, electrical shifting, and painting are inside their headline estimate before comparing totals.",
+        },
+      ],
+    },
     reviewsLabel: "Verified Homeowner Stories",
     reviewsTitle: "What Our 3BHK Clients Experienced",
-    reviewsSubtitle: "Honest Google client feedback and completed full-home installations.",
+    reviewsSubtitle: "Honest Google client feedback and completed multi-room installations.",
     reviews: [
       {
         author: "Siri Shalu",
@@ -1470,26 +2626,56 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     ],
     faqs: [
       {
-        question: "Why does a 3BHK quote vary from ₹14L to ₹35L for the same floorplan?",
+        question: "What is the average 3BHK interior design cost in Bangalore?",
         answer:
-          "Three factors drive the variance cleanly: (1) Surface material—laminate vs multi-layer PU lacquer/natural veneer; (2) Hardware tier—standard channels vs soft-close Blum Legrabox/Aristo tinted glass frames; and (3) Architectural additions like fluted wall cladding, stone TV monoliths, and false ceiling coverage.",
+          "Full-home 3BHK interior packages in Bangalore (1,450–2,250 sq.ft.) run ₹14.0L–₹22.0L (Essential), ₹19.6L–₹30.8L (Signature Luxury), and ₹25.9L–₹40.7L (Bespoke Italian)—exact matches to our Interactive Cost Calculator covering kitchen, 3 bedrooms, living/foyer, bath vanities, ceiling, and paint.",
       },
       {
-        question: "Is it cheaper to hire local carpenters instead of a factory-made turnkey team?",
+        question: "How is cost split across Kitchen, Wardrobes, and Living Room in a 3BHK?",
         answer:
-          "While raw labour initially looks slightly lower, manual hand-glued edge bands frequently peel around kitchens/baths within 2–3 monsoons, electrical/ceiling timelines slip without single-point coordination, and hidden extras erase initial savings. In-house factory calibration avoids site rework completely.",
+          "In a bundled ~1,750 sq.ft. 3BHK, typical Essential-to-Italian ranges allocate ₹3.8L–₹10.2L for Kitchen + Utility, ₹4.8L–₹14.0L combined across all 3 bedrooms, ₹2.9L–₹8.7L across Living TV wall, pooja, foyer, and crockery console, plus vanities and gypsum ceiling lighting.",
       },
       {
-        question: "Can I see an instant 3BHK estimate customized to my society?",
+        question: "Why does standalone 3BHK Kitchen/Wardrobe calculator pricing differ slightly from full-home bundles?",
         answer:
-          "Yes—click 'Launch 3BHK Cost Calculator' below, select 3 BHK and your Bangalore neighborhood, and get an immediate calibrated budget estimate.",
+          "Standalone projects (/cost-calculator?type=kitchen&bhk=3BHK at ₹4.5L–₹13.9L, or wardrobe at ₹4.0L–₹12.6L) absorb independent mobilization, supervision, and delivery overhead. Bundling all 7 zones into a full 3BHK package streamlines logistics and brings room-by-room unit efficiency.",
+      },
+      {
+        question: "Why do two 3BHK quotes vary so widely for the same builder floorplan?",
+        answer:
+          "Three factors drive most variation: shutter surfaces (laminate vs acrylic vs multi-coat PU/veneer), hardware & frame selection (Hettich channels & hinged closets vs Blum Legrabox drawers & Aristo glass sliders), and false ceiling/feature wall extent.",
+      },
+      {
+        question: "What items are NOT included in indicative 3BHK package prices?",
+        answer:
+          "Built-in kitchen appliances (hob, chimney, oven, dishwasher, fridge), loose furniture (sofas, dining tables, beds, mattresses), major wall demolition or floor tiling, decorative chandelier fittings, and GST require separate formal quotation items approved prior to work.",
+      },
+      {
+        question: "Do your 3BHK quotes change after we sign off 3D designs and materials?",
+        answer:
+          "No. Once measurements are verified on site and 3D renders, laminates/PU shades, and line-item BOQ quantities are approved, pricing remains fixed unless you consciously request layout additions.",
+      },
+      {
+        question: "How can I reduce my 3BHK interior budget without dropping wood core quality?",
+        answer:
+          "Never dilute BWP IS:710 wet-zone boards or branded hardware. Instead, blend finishes smartly: use Signature acrylic or glass in the kitchen and Master Bedroom while specifying crisp matte laminates and hinged doors inside Guest/Kid bedrooms and keeping bedroom ceilings simple.",
+      },
+      {
+        question: "Can I calculate an instant 3BHK estimate tailored to my Bangalore locality?",
+        answer:
+          "Yes—click 'Calculate 3 BHK Budget' or open /cost-calculator?type=home&bhk=3BHK, pick your finish tier and residential area (Whitefield, Sarjapur, Hebbal, Banashankari, Jayanagar, Koramangala), and view immediate package parity.",
       },
     ],
+    studioBarTitle: "Experience Studio & Cost Consultations (Whitefield)",
+    finalCtaLabel: "Free 3BHK Estimate & Palm Meadows Showroom",
+    finalCtaTitle: "Plan Your 3BHK Bangalore Interiors With Transparent BOQs",
+    finalCtaSubtitle:
+      "Share your 3BHK builder floorplan on WhatsApp or visit our Whitefield Experience Studio to compare real BWP ply cores, Veracasa kitchens, and Aristo wardrobes before committing.",
     relatedSlugs: [
       "2bhk-interior-design-cost",
       "modular-kitchen-design-and-pricing",
       "interior-designers-in-whitefield",
-      "interior-designers-in-sarjapur-road",
+      "interior-designers-in-north-bangalore",
     ],
   },
 
@@ -1497,173 +2683,411 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "modular-kitchen-design-and-pricing",
     category: "pricing",
     navTitle: "Modular Kitchen Design & Pricing",
-    metaTitle: "Modular Kitchen Design & Pricing in Bangalore | Insignia Living",
+    metaTitle: "Modular Kitchen Price in Bangalore | Layouts & Cost Guide",
     metaDescription:
-      "Boffi-inspired modular kitchen designs and transparent pricing in Bangalore (₹2.2L to ₹14L+). Compare L-shape, parallel, and island layouts, BWP ply vs HDHMR, Blum hardware, and real client reviews.",
-    heroEyebrow: "Veracasa & Aristo Culinary Architecture",
-    heroTitle: "Modular Kitchen Design and Pricing",
+      "Modular kitchen price in Bangalore (₹2.2L–₹13.9L+ for 1BHK–3BHK & villas). Compare L-shaped, U-shaped & parallel layouts, BWP 710 ply and kitchen calculator.",
+    heroEyebrow: "Kitchen Pricing & Material Guide · Bangalore",
+    heroTitle: "Modular Kitchen Cost in Bangalore: Layouts & Pricing",
     heroSubtitle:
-      "Monolithic Italian-inspired culinary spaces engineered for Indian cooking—combining boiling-water-proof cores, bookmatched quartz islands, and European hardware.",
+      "Transparent modular kitchen price benchmarks from ₹2.2L to ₹25.9L calibrated directly to our Kitchen Cost Calculator—comparing L-shaped, U-shaped, parallel, straight, and island layouts alongside BWP 710 materials and hardware.",
     heroImage: "/hero/hero-1.webp",
+    heroCtaLabel: "Book Kitchen BOQ Consult",
+    whatsappCtaLabel: "WhatsApp Kitchen Quote",
+    whatsappCtaMessage:
+      "Hi Insignia Living, I would like to check modular kitchen pricing in Bangalore for my floorplan.",
     calculatorType: "kitchen",
+    defaultBhk: "3 BHK",
     quickStats: [
-      { value: "₹2.2L+", label: "Compact Kitchen Starting" },
-      { value: "BWP 710", label: "Waterproof Carcass Base" },
-      { value: "Blum", label: "European Motion Systems" },
-      { value: "30–35d", label: "Kitchen Factory Handover" },
+      { value: "₹2.2L–3.6L", label: "1BHK Essential Kitchen" },
+      { value: "₹3.2L–9.6L", label: "2BHK Kitchen Calculator" },
+      { value: "₹4.5L–13.9L", label: "3BHK Kitchen Calculator" },
+      { value: "BWP 710", label: "Wet-Zone Carcass Core" },
     ],
-    introLabel: "Culinary Engineering",
-    introTitle: "Designed for Spice Tempering, Entertaining & Architectural Calm",
+    introLabel: "Culinary Cost & Layout Intelligence",
+    introTitle: "What Determines Modular Kitchen Cost in Bangalore?",
+    directAnswerBox: {
+      label: "Direct Kitchen Cost Answer",
+      question: "How much does a modular kitchen cost in Bangalore?",
+      summary:
+        "According to Insignia Living's Kitchen Cost Calculator, standalone modular kitchens in Bangalore start around ₹2.2L–₹3.6L (1BHK Essential), ₹3.2L–₹5.2L (2BHK Essential) to ₹4.5L–₹7.3L (2BHK Signature), and ₹4.5L–₹7.5L (3BHK Essential) up to ₹6.3L–₹10.5L (3BHK Signature) or ₹8.3L–₹13.9L (3BHK Bespoke).",
+      calculatorSummary:
+        "Kitchen investments scale across layout shape, BWP IS:710 wet-zone boards, shutter surface (laminate vs acrylic vs PU), countertop quartz, and Blum/Hettich accessories.",
+    },
     introParagraphs: [
-      "Unlike delicate showroom display kitchens designed only for microwave reheating, an Indian luxury kitchen endures heavy pressure cooking, stone-mortar prep, high-moisture wash zones, and intense daily cabinet wear.",
-      "Every Insignia Living kitchen builds on a rigid BWP 710 calibrated marine-ply lower sink/wet zone fused with moisture-resistant high-density shutters in zero-joint PUR edge-banding—supporting effortless Blum or Hettich tandem drawers rated to 70kg loads cleanly.",
+      "Whether you are evaluating modular kitchen cost for a standalone upgrade or comparing room-wise allocations before a full-home fit-out, pricing hinges on cabinet volume and durability specifications. Indian cooking involves heavy pressure vessels, steam around stovetops, spice stains, and wet sink splash zones that quickly degrade ordinary particleboard or thin laminates.",
+      "Every Insignia Living kitchen builds wet lower sink units on calibrated IS:710 boiling-water-proof (BWP) marine plywood paired with high-density HDHMR or marine shutters sealed via automated edge-banding—supported by branded Blum or Hettich tandem channels and non-porous countertops. Looking for custom turnkey installation rather than pricing benchmarks? Visit our Modular Kitchens in Bangalore service page.",
     ],
     highlights: [
       {
         icon: "fa-tint",
-        title: "Moisture-Sealed Under-Sink Armor",
+        title: "Cabinet Carcass & Wet Protection",
         description:
-          "Lower wet carcass boxes receive BWP IS:710 calibrated marine plywood plus anodized aluminum bottom liner trays to protect forever against trap leaks.",
+          "Under-sink boxes use BWP IS:710 marine plywood paired with protective drip trays so plumbing condensation or trap leaks never swell lower joinery.",
       },
       {
         icon: "fa-sliders-h",
-        title: "Zero-Sag Drawer Hardware",
+        title: "Hardware & Kitchen Accessories",
         description:
-          "Full-extension Blum Legrabox & Hettich Innotech metal drawers carry heavy stainless pressure cookers and cast-iron skillets smoothly on feather touch.",
+          "Hettich soft-close kits come standard in Essential packages, while Signature & Veracasa Bespoke tiers step into Blum drawers, corner magic trays, bottle pull-outs, and tall larders.",
       },
       {
-        icon: "fa-border-none",
-        title: "Seamless G-Profile & Handleless",
+        icon: "fa-layer-group",
+        title: "Shutter Finishes Compared",
         description:
-          "Integrated anodized champagne, brushed bronze, or matte black recessed rails replace dust-catching knobs for unbroken monolithic cabinet planes.",
+          "Choose high-pressure matte/textured laminates for practical scratch resistance, acrylic for sleek modern sheen, or multi-coat matte PU lacquer & veneer for monolithic warmth.",
       },
       {
         icon: "fa-fire",
-        title: "Concealed Ducting & Appliance Towers",
+        title: "Countertops & Appliance Integration",
         description:
-          "Flushed built-in ovens, microwaves, dishwashers, and high-suction baffle chimneys integrate invisibly inside full-height pantry tall modules.",
+          "Granite and engineered nano/Calacatta quartz counters coordinate seamlessly with hob cut-outs, concealed baffle chimneys, built-in OTG towers, and under-cabinet LED strips.",
       },
     ],
-    projectsLabel: "Kitchen Case Studies",
-    projectsTitle: "3 Signature Modular Kitchens & What They Cost",
+    scopeClarification: {
+      label: "Kitchen Scope Clarity",
+      title: "What Kitchen Calculator Estimates Include vs Separate Line Items",
+      subtitle:
+        "Clear separation between custom kitchen woodwork and optional appliances or civil plumbing shifts.",
+      inBadge: "Included in Modular Kitchen Scope",
+      outBadge: "Separate / Client-Selected Items",
+      inScopeTitle: "Cabinetry, Countertops & Standard Accessories",
+      inScopeItems: [
+        "Base and overhead modular cabinets in specified core grade (BWP IS:710 wet zones + HDHMR/ply)",
+        "Selected shutter surface (textured laminate, acrylic, satin/matte PU lacquer or veneer)",
+        "Basic granite or engineered quartz countertop strip & under-cabinet LED task lighting",
+        "Hettich or Blum soft-close hinges, plate/cutlery tandem drawers & oil bottle pull-out",
+        "Factory edge-banding, hardware installation & pre-cut chimney/hob openings",
+      ],
+      outOfScopeTitle: "Excluded / Quoted Separately on Choice",
+      outOfScopeItems: [
+        "White goods & built-in appliances (chimney hood, gas/induction hob, oven, dishwasher & RO filter)",
+        "Masonry wall demolition, plumbing main-line rerouting, floor/wall dado ceramic tile work",
+        "Premium specialty corner magic units beyond standard allocation & loose bar stools",
+        "Statutory GST charges applied on final signed itemised kitchen BOQ",
+      ],
+    },
+    serviceLinksSection: {
+      label: "Design Execution & Full-Home Links",
+      title: "Explore Commercial Kitchen Design, Finishes & Home Costs",
+      subtitle:
+        "Separate pricing analysis from studio design services or full 2BHK/3BHK turnkey cost planning.",
+      links: [
+        {
+          category: "Service Studio",
+          title: "Modular Kitchens in Bangalore",
+          description:
+            "Explore our commercial design studio, Veracasa partnership, and custom kitchen execution service.",
+          href: "/modular-kitchens-bangalore",
+        },
+        {
+          category: "Veracasa Collection",
+          title: "Veracasa Italian Systems",
+          description:
+            "Inspect architectural islands, smoked vitrines, and handleless European cabinetry options.",
+          href: "/veracasa",
+        },
+        {
+          category: "Full Home Budgets",
+          title: "2BHK & 3BHK Cost Guides",
+          description:
+            "Compare standalone kitchen cost against bundled 2BHK (₹9.5L+) and 3BHK (₹14.0L+) turnkey tiers.",
+          href: "/3bhk-interior-design-cost",
+        },
+        {
+          category: "Real Handovers",
+          title: "View Completed Kitchens",
+          description:
+            "See executed kitchens across Mahesh & Priya Banashankari, Lake Riviera, and Whitefield residences.",
+          href: "/portfolio",
+        },
+      ],
+    },
+    projectsLabel: "Verified Kitchen Handovers",
+    projectsTitle: "Completed Bengaluru Kitchens Across Layouts & Finishes",
     projectsSubtitle:
-      "Actual kitchen architectures completed across Bengaluru flats and villas with exact budgets and layouts.",
+      "Real completed residences showing Gola-profile acrylic, frosted-glass lofts, and open breakfast peninsulas (final binding price depends on verified wall dimensions).",
     projects: [
       {
-        title: "Gourmet Calacatta Island & Fluted Walnut Kitchen",
-        location: "Whitefield Villa · 18 ft × 12 ft Island Layout",
-        scope: "Bespoke Veracasa Island + Smoked Glass Tall Vitrine + Appliance Tower",
-        budget: "₹11.8 Lakhs",
-        timeline: "35 Days",
-        image: "/images/expk2.webp",
+        title: "Mahesh & Priya — BWP 710 Modular Kitchen & Peninsulas",
+        location: "Banashankari, Bengaluru · Completed Home",
+        scope: "L-Shape + Breakfast Counter · Sage Gola Lowers & Fluted Lofts",
+        budget: "Completed Handover",
+        timeline: "14-Photo Gallery",
+        image: "/portfolio-galleries/bengaluru/thumb/04.webp",
         summary:
-          "Balanced tall fluted walnut cabinetry and an illuminated smoked-glass crockery vitrine against a generous waterfall Calacatta quartz island wired for espresso prep and morning breakfast seating.",
-        materials: ["Natural Fluted Walnut", "Calacatta Gold Quartz", "Blum Legrabox Black", "Tempered Tinted Glass"],
+          "Executed in Banashankari with moisture-sealed BWP lower boxes in handleless sage Gola profiles, engineered white quartz top, black slanted chimney over hob, oak/fluted-glass overhead lofts, and tall oven + woven pantry drawer column.",
+        materials: ["BWP 710 Wet Carcass", "Fluted Glass Lofts", "Engineered Quartz", "Tall Oven & Pantry"],
       },
       {
-        title: "Minimalist Charcoal Matte Lacquer Straight+Island",
-        location: "North Bangalore Residence · 16 ft Linear Run",
-        scope: "Signature Matte PU + Illuminated Open Walnut Niches + Vitrine",
-        budget: "₹8.2 Lakhs",
-        timeline: "32 Days",
-        image: "/hero/hero-4.webp",
+        title: "Lake Riviera — Glossy Acoustic Modular Kitchen",
+        location: "Bengaluru Residential · Completed Home",
+        scope: "Linear Kitchen Run · High-Gloss Acrylic & Frosted Wall Cabinets",
+        budget: "Signature Finish Spec",
+        timeline: "8-Photo Gallery",
+        image: "/portfolio-galleries/embassy-ltd/thumb/02.webp",
         summary:
-          "Anti-fingerprint slate lacquer cabinet fronts contrast warmly with amber recessed LED walnut open display niches, integrated chimney canopy, built-in Bosch oven tower, and cantilevered timber breakfast dining.",
-        materials: ["Italian Matte PU Lacquer", "Smoked Walnut Niches", "Quartz Stone Dado", "Built-in Oven Column"],
+          "Clean monochrome handleless lower storage paired with champagne overhead wall cabinets, warm open illuminated wood niches, recessed under-cabinet LED task lights, and tall utility integration.",
+        materials: ["High-Gloss Acrylic", "Frosted Glass Units", "Backlit Open Shelves", "Warm Task LEDs"],
       },
       {
-        title: "Garden Courtyard Parallel Family Kitchen",
-        location: "Indiranagar · 13 ft Galley + Dry Utility",
-        scope: "Essential+ Solid Timber Veneer Laminate + Double Brass Sink",
-        budget: "₹4.8 Lakhs",
-        timeline: "28 Days",
-        image: "/images/expk4.webp",
+        title: "Palm Meadows Showcase — Waterfall Calacatta Island",
+        location: "Whitefield Studio · Architectural Island Display",
+        scope: "Bespoke Veracasa Island · Fluted Tall Larders & Glass Vitrine",
+        budget: "Showroom Display",
+        timeline: "Whitefield Studio",
+        image: "/images/veracasa-experience-hq.webp",
         summary:
-          "Paired bright natural garden daylight with low-maintenance satin wood grain shutters, crisp white nano-quartz surfaces, concealed heavy wet-prep dishwasher plumbing, and warm task strip lighting.",
-        materials: ["BWP 710 Marine Core", "Textured Walnut Laminate", "Nano White Quartz", "Hettich Soft-Close"],
+          "Available to inspect firsthand at our Whitefield Experience Studio—combining fluted natural walnut tall cabinets, backlit smoked-glass crockery storage, and a waterfall-veined island peninsula.",
+        materials: ["Fluted Walnut Veneer", "Waterfall Stone Island", "Smoked Glass Vitrine", "Blum Legrabox"],
       },
     ],
-    pricingLabel: "Layout & Budget Matrix",
-    pricingTitle: "Modular Kitchen Pricing by Layout & Apartment Size",
+    pricingLabel: "Verified Kitchen Cost Matrix",
+    pricingTitle: "Modular Kitchen Cost Tiers in Bangalore",
     pricingSubtitle:
-      "Direct parity with our Kitchen Cost Calculator tiers—covering woodwork, quartz counter, standard accessories, and installation.",
+      "Exact parity with Insignia Living's Interactive Kitchen Cost Calculator (`kitchen` option) across 1BHK–Villa configurations.",
+    pricingGuideLinks: [
+      { label: "Modular Kitchens Bangalore Service", href: "/modular-kitchens-bangalore" },
+      { label: "Kitchen Trends for Indian Homes", href: "/luxury-kitchen-trends-indian-homes" },
+      { label: "2BHK Cost Guide", href: "/2bhk-interior-design-cost" },
+      { label: "3BHK Cost Guide", href: "/3bhk-interior-design-cost" },
+      { label: "Launch Kitchen Calculator", href: "/cost-calculator?type=kitchen" },
+    ],
     pricingTiers: [
       {
         id: "essential",
         name: "Essential Modular",
-        priceRange: "₹2.2L – ₹4.2L",
-        rateNote: "Compact L-Shape / Galley (8–11 ft)",
-        idealFor: "1BHK & 2BHK kitchens prioritizing heavy daily Indian durability.",
+        priceRange: "₹2.2L – ₹7.5L",
+        rateNote: "1BHK: ₹2.2L–₹3.6L · 2BHK: ₹3.2L–₹5.2L · 3BHK: ₹4.5L–₹7.5L",
+        idealFor: "Apartments prioritising heavy Indian cooking durability on practical HPL laminates.",
         inclusions: [
-          "BWP 710 ply wet boxes + Merino/Virgo matte laminates",
-          "Hettich soft-close hinges & 4 stainless cutlery/plate tandem trays",
-          "Bottle pull-out + basic corner lazy-susan / swing shelf",
-          "Granite or entry Nano-White quartz countertop",
-          "Under-cabinet warm LED strip lighting included",
+          "BWP IS:710 waterproof wet carcass + textured/matte HPL laminates",
+          "Hettich soft-close hinges & stainless cutlery/plate tandem baskets",
+          "Oil pull-out & practical corner carousel/shelf hardware",
+          "Granite or entry Nano-White quartz countertop + LED task strip",
+          "Clean hob/chimney integration & factory PUR edge sealing",
         ],
       },
       {
         id: "signature",
         name: "Signature Architectural",
-        badge: "Most Chosen Kitchen",
-        priceRange: "₹4.5L – ₹7.5L",
-        rateNote: "3BHK L+Tall Unit / U-Shape",
-        idealFor: "Luxury 3BHKs wanting zero-joint acrylic/PU finishes & full-height larders.",
+        badge: "Most Popular Kitchen Tier",
+        priceRange: "₹4.5L – ₹10.5L",
+        rateNote: "2BHK: ₹4.5L–₹7.3L · 3BHK: ₹6.3L–₹10.5L",
+        idealFor: "Families upgrading to handleless acrylic/PU fronts, tall larders, and quartz dadoes.",
         inclusions: [
-          "Rehau acrylic or Satin PU shutters with G-profile handles",
-          "Full-height tall pantry pull-out + built-in microwave/oven unit",
-          "Fluted glass display wall cabinets + quartz backsplash dado",
-          "Blum Antaro / Legrabox heavy-duty drawer kits + magic corner",
-          "Concealed trash & detergent pull-outs + dish-drain rack",
+          "Rehau acrylic or satin PU shutters with G-profile recessed rails",
+          "Full-height tall pantry pull-out + built-in OTG/microwave column",
+          "Fluted glass wall cabinets + seamless quartz backsplash dado",
+          "Blum / Hettich heavy-duty drawer systems + magic corner rack",
+          "Hidden detergent & pull-out bin organisers with sink tray protection",
         ],
       },
       {
         id: "italian",
-        name: "Veracasa Bespoke Island",
-        priceRange: "₹8.5L – ₹14.0L+",
-        rateNote: "Show Kitchen + Breakfast Island",
-        idealFor: "Villas & penthouses inspired by Boffi/Veracasa architectural islands.",
+        name: "Veracasa Bespoke & Island",
+        priceRange: "₹8.3L – ₹25.9L",
+        rateNote: "3BHK: ₹8.3L–₹13.9L · Villa Island: ₹15.7L–₹25.9L",
+        idealFor: "Large 3BHK/4BHK flats and villas incorporating show islands and separate wet kitchens.",
         inclusions: [
-          "Monolithic bookmatched stone waterfall island + fluted timber sides",
-          "Tall backlit smoked-glass Aristo crockery & wine vitrines",
-          "Integrated pocket-door appliance garage or wet/dry dual zoning",
-          "Italian lacquer + hand-matched walnut veneers",
-          "Blum Legrabox Space Tower + precision European fittings",
+          "Italian matte PU lacquer paired with hand-matched wood veneers",
+          "Waterfall quartz/stone island counter & Aristo backlit crockery vitrine",
+          "Dual show/wet kitchen zoning or pocket-door appliance garage",
+          "Full Blum Legrabox drawers & custom internal drawer dividers",
+          "Dedicated architectural kitchen supervision from laser measure to handover",
         ],
       },
     ],
-    breakdownTitle: "Material & Hardware Price Drivers Explained",
-    breakdownSubtitle: "Understand exact cost steps across surfaces, countertops, and internal mechanisms.",
+    breakdownTitle: "Modular Kitchen Calculator Price by Residence Type",
+    breakdownSubtitle:
+      "Exact outputs produced by Insignia Living's live Kitchen Cost Calculator (`type=kitchen`) across every BHK size and tier.",
+    breakdownCaption:
+      "Modular kitchen cost calculator benchmarks by apartment/residence size across Essential, Signature Luxury, and Bespoke Italian tiers.",
     costBreakdown: [
       {
-        zone: "Shutter Finish Material (Per Running Sq.Ft. Tier)",
-        essential: "High-Pressure Laminate (Base)",
-        signature: "Rehau Acrylic / Satin PU (+20–30%)",
-        italian: "Matte Lacquer / Natural Veneer (+45–60%)",
-        notes: "Matte anti-fingerprint PU eliminates edge seams permanently around doors.",
+        zone: "1 BHK Apartment Kitchen (Compact Straight / L-Shape)",
+        essential: "₹2.2L – ₹3.6L",
+        signature: "₹3.1L – ₹5.0L",
+        italian: "₹4.1L – ₹6.7L",
+        notes: "Typically 7–9 ft linear wall run with core lower boxes, wall lofts & basic tandem trays.",
       },
       {
-        zone: "Countertop & Seamless Dado Backsplash",
-        essential: "₹350–₹550 / sq.ft. (Jet Black Granite / Nano)",
-        signature: "₹750–₹1,250 / sq.ft. (Engineered Quartz)",
-        italian: "₹1,600–₹3,200+ / sq.ft. (Calacatta / Pietra Grey)",
-        notes: "Bookmatched stone backsplashes eliminate messy tile grout lines near stovetops.",
+        zone: "2 BHK Apartment Kitchen (Standard L / Parallel)",
+        essential: "₹3.2L – ₹5.2L",
+        signature: "₹4.5L – ₹7.3L",
+        italian: "₹5.9L – ₹9.6L",
+        notes: "9–11 ft working kitchen + overhead lofts; standalone pricing covers isolated mobilization.",
       },
       {
-        zone: "Internal Drawer & Corner Hardware",
-        essential: "Hettich Soft-Close Kits",
-        signature: "Blum Tandembox / Legrabox Mix",
-        italian: "Full Blum Legrabox + Servo / Corner Leman",
-        notes: "Upgrading drawers delivers the biggest everyday tactile quality boost.",
+        zone: "3 BHK Apartment Kitchen (L+Tall Unit / U-Shape)",
+        essential: "₹4.5L – ₹7.5L",
+        signature: "₹6.3L – ₹10.5L",
+        italian: "₹8.3L – ₹13.9L",
+        notes: "Larger kitchen perimeter + wet utility integration + appliance tower and breakfast counter.",
       },
       {
-        zone: "Tall Pantry & Built-In Appliance Tower",
-        essential: "₹45K – ₹65K (Single Pull-out)",
-        signature: "₹85K – ₹1.3L (Oven + Pantry)",
-        italian: "₹1.8L – ₹3.2L (Pocket-Door / Lit Vitrine)",
-        notes: "Includes electrical ventilation louvers for built-in ovens & microwaves.",
+        zone: "4 BHK Large Residence Kitchen (U-Shape / Peninsula)",
+        essential: "₹6.5L – ₹10.5L",
+        signature: "₹9.1L – ₹14.7L",
+        italian: "₹12.0L – ₹19.4L",
+        notes: "High pantry capacity, glass-front crockery vitrines & heavy drawer kits.",
+      },
+      {
+        zone: "4+ BHK / Villa Dual Show + Wet Kitchen",
+        essential: "₹8.5L – ₹14.0L",
+        signature: "₹11.9L – ₹19.6L",
+        italian: "₹15.7L – ₹25.9L",
+        notes: "Combines open entertainment island kitchen with closed heavy-cooking utility room.",
       },
     ],
+    calculatorIntegration: {
+      heading: "Test Your Kitchen Cost Directly in the Interactive Calculator",
+      description:
+        "Switch between 1 BHK, 2 BHK, 3 BHK, 4 BHK, and Villa configurations using the exact standalone Kitchen Calculator pricing engine—or see how bundled full-home pricing saves on multi-room mobilization.",
+      ctaLabel: "Launch Kitchen Cost Calculator",
+      standaloneLabel: "Open /cost-calculator?type=kitchen",
+      standaloneHref: "/cost-calculator?type=kitchen",
+      metrics: [
+        {
+          label: "2 BHK Kitchen",
+          essential: "₹3.2L – ₹5.2L",
+          signature: "₹4.5L – ₹7.3L",
+          italian: "₹5.9L – ₹9.6L",
+        },
+        {
+          label: "3 BHK Kitchen",
+          essential: "₹4.5L – ₹7.5L",
+          signature: "₹6.3L – ₹10.5L",
+          italian: "₹8.3L – ₹13.9L",
+        },
+        {
+          label: "Villa Show + Wet",
+          essential: "₹8.5L – ₹14.0L",
+          signature: "₹11.9L – ₹19.6L",
+          italian: "₹15.7L – ₹25.9L",
+        },
+      ],
+    },
+    materialComparisonSection: {
+      label: "Kitchen Layouts Compared",
+      title: "L-Shaped vs U-Shaped vs Parallel vs Straight vs Island Kitchens",
+      subtitle:
+        "Selecting the right footprint depends on kitchen width, natural work-triangle ergonomics, and utility balcony placement in Bengaluru apartments.",
+      caption:
+        "Comparison of L-shaped, U-shaped, parallel galley, straight single-wall, and island modular kitchen layouts for Bengaluru apartments and villas.",
+      rows: [
+        {
+          element: "L-Shaped Kitchen",
+          essential: "Best all-round value; uses 2 adjacent walls cleanly",
+          signature: "Pairs easily with tall OTG/pantry or breakfast counter",
+          italian: "Open social corner linking dining lounge smoothly",
+          notes: "Suits most 2BHK and open-plan 3BHK flats; corner magic units unlock dead junction depth.",
+        },
+        {
+          element: "U-Shaped Kitchen",
+          essential: "High three-wall storage; needs min ~8–9 ft center width",
+          signature: "Generous prep counter for multi-person Indian cooking",
+          italian: "Wraparound monolithic cabinetry + fluted wall vitrines",
+          notes: "Maximises base & wall storage cleanly without encroaching into the dining space.",
+        },
+        {
+          element: "Parallel (Galley) Kitchen",
+          essential: "Two opposing counters; ideal for closed flat kitchens",
+          signature: "Clearest wet sink vs dry hob separation along utility",
+          italian: "Clean symmetrical handleless fronts on opposing walls",
+          notes: "Ensure ~4 ft walking aisle between opposing counters so opposite drawers open together comfortably.",
+        },
+        {
+          element: "Straight (Single-Wall) Kitchen",
+          essential: "Most compact cost footprint for studio/1BHK plans",
+          signature: "Requires tall overhead lofts to recover storage volume",
+          italian: "Minimal linear architectural facade tucked along living wall",
+          notes: "Best when width cannot accommodate opposing or returning legs; pairs well with a movable island.",
+        },
+        {
+          element: "Island / Peninsula Kitchen",
+          essential: "Requires generous floor width (typically large 3BHK/villas)",
+          signature: "Adds social breakfast seating & extra under-island storage",
+          italian: "Flagship Veracasa waterfall quartz centerpiece with wine/crockery",
+          notes: "Ensure minimum ~3.5–4 ft walk clearance around island sides; plan under-floor wiring/plumbing early.",
+        },
+      ],
+    },
+    pricingFactorsSection: {
+      label: "Materials, Finishes & Hardware",
+      title: "Cabinet Materials, Finishes & Hardware That Move Kitchen Quotes",
+      subtitle:
+        "Understanding board cores, surface tiers, countertops, and German hardware prevents misleading apples-to-oranges vendor quotes.",
+      factors: [
+        {
+          impact: "Cabinet Material",
+          title: "BWP IS:710 Plywood vs HDHMR",
+          description:
+            "Use BWP IS:710 marine plywood for lower sink, dishwasher, and wet utility boxes to resist swelling; calibrated HDHMR works well on crisp routed dry doors.",
+        },
+        {
+          impact: "Surface Finish",
+          title: "HPL Laminate vs Acrylic vs Matte PU",
+          description:
+            "High-pressure laminates anchor Essential budgets with tough scratch durability; seamless acrylic and multi-layer anti-fingerprint PU lacquer drive Signature/Italian tiers.",
+        },
+        {
+          impact: "Motion Systems",
+          title: "Hettich Innotech vs Blum Legrabox",
+          description:
+            "Branded German metal tandem drawers handle heavy pressure cookers and stone spice jars cleanly over years compared to unbranded wire baskets.",
+        },
+        {
+          impact: "Countertops",
+          title: "Granite vs Nano / Veined Engineered Quartz",
+          description:
+            "Dense granite delivers time-tested Indian heat tolerance; non-porous engineered quartz provides lighter stone tones, clean bookmatched backsplashes, and stain resistance.",
+        },
+        {
+          impact: "Smart Accessories",
+          title: "Tall Larders, Bottle Pull-Outs & Corner Magic",
+          description:
+            "S-curve magic corners, tall pantry pull-outs, narrow oil/spice trays, and built-in cutlery trays multiply accessible storage without increasing room dimensions.",
+        },
+        {
+          impact: "Utility Integration",
+          title: "Service Utility Cabinets & Overhead Lofts",
+          description:
+            "Extending ceiling-flush lofts (to keep oil dust off cabinet tops) and enclosing washing-machine/sink utility counters impacts total sq.ft. cabinet area.",
+        },
+      ],
+    },
+    budgetTipsSection: {
+      label: "Kitchen Budgeting",
+      title: "4 Practical Tips to Get Best Value on a Bangalore Kitchen",
+      subtitle:
+        "Allocate spend toward wet-zone structure and daily-touch drawer hardware rather than purely decorative upgrades.",
+      tips: [
+        {
+          num: "01",
+          title: "Never Compromise Wet-Zone BWP Marine Core",
+          description:
+            "Insist on documented IS:710 BWP marine ply under the sink, dishwasher, and wet balcony threshold—repairing water-damaged lower boxes later costs more than saving slightly upfront.",
+        },
+        {
+          num: "02",
+          title: "Spend on Bottom Drawers Before Fancy Upper Shutters",
+          description:
+            "Upgrading lower cabinets from open shelves to smooth soft-close deep pot-and-pan tandem drawers transforms everyday cooking ergonomics more than luxury glass doors overhead.",
+        },
+        {
+          num: "03",
+          title: "Lock Utility Doors & Upper Lofts to Ceiling Height",
+          description:
+            "Flush overhead loft boxing stops sticky Indian cooking oil vapor from collecting above cabinets while freeing tall storage for festival cookware.",
+        },
+        {
+          num: "04",
+          title: "Bundle Kitchen With Home Interiors When Furnishing New Flats",
+          description:
+            "Booking modular kitchen + wardrobes together avoids double logistics mobilization fees (see standalone ₹3.2L+ 2BHK Kitchen Calculator vs ₹3.0L+ bundled room share).",
+        },
+      ],
+    },
     reviewsLabel: "Kitchen Client Feedback",
     reviewsTitle: "Real Modular Kitchen Experiences in Bangalore",
     reviewsSubtitle: "Verified Google reviews from kitchen projects executed by Insignia Living.",
@@ -1690,26 +3114,56 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
         quote:
           "Good design and output came out exactly as shown in the 3D render.",
         photo: "/review/image%20copy%203.webp",
-        projectNote: "Match-calibrated cabinetry & zero-delay factory installation",
+        projectNote: "Match-calibrated cabinetry & factory precision installation",
       },
     ],
     faqs: [
       {
-        question: "What is included in a ₹4.5L–₹7.5L modular kitchen quote?",
+        question: "What is the modular kitchen price in Bangalore across 1BHK, 2BHK, and 3BHK homes?",
         answer:
-          "Base & overhead cabinets in BWP/HDHMR marine ply, quartz countertop and backsplash installation, Blum/Hettich soft-close tandem drawers, bottle pull-out, corner mechanism, tall appliance/pantry module, and warm under-cabinet LEDs. Built-in appliances (chimney, hob, oven) can be supplied via our partner pricing or fitted cleanly to your chosen models.",
+          "In our Interactive Kitchen Cost Calculator, standalone kitchens start at ₹2.2L–₹3.6L (1BHK Essential), ₹3.2L–₹7.3L (2BHK Essential/Signature), ₹4.5L–₹10.5L (3BHK Essential/Signature), and reach ₹8.3L–₹25.9L for 3BHK/Villa Veracasa island kitchens.",
       },
       {
-        question: "Laminate vs Acrylic vs Matte PU: which suits daily Indian cooking best?",
+        question: "Which layout costs more: L-shaped, U-shaped, Parallel, or Island kitchen?",
         answer:
-          "High-pressure textured laminates win for tough rough handling on lower base cabinets; scratch-resistant matte anti-fingerprint acrylic or Italian PU lacquer shines best for monolithic visual sheen without messy grease smears.",
+          "Straight and L-shaped kitchens keep cabinet linear footage compact and economical. Parallel kitchens add two full working runs along opposing walls, U-shaped layouts add a third return, and Island/Peninsula layouts sit highest due to waterfall stone slabs and island drawer assemblies.",
       },
       {
-        question: "How fast can just a modular kitchen be installed?",
+        question: "Should I pick BWP plywood, BWR plywood, or HDHMR for a Bangalore modular kitchen?",
         answer:
-          "Once countertop measurements and 3D drawings are frozen, factory fabrication takes 25–30 days and clean on-site fitting completes in roughly 4–6 working days.",
+          "Use BWP IS:710 waterproof marine plywood on lower base carcasses around sinks and dishwashers where splashes or trap leaks occur. Calibrated HDHMR or marine ply works cleanly on shutters and overhead boxes where screw holding and smooth spray finishes matter.",
+      },
+      {
+        question: "Laminate vs Acrylic vs Matte PU: which kitchen finish stands up best to Indian cooking?",
+        answer:
+          "High-pressure textured laminates deliver highest heat and scratch resistance at Essential pricing. Rehau/high-gloss acrylic or anti-fingerprint matte PU gives sleek seamless fronts cleanly, provided strong chimney ducting vents heavy frying oil vapor.",
+      },
+      {
+        question: "Are kitchen chimney, hob, built-in oven, and sink included in calculator pricing?",
+        answer:
+          "Calculator estimates cover modular kitchen cabinetry, countertop slab strip, standard hardware/accessories, and LED task lighting. Kitchen white goods (chimney, hob, built-in OTG/oven, dishwasher) and faucet fittings are excluded from base carpentry rates and selected separately.",
+      },
+      {
+        question: "How long does standalone modular kitchen manufacturing and fitting take?",
+        answer:
+          "Once final slab/site measurements and 3D shutter selections are signed off, factory precision manufacturing typically takes ~25–30 days followed by 4–6 working days of clean on-site fitting.",
+      },
+      {
+        question: "What minimum width is needed for a Parallel or Island kitchen in a Bangalore flat?",
+        answer:
+          "A Parallel galley kitchen needs roughly 8 ft total width (two 2-ft counters leaving a comfortable ~4 ft walking aisle). An Island kitchen typically requires a spacious ~12+ ft clear opening so people can open drawers cleanly around all sides.",
+      },
+      {
+        question: "How does /modular-kitchen-design-and-pricing differ from /modular-kitchens-bangalore?",
+        answer:
+          "This guide focuses strictly on pricing transparency, Kitchen Cost Calculator alignment, layout space comparisons, and BOQ exclusions; our Modular Kitchens in Bangalore service page showcases kitchen design execution, studio consultations, and architectural collections.",
       },
     ],
+    studioBarTitle: "Compare Kitchen Finishes at Whitefield Studio",
+    finalCtaLabel: "Kitchen Calculator & Whitefield Showroom",
+    finalCtaTitle: "Plan Your Modular Kitchen Budget With Clear BOQs",
+    finalCtaSubtitle:
+      "Compare BWP 710 wet-zone boards, Hettich vs Blum drawers, and Veracasa shutters in person at Palm Meadows, Whitefield—or share your builder layout via WhatsApp.",
     relatedSlugs: [
       "3bhk-interior-design-cost",
       "2bhk-interior-design-cost",
@@ -1722,9 +3176,9 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     slug: "luxury-villa-interior-design",
     category: "pricing",
     navTitle: "Luxury Villa Interior Design",
-    metaTitle: "Luxury Villa Interior Design in Bangalore | Turnkey Estates by Insignia Living",
+    metaTitle: "Luxury Villa Interior Cost & Design Guide | Insignia Living",
     metaDescription:
-      "Bespoke villa interior design in Bangalore (₹32L to ₹1.02 Cr+). Explore monolithic architectural residences, villa project case studies, transparent budget frameworks, and genuine villa client stories.",
+      "Plan luxury villa interior design in Bangalore (₹32L–₹1.02 Cr+). Compare turnkey budgets, room zones, villa materials and completed case studies with Insignia.",
     heroEyebrow: "Architectural Estate Architecture · Bangalore",
     heroTitle: "Luxury Villa Interior Design",
     heroSubtitle:
@@ -1812,6 +3266,12 @@ export const GUIDES_CATALOG: Record<GuideSlug, GuidePageData> = {
     pricingTitle: "Luxury Villa Interior Investment Guide",
     pricingSubtitle:
       "Consistent with Insignia Living's Interactive Cost Calculator (`4+ BHK / Villa` tiers) calibrated to 3,200–6,000+ sq.ft. estates.",
+    pricingGuideLinks: [
+      { label: "Luxury Villa Interior Service", href: "/luxury-villa-interiors-bangalore" },
+      { label: "Whitefield Villa Studio", href: "/interior-designers-in-whitefield" },
+      { label: "Sarjapur Villa Guide", href: "/interior-designers-in-sarjapur-road" },
+      { label: "Villa Cost Calculator", href: "/cost-calculator?type=home" },
+    ],
     pricingTiers: [
       {
         id: "essential",
